@@ -7252,3 +7252,369 @@ filter:
   font-size: 11px;
   font-weight: 800;
 }
+
+
+/* =========================================================
+   DESKTOP / LAPTOP WEBSITE
+   Mobiele app blijft volledig ongewijzigd
+   ========================================================= */
+
+.desktop-sidebar {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --desktop-sidebar-width: 285px;
+  }
+
+  body {
+    display: block;
+    background: #070707;
+  }
+
+  .desktop-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    width: var(--desktop-sidebar-width);
+    padding: 24px 16px;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #07192a 0%, #050b12 52%, #070707 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 18px 0 45px rgba(0, 0, 0, 0.22);
+  }
+
+  .desktop-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 2px 8px 24px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .desktop-sidebar-brand img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+  }
+
+  .desktop-sidebar-brand strong,
+  .desktop-sidebar-brand span {
+    display: block;
+  }
+
+  .desktop-sidebar-brand strong {
+    font-size: 21px;
+    line-height: 1.1;
+  }
+
+  .desktop-sidebar-brand span {
+    margin-top: 4px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .desktop-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .desktop-menu button,
+  .desktop-menu summary {
+    font: inherit;
+  }
+
+  .desktop-menu-main,
+  .desktop-menu-group > summary {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .desktop-menu-main:hover,
+  .desktop-menu-group > summary:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .desktop-menu-group,
+  .desktop-menu-subgroup {
+    margin: 0;
+  }
+
+  .desktop-menu summary {
+    list-style: none;
+  }
+
+  .desktop-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .desktop-menu-group > summary::after,
+  .desktop-menu-subgroup > summary::after {
+    content: "›";
+    margin-left: auto;
+    transition: transform 0.18s ease;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .desktop-menu-group[open] > summary::after,
+  .desktop-menu-subgroup[open] > summary::after {
+    transform: rotate(90deg);
+  }
+
+  .desktop-menu-subgroup {
+    margin: 2px 0 6px 34px;
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.10);
+  }
+
+  .desktop-menu-subgroup > summary {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 7px 8px;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .desktop-menu-subgroup > summary:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .desktop-menu-group > button,
+  .desktop-menu-subgroup > button {
+    display: block;
+    width: calc(100% - 8px);
+    min-height: 34px;
+    margin: 1px 0 1px 8px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .desktop-menu-group > button:hover,
+  .desktop-menu-subgroup > button:hover {
+    color: #fff;
+    background: rgba(255, 138, 0, 0.12);
+  }
+
+  .desktop-menu-group > button {
+    width: calc(100% - 46px);
+    margin-left: 46px;
+  }
+
+  /* De mobiele navigatie verdwijnt op laptop. */
+  .bottom-nav {
+    display: none !important;
+  }
+
+  /* Elk bestaand app-scherm wordt het rechter websitegedeelte. */
+  .screen {
+    width: calc(100% - var(--desktop-sidebar-width));
+    max-width: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin-left: var(--desktop-sidebar-width);
+    padding-bottom: 50px;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(0, 72, 118, 0.18), transparent 32%),
+      #070707;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  .page-header,
+  .tab-bar,
+  .content {
+    width: min(1180px, calc(100% - 64px));
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .page-header {
+    padding: 34px 0 22px;
+  }
+
+  .content {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .tab-bar {
+    padding: 0 0 24px;
+    justify-content: flex-start;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+    min-width: 150px;
+  }
+
+  /* HOME */
+  #homeScreen .hero {
+    width: calc(100% - 64px);
+    max-width: 1180px;
+    height: 270px;
+    margin: 28px auto 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    overflow: hidden;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.30)),
+      url("hero.jpg") center / cover no-repeat;
+  }
+
+  #homeScreen .hero-logo {
+    top: 50%;
+    left: 42px;
+    width: 165px;
+    max-width: 165px;
+    transform: translateY(-50%);
+  }
+
+  #homeScreen .hero-content {
+    display: block;
+    top: 50%;
+    bottom: auto;
+    left: 235px;
+    right: 40px;
+    transform: translateY(-50%);
+    text-align: left;
+  }
+
+  #homeScreen .hero-content h1 {
+    margin: 0 0 8px;
+    font-size: 42px;
+    text-align: left;
+  }
+
+  #homeScreen .hero-content p {
+    font-size: 16px;
+    text-align: left;
+  }
+
+  #homeScreen .section-block {
+    width: calc(100% - 64px);
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 0 0;
+  }
+
+  #homeScreen .favorites-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    overflow: visible;
+  }
+
+  #homeScreen .favorite-card {
+    width: 125px;
+    min-width: 125px;
+    max-width: 125px;
+    min-height: 105px;
+    padding: 12px;
+  }
+
+  #homeScreen .quick-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  #homeScreen .quick-action-card {
+    min-height: 210px;
+  }
+
+  #homeScreen .quick-action-card img,
+  #homeScreen .moneygames-home-image img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+  }
+
+  #homeScreen .moneygames-home-image {
+    height: 130px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #homeScreen .quick-action-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 13px 14px;
+  }
+
+  #homeScreen .quick-action-subtitle {
+    display: block !important;
+    margin-top: 3px;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 12px;
+  }
+
+  /* Detailpagina's benutten de beschikbare laptopbreedte. */
+  .competition-detail-tabs {
+    width: 100%;
+    max-width: 900px;
+    gap: 8px;
+  }
+
+  .competition-detail-tab {
+    flex: 0 0 auto;
+    min-width: 115px;
+  }
+
+  .competition-overview-dynamic {
+    max-width: 900px;
+  }
+
+  .standings-scroll {
+    width: 100%;
+  }
+
+  .standings-table-full {
+    min-width: 1050px;
+  }
+
+  /* Competitie detail op desktop over de volledige contentbreedte */
+  #competitionDetailScreen .content {
+    width: calc(100% - 64px);
+    max-width: none;
+  }
+
+  #competitionDetailScreen .competition-detail-tabs,
+  #competitionDetailScreen .competition-overview-dynamic {
+    width: 100%;
+    max-width: none;
+  }
+
+}
