@@ -91,3 +91,12 @@ De mapinhoud van deze ZIP is bedoeld voor de root van de GitHub Pages-testpublic
 - De zwevende wisselknop wordt uitsluitend op de hoofdschermen van Pool en Darts geladen, niet op het algemene login- of keuzescherm.
 - De wisselknop staat op mobiele schermen iets lager om afstand te houden van de statusbalk.
 - De algemene shell-cache is verhoogd naar v4; de Pool-cache naar v61; de Darts-shell naar 7.10.38.
+
+## Correctie Pool-homebanner en wisselknop v0.6
+
+- De Pool-homebanner gebruikt exact hetzelfde transparante originele Bal Enzo-logo als Darts (`darts/logo.png`), inclusief de originele tekst “BILLIARDS & DARTS”.
+- Onder het logo staat afzonderlijk “POOL” in dezelfde oranje typografie als “DARTS” op het Darts-beginscherm. De bestaande Pool-heroachtergrondfoto blijft behouden.
+- Voor de Pool-banner is een nieuw, uniek afbeeldingsbestand (`balenzo-pool-hero-v1.png`) gebruikt zodat een eerder gecachete, foutieve horizontale afbeelding niet opnieuw wordt getoond.
+- De zwevende wisselknop verschijnt uitsluitend wanneer het Home-scherm actief is: `#homeScreen.active` in Pool en de `home`-route in Darts. Op andere interne schermen en detailpagina’s wordt de knop verborgen.
+- De knop staat op mobiele schermen 18 px lager dan voorheen.
+- Pool-service-workercache verhoogd naar v63; Darts-shellcache verhoogd naar 7.10.39-shell. De bijgewerkte switcherbestanden gebruiken versie 3.
