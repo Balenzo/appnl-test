@@ -1,4 +1,4 @@
-const APP_VERSION = '7.10.37-shell';
+const APP_VERSION = '7.10.38-shell';
 const SCOPE_SEGMENT = new URL(self.registration.scope).pathname.split('/').filter(Boolean)[0] || 'root';
 const CACHE_PREFIX = `balenzo-darts-${SCOPE_SEGMENT}-`;
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
@@ -24,8 +24,8 @@ const PRECACHE = [
   './admin.html',
   './admin.js?v=7.10.29',
   './admin.css?v=7.10.29',
-  './switcher.css?v=1',
-  './switcher.js?v=1',
+  './switcher.css?v=2',
+  './switcher.js?v=2',
   './module-guard.js?v=1',
   '../gateway-config.js?v=1'
 ];

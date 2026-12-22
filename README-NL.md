@@ -80,3 +80,14 @@ De mapinhoud van deze ZIP is bedoeld voor de root van de GitHub Pages-testpublic
 - Het centrale logo in beide tegels is vervangen door het originele transparante Bal Enzo-logo uit `darts/logo.png`, inclusief de originele tekst “BILLIARDS & DARTS”.
 - Het foutief gegenereerde woordmerk is onder het originele logo donker gemaskeerd met een zachte overgang; de sportillustratie, omlijsting en DARTS/POOL-tekst blijven zichtbaar.
 - De shell-cache is verhoogd naar v3 zodat de bijgewerkte sportafbeeldingen na publicatie opnieuw worden opgehaald.
+
+
+## Visuele correctie sportkeuze v0.5
+
+- De Darts- en Pool-keuzeafbeeldingen zijn opnieuw samengesteld met het originele transparante Bal Enzo-logo uit `darts/logo.png` (inclusief `BILLIARDS & DARTS`).
+- De Darts- en Pool-illustraties gebruiken geen vierkante zwarte achtergrond of gegenereerd woordmerk; de artwork staat transparant op de donkerblauwe kaart.
+- De sportnaam wordt afzonderlijk en in oranje weergegeven: DARTS of POOL.
+- De keuzekaarten sluiten aan op de navy/blauwe en oranje huisstijl van Bal Enzo.
+- De zwevende wisselknop wordt uitsluitend op de hoofdschermen van Pool en Darts geladen, niet op het algemene login- of keuzescherm.
+- De wisselknop staat op mobiele schermen iets lager om afstand te houden van de statusbalk.
+- De algemene shell-cache is verhoogd naar v4; de Pool-cache naar v61; de Darts-shell naar 7.10.38.

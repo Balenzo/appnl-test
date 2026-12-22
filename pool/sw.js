@@ -1,6 +1,6 @@
 const SCOPE_SEGMENT = new URL(self.registration.scope).pathname.split('/').filter(Boolean)[0] || 'root';
 const CACHE_PREFIX = `bal-enzo-pool-${SCOPE_SEGMENT}-`;
-const CACHE_NAME = CACHE_PREFIX + 'v60';
+const CACHE_NAME = CACHE_PREFIX + 'v61';
 
 const FILES_TO_CACHE = [
   './',
@@ -12,8 +12,8 @@ const FILES_TO_CACHE = [
   './icon.png',
   './logo.png',
   './hero.jpg',
-  './switcher.css?v=1',
-  './switcher.js?v=1',
+  './switcher.css?v=2',
+  './switcher.js?v=2',
   './module-guard.js?v=1',
   '../gateway-config.js?v=1',
   './logo-pool.svg'

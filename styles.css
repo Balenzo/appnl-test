@@ -36,11 +36,11 @@ input::placeholder{color:#8198b1}
 .login-footnote{margin-top:20px;padding-top:16px;border-top:1px solid #ffffff18;color:#a8bbd0;font-size:11px;line-height:1.55}
 .chooser-panel{padding:26px}
 .sport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
-.sport-card{display:block;min-width:0;text-decoration:none;color:white;border:0;border-radius:20px;background:transparent;box-shadow:0 12px 30px #0008;transition:transform .18s,filter .18s;overflow:hidden}
+.sport-card{display:block;min-width:0;text-decoration:none;color:white;border:1px solid #28547e;border-radius:20px;background:linear-gradient(155deg,rgba(17,48,80,.72),rgba(4,17,31,.94));box-shadow:0 12px 30px #0008,inset 0 1px #ffffff12;transition:transform .18s,filter .18s;overflow:hidden;padding:7px 7px 2px}
 .sport-card:hover{transform:translateY(-3px);filter:drop-shadow(0 0 12px #ff941833)}
 .sport-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.sport-image{display:block;width:100%;aspect-ratio:552/586;overflow:hidden;padding:0;background:#06182b;border:1px solid #24517c;border-radius:19px}
-.sport-image img{display:block;width:100%;height:100%;object-fit:cover}
+.sport-image{display:block;position:relative;width:100%;aspect-ratio:640/600;overflow:visible;padding:0;background:transparent;border:0;border-radius:0}
+.sport-image img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 12px #0005)}
 .sport-card-bottom{display:none}
 .text-button{display:block;margin:20px auto 0;padding:8px 14px;border:0;background:transparent;color:#b8c9dc;text-decoration:underline;text-underline-offset:4px;font-size:13px}
 .text-button:hover{color:var(--accent)}
@@ -54,7 +54,8 @@ footer{text-align:center;color:#7890aa;font-size:11px;margin:18px 0 0;letter-spa
   .panel{padding:21px 17px;border-radius:20px}
   .panel h1{font-size:27px}
   .sport-grid{gap:9px}
-  .sport-image{border-radius:16px}
+  .sport-card{border-radius:16px;padding:5px 5px 1px}
+  .sport-image{border-radius:0}
 }
 @media(min-width:700px){
   .shell{width:min(100%,620px)}
