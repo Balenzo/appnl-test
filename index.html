@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="gateway-config.js?v=1"></script>
   <script defer src="gateway.js?v=1"></script>
@@ -24,7 +24,8 @@
 <body>
   <main class="shell">
     <header class="brand-head">
-      <img class="brand-logo" src="balenzo-clubapps.svg" alt="Bal Enzo Club Apps">
+      <img class="brand-logo" src="club-login-logo.png" alt="Bal Enzo – Billiards & Darts">
+      <div class="brand-subtitle">CLUB APP</div>
       <p>Jouw club. Jouw sport.</p>
     </header>
 
@@ -53,13 +54,11 @@
       <h1 id="choose-title">Kies jouw sport</h1>
       <p class="panel-intro">Je keuze wordt onthouden. Je kunt later altijd wisselen.</p>
       <div class="sport-grid">
-        <a class="sport-card darts-card" href="darts/" data-sport="darts">
-          <div class="sport-image"><img src="darts/logo.png" alt="Bal Enzo Darts"></div>
-          <div class="sport-card-bottom"><span>Darts</span><b>›</b></div>
+        <a class="sport-card darts-card" href="darts/" data-sport="darts" aria-label="Open Bal Enzo Darts">
+          <div class="sport-image"><img src="darts-choice.png" alt="Bal Enzo Darts – dartbord met het originele Bal Enzo-logo"></div>
         </a>
-        <a class="sport-card pool-card" href="pool/" data-sport="pool">
-          <div class="sport-image"><img src="pool/logo-pool.svg" alt="Bal Enzo Pool"></div>
-          <div class="sport-card-bottom"><span>Pool</span><b>›</b></div>
+        <a class="sport-card pool-card" href="pool/" data-sport="pool" aria-label="Open Bal Enzo Pool">
+          <div class="sport-image"><img src="pool-choice.png" alt="Bal Enzo Pool – poolballen met het originele Bal Enzo-logo"></div>
         </a>
       </div>
       <button id="logout-button" class="text-button" type="button">Uitloggen</button>

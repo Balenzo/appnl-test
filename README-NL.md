@@ -14,29 +14,19 @@ Ook als iemand rechtstreeks de Pool- of Darts-submap opent, controleert de modul
 
 Na de eerste keuze wordt Pool of Darts onthouden in de browser. In beide hoofdapplicaties staat rechtsboven een kleine knop om rechtstreeks naar de andere sport te wisselen. De knop verandert geen account of spelersprofiel; functies die een account van de gekozen sport nodig hebben, blijven de eigen authenticatie van die sport gebruiken.
 
-## Belangrijk vóór publicatie op appnltest
+## Afspraak voor de persoonlijke testomgeving appnltest
 
-**Deze ZIP is de eerste front-end-integratiebasis, geen veilig afgesloten backend-testomgeving. Publiceer of gebruik hem nog niet voor echte wedstrijden, reservaties, privéberichten, scorebordregistraties of andere schrijfacties.**
-
-De meegeleverde originele Pool- en Darts-code bevat nog de bestaande productieconfiguraties:
+`appnltest` is bedoeld als persoonlijke testversie. Deze versie gebruikt voorlopig de bestaande productie-backends:
 
 - Pool Supabase: `pjjvnibspbdhdzbzblsv`
 - Darts Supabase: `yqrmubeihisuasgnvahn`
 - Pool CueScore Worker: `https://balenzo-cuescore.nicolasmintjens.workers.dev/`
 
-De algemene inlogpagina gebruikt de bestaande publieke/publishable Supabase-sleutels om bestaande accounts in één van beide projecten te herkennen. De apps zelf gebruiken eveneens nog hun bestaande productieconfiguraties. Dit is bewust niet automatisch naar een verzonnen testproject omgezet.
+Er worden dus geen extra Supabase-projecten of Cloudflare Workers aangemaakt voor deze eerste persoonlijke testfase. Dit maakt het mogelijk om met de bestaande Pool- of Darts-account in te loggen en de geïntegreerde navigatie te testen.
 
-Voor veilig testen moeten we eerst:
+**Let op:** acties die gegevens opslaan, wijzigen of verwijderen, komen hierdoor in de bestaande productiegegevens terecht. Gebruik `appnltest` voorlopig vooral om inloggen, schermen, navigatie en het wisselen tussen Pool en Darts te controleren. Maak geen testwedstrijden, reservaties, berichten of scorebordregistraties aan tenzij je bewust echte gegevens wilt toevoegen.
 
-1. Een afzonderlijk test-Supabase-project voor Pool voorzien.
-2. Een afzonderlijk test-Supabase-project voor Darts voorzien.
-3. De benodigde schema's, tabellen, policies, functies en testdata gecontroleerd klaarzetten in die testprojecten.
-4. De toegestane Supabase Auth-redirectadressen voor `appnltest` toevoegen, zodat registratie en wachtwoordherstel correct terugkeren.
-5. Alle Pool- en Darts-clientconfiguraties in deze testkopieën naar de juiste testprojecten laten verwijzen.
-6. De Pool Cloudflare Worker als aparte test-Worker beschikbaar maken en de test-Pool-app daarnaar laten verwijzen.
-7. De testscoreborden pas koppelen nadat de Darts-testdatabase actief is.
-
-De Pool- en Darts-productieprojecten en de bestaande scorebordregistraties worden door deze ZIP niet aangepast.
+De bestaande productiepublicaties blijven staan. Deze ZIP is een kopie voor de nieuwe route `/appnltest/`; hij overschrijft de huidige Pool- of Darts-publicatie niet.
 
 ## PWA en service workers
 
@@ -57,11 +47,36 @@ De mapinhoud van deze ZIP is bedoeld voor de root van de GitHub Pages-testpublic
 ## Bestandsindeling
 
 - `index.html`, `styles.css`, `gateway.js`, `gateway-config.js`: algemene inlog- en keuzelaag.
-- `balenzo-clubapps.svg`: algemeen Bal Enzo Club Apps-logo.
+- `club-app-logo.png`: definitief algemeen Bal Enzo Club App-logo (inclusief Billiards & Darts en Club App), ook gebruikt als basis voor de PWA-iconen.
 - `pool/`: Pool-app, met een eerste eigen Bal Enzo Pool-logo in `logo-pool.svg`.
 - `darts/`: Darts-app, inclusief tablet- en beheerschermen.
 - `_backend-reference/`: SQL-, installatie- en changelogreferenties. Deze map begint met een underscore zodat GitHub Pages/Jekyll die normaal niet als website-inhoud publiceert.
 
 ## Pool-logo
 
-`pool/logo-pool.svg` is een eerste vectorconcept in de bestaande Bal Enzo wit/oranje-huisstijl. Het is bewust een afzonderlijk bestand, zodat we het later kunnen verfijnen zonder de Darts-branding te wijzigen.
+`pool/logo-pool.png` is het Pool-keuzelogo in dezelfde zwart/oranje omlijnde stijl als het bestaande Darts-appicoon. Het is uitsluitend bedoeld voor de sportkeuze; de bestaande Pool-appbranding blijft afzonderlijk behouden.
+
+
+## Branding-update v0.2
+
+- Het goedgekeurde vierkante Bal Enzo Club App-logo wordt gebruikt voor het algemene inlogscherm en de PWA-iconen (192, 512 en Apple Touch Icon).
+- De sportkeuze toont het bestaande Darts-appicoon en een bijpassend Pool-keuzelogo.
+
+
+## Visuele correctie sportkeuze v0.3
+
+- De sportkeuzekaarten gebruiken nu de eerder gemaakte, zwart-oranje Darts- en Pool-tegelafbeeldingen.
+- Het gegenereerde woordmerk in die afbeeldingen is afgedekt met het originele transparante Bal Enzo-logo uit de Darts-app, inclusief de tekst “Billiards & Darts”.
+- De extra tekststrook onder de kaarten is verwijderd; de DARTS- en POOL-aanduidingen staan al in de gekozen artwork.
+- De algemene inlogkop gebruikt het originele Bal Enzo-logo met daaronder “CLUB APP”.
+- De algemene PWA-iconen blijven de afzonderlijk goedgekeurde vierkante CLUB APP-afbeelding.
+- De algemene kleuren zijn aangescherpt naar het donkere navy/blauw met heldere oranje accenten uit de bestaande Bal Enzo-apps.
+- De shell-cache is verhoogd naar v2 en de nieuwe tegelafbeeldingen zijn toegevoegd aan de precache.
+
+
+## Correctie sportkeuze-afbeeldingen v0.4
+
+- De Darts- en Pool-keuzetegels gebruiken de eerder ontworpen zwart/oranje sportpanelen.
+- Het centrale logo in beide tegels is vervangen door het originele transparante Bal Enzo-logo uit `darts/logo.png`, inclusief de originele tekst “BILLIARDS & DARTS”.
+- Het foutief gegenereerde woordmerk is onder het originele logo donker gemaskeerd met een zachte overgang; de sportillustratie, omlijsting en DARTS/POOL-tekst blijven zichtbaar.
+- De shell-cache is verhoogd naar v3 zodat de bijgewerkte sportafbeeldingen na publicatie opnieuw worden opgehaald.
