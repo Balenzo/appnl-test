@@ -1,0 +1,76 @@
+-- C3D: functionele databaseproef. Alle wijzigingen in subtransactie teruggedraaid.
+-- Gebruik een vrij dartbord zonder actieve tablet; geen bestaande PIN wijzigen.
+CREATE OR REPLACE FUNCTION pg_temp.c3d_test() RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE a uuid; b uuid; p uuid; q uuid; m uuid; tok text; c text; j jsonb; r int; req uuid; ok boolean; err text; phase text:='Setup'; results jsonb:='[]';
+BEGIN
+ BEGIN
+ PERFORM pg_advisory_xact_lock(827364293::bigint);
+ SELECT id INTO a FROM public.profiles WHERE role='admin' LIMIT 1;
+ IF a IS NULL THEN RAISE EXCEPTION 'Geen adminprofiel'; END IF;
+ SELECT id INTO b FROM public.dartboards z WHERE active AND NOT EXISTS(SELECT 1 FROM public.dartboard_devices d WHERE d.board_id=z.id AND d.active AND d.revoked_at IS NULL) AND NOT EXISTS(SELECT 1 FROM public.darts_matches m WHERE m.board_id=z.id AND m.status IN ('in_progress','paused','awaiting_start_confirmation','awaiting_result_confirmation')) LIMIT 1;
+ IF b IS NULL THEN RAISE EXCEPTION 'Geen vrij ongeregistreerd bord; test gestopt zonder bestaande tablet te wijzigen'; END IF;
+ PERFORM set_config('request.jwt.claim.sub',a::text,true);
+ PERFORM set_config('request.jwt.claims',jsonb_build_object('sub',a,'role','authenticated')::text,true);
+ phase:='Tabletregistratie';
+ c:=public.create_board_pairing_code(b); j:=public.activate_dartboard(c,'C3D test'); tok:=j->>'device_token';
+ results:=results||jsonb_build_object('test',phase,'passed',tok IS NOT NULL AND (j->>'board_id')::uuid=b);
+ ok:=false; BEGIN PERFORM public.activate_dartboard(c,'C3D replay'); EXCEPTION WHEN OTHERS THEN ok:=true; END;
+ results:=results||jsonb_build_object('test','Activatiecode eenmalig','passed',ok);
+ j:=public.get_board_status(tok); results:=results||jsonb_build_object('test','Tablet opnieuw herkennen','passed',(j->>'board_id')::uuid=b AND (j->>'available')::boolean);
+ phase:='Spelers en PIN';
+ INSERT INTO public.club_players(first_name,last_name,display_name) VALUES('C3D','Test A','C3D Test A') RETURNING id INTO p;
+ INSERT INTO public.club_players(first_name,last_name,display_name) VALUES('C3D','Test B','C3D Test B') RETURNING id INTO q;
+ PERFORM public.set_player_pin(p,'1234'); PERFORM public.set_player_pin(q,'5678');
+ results:=results||jsonb_build_object('test','PIN gehasht','passed',(SELECT count(*)=2 AND bool_and(pin_hash NOT IN ('1234','5678')) FROM public.player_pins WHERE player_id IN(p,q)));
+ j:=public.verify_player_pin(p,'0000'); results:=results||jsonb_build_object('test','Foute PIN geweigerd','passed',NOT coalesce((j->>'success')::boolean,false));
+ j:=public.verify_player_pin(p,'1234'); results:=results||jsonb_build_object('test','Juiste PIN','passed',(j->>'success')::boolean);
+ phase:='Wedstrijd starten';
+ j:=public.create_practice_match(tok,p,q,'','',301,1,true,1,true); m:=(j->>'match_id')::uuid;
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m;
+ j:=public.confirm_match_start(tok,m,1,'1234',r);
+ results:=results||jsonb_build_object('test','Eerste startbevestiging','passed',j->>'status'='awaiting_start_confirmation');
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m;
+ j:=public.confirm_match_start(tok,m,2,'5678',r);
+ results:=results||jsonb_build_object('test','Dubbele startbevestiging','passed',j->>'status'='in_progress');
+ phase:='Score en undo';
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m; req:=gen_random_uuid();
+ j:=public.submit_darts_score(tok,m,180,r,req);
+ results:=results||jsonb_build_object('test','180 correct verwerkt','passed',(j->>'player1_remaining')::int=121);
+ PERFORM public.submit_darts_score(tok,m,180,r,req);
+ results:=results||jsonb_build_object('test','Dubbele scoreaanvraag','passed',(SELECT count(*)=1 FROM public.darts_visits WHERE request_id=req));
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m; PERFORM public.undo_darts_score(tok,m,r);
+ results:=results||jsonb_build_object('test','Undo herstelt score','passed',EXISTS(SELECT 1 FROM public.darts_legs WHERE match_id=m AND player1_remaining=301 AND current_side=1));
+ phase:='Pauze';
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m; PERFORM public.set_board_match_paused(tok,m,true,r);
+ results:=results||jsonb_build_object('test','Pauzeren','passed',EXISTS(SELECT 1 FROM public.darts_matches WHERE id=m AND status='paused'));
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m; PERFORM public.set_board_match_paused(tok,m,false,r);
+ results:=results||jsonb_build_object('test','Hervatten','passed',EXISTS(SELECT 1 FROM public.darts_matches WHERE id=m AND status='in_progress'));
+ phase:='Bust en checkout';
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m; PERFORM public.submit_darts_score(tok,m,180,r,gen_random_uuid());
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m; PERFORM public.submit_darts_score(tok,m,0,r,gen_random_uuid());
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m; j:=public.submit_darts_score(tok,m,180,r,gen_random_uuid());
+ results:=results||jsonb_build_object('test','Bust behoudt resterende score','passed',(j->>'bust')::boolean AND (j->>'player1_remaining')::int=121);
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m; PERFORM public.submit_darts_score(tok,m,0,r,gen_random_uuid());
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m; j:=public.submit_darts_score(tok,m,121,r,gen_random_uuid(),3,1,true,false);
+ results:=results||jsonb_build_object('test','Checkout en wedstrijdwinst','passed',(j->>'checkout')::boolean AND (j->>'winner_side')::int=1 AND j->>'status'='awaiting_result_confirmation');
+ phase:='Resultaat bevestigen';
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m; j:=public.confirm_match_result(tok,m,1,'1234',r);
+ results:=results||jsonb_build_object('test','Eerste resultaatbevestiging','passed',NOT (j->>'all_confirmed')::boolean);
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m;
+ j:=public.finalize_board_match(tok,m,r);
+ ok:=coalesce((j->>'success')::boolean=false AND j->>'code'='CONFIRMATIONS_MISSING' AND (j->>'confirmations')::int=1 AND (j->>'required_confirmations')::int=2,false)
+ AND EXISTS(SELECT 1 FROM public.darts_matches WHERE id=m AND status='awaiting_result_confirmation' AND result_processed=false);
+ results:=results||jsonb_build_object('test','Vroegtijdige afsluiting geweigerd','passed',ok,'details',j::text);
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m; j:=public.confirm_match_result(tok,m,2,'5678',r);
+ results:=results||jsonb_build_object('test','Dubbele resultaatbevestiging','passed',(j->>'all_confirmed')::boolean);
+ SELECT revision INTO r FROM public.darts_matches WHERE id=m; j:=public.finalize_board_match(tok,m,r);
+ results:=results||jsonb_build_object('test','Resultaat definitief verwerkt','passed',(j->>'result_processed')::boolean AND j->>'status'='completed');
+ j:=public.get_board_status(tok); results:=results||jsonb_build_object('test','Bord opnieuw vrij','passed',(j->>'available')::boolean);
+ SET CONSTRAINTS ALL IMMEDIATE;
+ RAISE EXCEPTION USING ERRCODE='ZX001',MESSAGE='C3D rollback';
+ EXCEPTION WHEN SQLSTATE 'ZX001' THEN NULL;
+ WHEN OTHERS THEN results:=results||jsonb_build_object('test',phase,'passed',false,'details',SQLSTATE||': '||SQLERRM);
+ END;
+ RETURN results;
+END $$;
+SELECT t.test,t.passed,t.details FROM jsonb_to_recordset(pg_temp.c3d_test()) AS t(test text,passed boolean,details text);

@@ -1,0 +1,1007 @@
+:root{color-scheme:dark;--bg:#071a2c;--panel:#102d43;--panel2:#123d66;--blue:#1748d8;--cyan:#9be9f5;--line:#23617b;--green:#00d936;--red:#ed2671;--muted:#a9c7d7}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:#eafaff;font-family:Arial,Helvetica,sans-serif}button,input,select{font:inherit}button{border:1px solid #34778b;border-radius:8px;background:#155a69;color:white;font-weight:700;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45}.screen{height:100dvh;max-height:100dvh;padding:clamp(8px,1.3vh,16px);display:flex;flex-direction:column;gap:clamp(7px,1vh,12px);overflow:hidden}.top{height:44px;min-height:44px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px}.top img{height:36px;width:36px;object-fit:contain}.top h1{font-size:clamp(19px,2.4vh,28px);margin:0}.top .spacer{flex:1}.smallbtn{padding:9px 14px;font-size:clamp(12px,1.5vh,16px)}.home-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.home-actions button{min-height:54px;font-size:clamp(13px,1.8vh,19px);padding:8px}.home-layout{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0;flex:1}.match-panel,.promo{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:0;overflow:auto}.match-panel h2,.promo h2{margin:0 0 10px;font-size:clamp(18px,2vh,24px)}label{display:block;color:var(--muted);font-size:13px;margin:8px 0 4px}select,input{width:100%;min-height:42px;border:1px solid #4185a0;border-radius:7px;background:#123d66;color:white;padding:8px 10px}.match-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}.match-row{width:100%;text-align:left;padding:10px;display:flex;justify-content:space-between;gap:8px;align-items:center;background:#153e5a}.match-row small{display:block;color:#b9d8e6;font-weight:400;margin-top:4px}.empty{color:var(--muted);font-size:14px}.promo{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#153f54,#10283a)}.promo-logo{max-width:45%;max-height:95px;object-fit:contain}.promo h2{font-size:clamp(22px,3vh,34px);letter-spacing:1px;margin:6px}.promo .tag{font-size:clamp(13px,1.8vh,19px);color:var(--cyan);margin:0 0 10px}.promo-inner{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin-top:8px}.steps{text-align:left;font-size:clamp(12px,1.55vh,17px);line-height:1.55;flex:1}.qr{width:min(27vh,190px);height:min(27vh,190px);background:white;padding:7px;border-radius:8px;display:grid;place-items:center}.qr img,.qr canvas{max-width:100%;max-height:100%}.promo-url{font-size:12px;color:#c3dce7;margin-top:7px}.score-head{display:grid;grid-template-columns:1fr 1fr;gap:2px}.player-head{text-align:center;background:#0c2438;padding:8px 4px;font-size:clamp(16px,2.2vh,24px);font-weight:700}.legs{display:grid;grid-template-columns:1fr 72px 72px 1fr;background:#143f9f;text-align:center;align-items:center;min-height:46px;font-size:clamp(15px,2vh,21px)}.legs b{padding:8px;background:#164cdb}.scores{display:grid;grid-template-columns:1fr 1fr;gap:3px;flex:1;min-height:0}.score-card{background:#123ed1;display:flex;align-items:center;justify-content:center;color:#b9f4ff;font-size:clamp(65px,15vh,170px);font-weight:300;letter-spacing:-3px;min-height:0}.score-card.active{outline:3px solid #31d9f4;outline-offset:-3px}.averages{display:grid;grid-template-columns:1fr 1fr;text-align:center;background:#123d91;padding:9px;font-size:clamp(15px,2.2vh,23px);color:#c6f4fb}.entry{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;min-height:54px}.entry-value{background:#a7eff4;color:#16405b;text-align:center;padding:11px;font-size:clamp(18px,2.5vh,27px);min-height:50px}.undo{font-size:32px;width:60px;height:52px;background:transparent;color:#143fff;border:0}.key-area{display:grid;grid-template-columns:minmax(0,3fr) minmax(100px,.8fr);gap:7px;min-height:0;max-height:38vh}.keypad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:4px}.keypad button{font-size:clamp(25px,4.4vh,48px);background:#123f85;border:0;border-radius:2px;color:#b9f7ff}.keypad .clear{background:var(--red)}.keypad .ok{background:var(--green);color:white}.sidekeys{display:grid;grid-template-rows:1.2fr repeat(4,1fr);gap:3px}.sidekeys button,.sidekeys select{font-size:clamp(14px,2vh,20px);padding:4px;background:#102e58;text-align:center}.sidekeys label{margin:0;font-size:10px}.status{min-height:20px;color:#a8e8f4;font-size:13px;text-align:center}.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:18px;z-index:5}.dialog{width:min(560px,100%);max-height:90dvh;overflow:auto;background:#102d43;border:1px solid var(--line);border-radius:14px;padding:18px}.dialog h2{margin-top:0}.dialog .actions{display:flex;gap:8px;margin-top:14px}.dialog button{padding:12px;flex:1}.dialog .field{margin:12px 0}.notice{color:#ffd7a3}.hidden{display:none!important}.loading{text-align:center;padding:20vh 10px}@media(max-width:700px){.home-layout{grid-template-columns:1fr;grid-template-rows:1fr auto}.promo{min-height:34vh}.promo-logo{max-height:60px}.qr{width:18vh;height:18vh}.steps{font-size:11px}.key-area{max-height:40vh}.legs{grid-template-columns:1fr 48px 48px 1fr}.score-card{font-size:clamp(56px,13vh,120px)}}
+
+/* V7 portrait refinement: no planned-match column on the tablet start screen */
+.screen{padding:clamp(10px,1.5vh,20px);gap:clamp(8px,1.1vh,14px)}
+.top{height:50px;min-height:50px}.top img{height:40px;width:40px}
+.home-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.home-actions button{min-height:clamp(64px,8vh,100px);font-size:clamp(16px,2.1vh,23px);border-radius:10px}
+.home-layout{display:block;flex:1;min-height:0}
+.promo{height:100%;width:100%;overflow:hidden;padding:clamp(18px,3vh,36px);gap:clamp(12px,2.4vh,28px);border-radius:14px}
+.promo-brand{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,48px);width:100%}
+.promo-logo{max-width:38%;max-height:clamp(110px,22vh,250px)}
+.promo h2{font-size:clamp(28px,4.2vh,48px);margin:0 0 8px}
+.promo .tag{font-size:clamp(16px,2.3vh,25px);margin:0}
+.promo-inner{max-width:900px;gap:clamp(20px,4vw,56px);margin-top:0}
+.steps{font-size:clamp(16px,2.1vh,24px);line-height:1.75}
+.qr{width:clamp(150px,25vh,260px);height:clamp(150px,25vh,260px);padding:10px}
+.promo-url{font-size:clamp(13px,1.7vh,18px)}
+/* Large, full-height portrait scoring layout based on the reference photo */
+.score-head{min-height:48px}.player-head{font-size:clamp(18px,2.5vh,28px);padding:8px 4px}
+.legs{min-height:48px;font-size:clamp(17px,2.2vh,24px)}
+.scores{flex:1 1 auto;min-height:180px}
+.score-card{font-size:clamp(88px,17vh,210px);letter-spacing:-4px}
+.averages{min-height:58px;padding:12px 8px;font-size:clamp(17px,2.3vh,25px)}
+.entry{min-height:62px;grid-template-columns:1fr 64px}
+.entry-value{min-height:58px;font-size:clamp(21px,2.8vh,30px);display:flex;align-items:center;justify-content:center}
+.undo{width:64px;height:58px;font-size:42px}
+.key-area{flex:0 0 clamp(230px,36vh,430px);max-height:38vh;grid-template-columns:minmax(0,3fr) minmax(110px,.75fr);gap:8px}
+.keypad{gap:5px}.keypad button{font-size:clamp(30px,5vh,56px);border-radius:3px}
+.sidekeys{gap:4px}.sidekeys button,.sidekeys select{font-size:clamp(15px,2.2vh,22px);min-height:42px}
+.status{min-height:18px}
+@media(max-width:700px){.home-layout{display:block;grid-template-columns:none;grid-template-rows:none}.promo{min-height:0;height:100%;padding:14px}.promo-logo{max-height:18vh;max-width:38%}.promo-inner{gap:12px}.steps{font-size:clamp(13px,1.9vh,18px)}.qr{width:min(22vh,180px);height:min(22vh,180px)}.score-card{font-size:clamp(76px,15vh,150px)}.key-area{max-height:37vh;flex-basis:34vh}.legs{grid-template-columns:1fr 48px 48px 1fr}}
+
+/* Tablet activation: show and accept the complete 16-character hexadecimal pairing code. */
+#code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(18px,2.4vh,26px);font-weight:700;letter-spacing:.12em;text-transform:uppercase;min-height:54px;width:100%;max-width:100%;}
+
+/* V7.0 tablet home: dedicated competition entry points, promo remains the main standby view */
+.competition-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.competition-actions button{min-height:clamp(48px,6vh,72px);font-size:clamp(15px,2vh,21px);background:#174a76;border-radius:10px}
+.resume-match{min-height:44px;padding:8px 14px;background:#8b5a16;border-color:#c58c35}
+.promo{flex:1;min-height:0}
+.dialog input:not([type=checkbox]){min-height:48px;font-size:17px}
+.dialog .field{margin:9px 0}
+@media(max-height:700px){.competition-actions button{min-height:42px}.promo{padding:12px}.promo-brand{gap:14px}.promo-logo{max-height:14vh}.promo-inner{gap:10px}.steps{font-size:clamp(12px,1.7vh,16px)}.qr{width:min(18vh,150px);height:min(18vh,150px)}}
+
+/* V7.0.5 – Bal Enzo zwart/oranje scorebordthema (alleen wedstrijdmodus) */
+:root{
+  --bg:#08090b;
+  --panel:#151719;
+  --panel2:#202326;
+  --blue:#f58212;
+  --cyan:#ffb34d;
+  --line:#a84e08;
+  --green:#ff8500;
+  --red:#b9273d;
+  --muted:#c5c5c5;
+}
+/* scoreheader en legs */
+.score-head{gap:3px}
+.player-head{background:linear-gradient(180deg,#24272a,#151719);color:#fff;border-top:2px solid #e87508;border-bottom:1px solid #70400f}
+.legs{background:#242629;color:#f5f5f5;border:1px solid #8e4a12}
+.legs b{background:#e87508;color:#111}
+/* grote resterende scores */
+.scores{gap:4px}
+.score-card{background:linear-gradient(145deg,#292c2f 0%,#111315 100%);color:#fff;border:1px solid #4a4d50;text-shadow:0 2px 8px #000;}
+.score-card.active{outline:3px solid #ff8a16;outline-offset:-3px;background:linear-gradient(145deg,#3a2817 0%,#171411 100%);color:#ffb347;box-shadow:inset 0 0 28px #e8750826}
+.averages{background:#1d2022;color:#f3f3f3;border-top:1px solid #9a4e10;border-bottom:1px solid #9a4e10}
+.entry-value{background:#202326;color:#fff;border:1px solid #a95813;border-radius:6px}
+.undo{color:#ff941f;background:#21180f;border:1px solid #75400f;border-radius:7px}
+/* cijferblok en bediening */
+.keypad button{background:linear-gradient(145deg,#292c2f,#17191b);border:1px solid #75400f;color:#fff;border-radius:6px;box-shadow:inset 0 1px 0 #ffffff12}
+.keypad button:active,.sidekeys button:active{background:#f58212;color:#111}
+.keypad .clear{background:#692b25;color:#fff;border-color:#a74732}
+.keypad .ok{background:linear-gradient(180deg,#ff9b20,#e87508);color:#111;border:1px solid #ffb34d;font-weight:800}
+.sidekeys button,.sidekeys select{background:linear-gradient(145deg,#292c2f,#17191b);color:#fff;border:1px solid #75400f;border-radius:6px}
+.sidekeys label{color:#f0b36e}
+.status{color:#ffb347}
+.top{border-bottom-color:#8f4b10}
+.top .smallbtn{background:#292c2f;border-color:#a95813;color:#ffb347}
+.dialog{background:#17191b;border-color:#a95813;color:#f7f7f7}
+.dialog input:not([type=checkbox]),.dialog select{background:#24272a;border-color:#a95813;color:#fff}
+.dialog button{background:linear-gradient(180deg,#ff9b20,#e87508);border-color:#ffb34d;color:#111}
+
+
+/* V7.0.6 – volledige Bal Enzo zwart/oranje huisstijl op start- en wedstrijdscherm */
+:root{
+  color-scheme:dark;
+  --bg:#08090b;
+  --panel:#151719;
+  --panel2:#202326;
+  --blue:#f58212;
+  --cyan:#ffb34d;
+  --line:#a84e08;
+  --green:#ff8500;
+  --red:#b9273d;
+  --muted:#c5c5c5;
+}
+html,body{background:#08090b;color:#f7f7f7}
+.screen{background:radial-gradient(ellipse at 50% 30%,#17191b 0%,#08090b 72%)}
+.top{border-bottom-color:#8f4b10}
+.top .smallbtn{background:linear-gradient(180deg,#292c2f,#17191b);border:1px solid #a95813;color:#ffb347}
+.home-actions button,.competition-actions button{
+  background:linear-gradient(145deg,#292c2f 0%,#17191b 100%);
+  color:#fff;border:1px solid #a95813;border-radius:9px;
+  box-shadow:inset 0 1px 0 #ffffff12;
+}
+.home-actions button:first-child,.home-actions button:nth-child(2){border-color:#e87508}
+.home-actions button:active,.competition-actions button:active{background:linear-gradient(180deg,#ff9b20,#e87508);color:#111}
+.competition-actions button{background:linear-gradient(145deg,#292c2f,#17191b);border-color:#a95813}
+.resume-match{background:linear-gradient(180deg,#ff9b20,#e87508)!important;color:#111!important;border:1px solid #ffb34d!important;font-weight:800}
+.promo{
+  background:radial-gradient(ellipse at 50% 10%,#25282b 0%,#151719 48%,#090a0c 100%);
+  border:1px solid #a95813;box-shadow:inset 0 1px 0 #ffffff10;
+}
+.promo h2{color:#fff}
+.promo .tag{color:#ffb347}
+.steps,.steps b{color:#f5f5f5}
+.promo-url{color:#ffb347}
+.qr{border:2px solid #f58212;box-shadow:0 0 0 3px #f5821220}
+.match-panel,.dialog{background:linear-gradient(145deg,#202326,#111315);border-color:#a95813;color:#f7f7f7}
+.match-panel h2,.dialog h2{color:#ffb347}
+.match-row{background:#24272a;border:1px solid #75400f;color:#fff}
+.match-row small,.empty{color:#c5c5c5}
+label{color:#ffbd75}
+select,input{background:#24272a;border-color:#a95813;color:#fff}
+button{background:linear-gradient(145deg,#292c2f,#17191b);border-color:#75400f;color:#fff}
+.dialog button{background:linear-gradient(180deg,#ff9b20,#e87508);border-color:#ffb34d;color:#111}
+
+/* V7.0.7 – volledig interactief startscherm volgens goedgekeurde Bal Enzo mock-up */
+:root{--be-black:#08090b;--be-panel:#151719;--be-orange:#f58212;--be-orange2:#ff9b1f;--be-white:#f7f7f7;--be-muted:#d2d2d2}
+body{background:var(--be-black);color:var(--be-white)}
+.home-screen{width:100%;max-width:1180px;margin:0 auto;padding:clamp(8px,1.4vh,18px) clamp(10px,2vw,24px);gap:clamp(7px,1.1vh,13px);overflow-y:auto;overflow-x:hidden;background:radial-gradient(ellipse at 82% 4%,#302013 0,transparent 23%),linear-gradient(145deg,#090a0c,#111214 55%,#08090b)}
+.home-screen .top{height:38px;min-height:38px;border-bottom:1px solid #6f390d;padding-bottom:5px}
+.home-screen .top img{height:31px;width:31px}
+.home-screen .top h1{font-size:clamp(15px,1.9vh,21px)}
+.home-screen .smallbtn,.home-tool{background:#17191c;border:1px solid #8a4b16;color:#ffad4b}
+.home-tool{width:38px;height:34px;border-radius:8px;font-size:25px;line-height:1;padding:0}
+.home-screen-content{display:grid;grid-template-rows:auto auto 1fr auto;gap:clamp(9px,1.5vh,18px);min-height:0;flex:1}
+.brand-hero{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(112px,17vh,205px);padding:4px 12px 0;isolation:isolate;overflow:hidden}
+.brand-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 0 64%,#17100b88 78%,transparent),linear-gradient(145deg,transparent 0 18%,#f5821222 18.3% 20%,transparent 20.3%);pointer-events:none}
+.brand-mark{width:clamp(62px,10vh,112px);height:clamp(62px,10vh,112px);object-fit:contain;filter:drop-shadow(0 0 8px #f5821255)}
+.brand-hero h2{font-size:clamp(23px,4.2vh,46px);font-style:italic;font-weight:900;letter-spacing:.04em;margin:4px 0 1px;color:#fff}
+.brand-hero h2 em{font-style:italic;color:var(--be-orange)}
+.brand-hero p{font-size:clamp(12px,1.9vh,21px);margin:2px 0 0;color:#e5e5e5}
+.brand-darts{position:absolute;right:2%;top:4%;display:flex;gap:5px;transform:rotate(-25deg);opacity:.7;pointer-events:none}
+.brand-darts span{font-size:clamp(28px,6vh,60px);color:var(--be-orange);text-shadow:0 2px 5px #000}
+.choose-heading{display:flex;align-items:center;justify-content:center;gap:13px;text-align:center}
+.choose-heading>span{font-size:clamp(34px,5vh,54px);line-height:1;color:var(--be-orange)}
+.choose-heading h2{font-size:clamp(22px,3.8vh,40px);margin:0;font-weight:900}
+.choose-heading i{display:block;width:clamp(75px,15vw,150px);height:4px;border-radius:5px;background:var(--be-orange);margin:7px auto 0}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vh,16px);min-height:0}
+.game-card{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(3px,.7vh,8px);padding:clamp(8px,1.5vh,17px) clamp(8px,2vw,22px);border:2px solid var(--be-orange);border-radius:clamp(15px,2.4vh,25px);background:radial-gradient(ellipse at 50% 0%,#242629,#111214 70%);color:#fff;box-shadow:inset 0 0 18px #0008,0 3px 12px #0005;text-align:center;min-width:0}
+.game-card:active{transform:scale(.985);background:#292016}
+.game-icon{height:clamp(34px,6.2vh,66px);display:flex;align-items:center;justify-content:center;color:#fff;font-size:clamp(35px,6.5vh,66px);line-height:1;position:relative}
+.people-icon{font-size:clamp(38px,6.8vh,70px)}.people-icon b{font-size:.76em;color:var(--be-orange);margin-left:-.23em}
+.bars-icon{gap:5px;align-items:end;padding-bottom:4px}.bars-icon i{display:block;width:clamp(9px,1.5vw,17px);border:3px solid #fff;background:var(--be-orange);border-radius:4px;height:38%}.bars-icon i:nth-child(2){height:70%}.bars-icon i:nth-child(3){height:100%}
+.trophy-icon{font-size:clamp(43px,7vh,72px);color:#fff}.trophy-icon b{position:absolute;font-size:.35em;color:var(--be-orange);top:35%;left:44%}
+.podium-icon{align-items:end;gap:3px}.podium-icon i,.podium-icon b{font-style:normal;font-size:clamp(17px,2.8vh,28px);font-weight:900;border:3px solid white;border-radius:5px 5px 0 0;padding:5px 8px 2px}.podium-icon i{height:56%;}.podium-icon b{height:100%;color:var(--be-orange);font-size:clamp(22px,3.5vh,35px)}
+.game-card>strong{font-size:clamp(20px,3.3vh,36px);line-height:1.05}
+.game-description{font-size:clamp(11px,1.8vh,19px);line-height:1.28;color:#ededed}
+.game-start{display:flex;align-items:center;justify-content:center;position:relative;width:100%;min-height:clamp(34px,5.2vh,56px);margin-top:clamp(2px,.5vh,6px);border-radius:13px;background:linear-gradient(180deg,#ff9416,#f07800);font-size:clamp(16px,2.5vh,27px);font-weight:900;color:#fff;box-shadow:inset 0 1px #ffbd62}
+.game-start b{position:absolute;right:8%;font-size:1.7em;line-height:.7}
+.home-resume{width:100%;font-size:clamp(13px,1.8vh,18px);border:1px solid #d88a26;background:#8b4b08;color:white}
+.install-footer{display:grid;grid-template-columns:minmax(58px,.23fr) minmax(0,1fr) auto;align-items:center;gap:clamp(10px,2vw,24px);border-top:1px solid #8a4b16;padding:clamp(10px,1.8vh,20px) clamp(4px,.8vw,10px) 2px;min-height:clamp(115px,19vh,205px);background:linear-gradient(90deg,#120e0b66,transparent)}
+.install-phone{font-size:clamp(48px,8vh,84px);color:var(--be-orange);text-align:center;line-height:1}
+.install-copy h3{font-size:clamp(15px,2.5vh,27px);margin:0 0 5px;color:#fff}.install-copy h3 em{font-style:normal;color:var(--be-orange)}
+.install-copy ol{margin:0;padding-left:1.2em;font-size:clamp(10px,1.55vh,16px);line-height:1.48;color:#f1f1f1}.install-copy li{padding-left:2px;margin:1px 0}.install-copy b{color:#fff}
+.install-hint{margin:4px 0 0;color:#c8c8c8;font-size:clamp(9px,1.2vh,13px)}
+.qr-wrap{display:flex;flex-direction:column;align-items:center;gap:5px}.qr{width:clamp(82px,14vh,150px);height:clamp(82px,14vh,150px);padding:6px;border:3px solid var(--be-orange);border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}.qr img,.qr canvas{max-width:100%;max-height:100%}.qr-wrap small{font-size:clamp(8px,1.1vh,11px);color:#ddd;text-align:center;max-width:140px}
+.home-screen .status{color:#ffb45c}
+@media(max-width:700px){
+ .home-screen{overflow-y:auto;padding:8px;min-height:100dvh;height:auto;max-height:none}
+ .home-screen-content{flex:none;grid-template-rows:auto auto auto auto}
+ .brand-hero{min-height:105px}.brand-mark{width:58px;height:58px}.brand-hero h2{font-size:clamp(21px,6vw,29px)}.brand-darts{opacity:.35}
+ .choose-heading h2{font-size:clamp(20px,5.5vw,28px)}
+ .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(150px,auto));gap:8px}
+ .game-card{padding:10px 7px;border-radius:14px;gap:5px}.game-icon{height:40px;font-size:40px}.game-card>strong{font-size:clamp(17px,4.7vw,23px)}.game-description{font-size:clamp(10px,2.8vw,13px)}.game-start{min-height:34px;font-size:15px;border-radius:9px}
+ .install-footer{grid-template-columns:minmax(0,1fr) auto;gap:9px;min-height:0;padding:12px 3px 5px}.install-phone{display:none}.install-copy h3{font-size:clamp(14px,4vw,18px)}.install-copy ol{font-size:clamp(10px,2.7vw,12px);line-height:1.45}.install-hint{font-size:9px}.qr{width:clamp(78px,22vw,112px);height:clamp(78px,22vw,112px);padding:4px}.qr-wrap small{font-size:8px;max-width:95px}
+}
+@media(max-width:360px){.game-grid{grid-template-columns:1fr;grid-template-rows:none}.game-card{min-height:145px}.install-footer{grid-template-columns:1fr}.qr-wrap{grid-row:1;justify-self:center}.install-copy{text-align:left}}
+@media(min-width:701px) and (max-height:850px){.brand-hero{min-height:100px}.brand-mark{width:60px;height:60px}.game-card{padding:6px 12px;gap:3px}.game-icon{height:34px}.install-footer{min-height:105px}.install-phone{font-size:50px}}
+@media(max-width:700px){html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}.home-screen{min-height:100svh;height:auto;max-height:none}.home-screen-content{padding-bottom:10px}}
+
+/* V7.0.8 – app-logo in de installatiepromotie */
+.install-phone{display:flex;align-items:center;justify-content:center;min-width:0}
+.install-phone img{display:block;width:clamp(58px,9vh,100px);height:clamp(58px,9vh,100px);object-fit:contain;border:2px solid var(--be-orange);border-radius:12px;background:#08090b;box-shadow:0 0 0 3px #f5821220}
+@media(max-width:700px){.install-footer{grid-template-columns:clamp(52px,15vw,76px) minmax(0,1fr) auto}.install-phone{display:flex}.install-phone img{width:clamp(48px,13vw,68px);height:clamp(48px,13vw,68px)}}
+@media(max-width:360px){.install-footer{grid-template-columns:1fr}.install-phone{grid-row:1;justify-self:center}.install-phone img{width:64px;height:64px}}
+
+/* V7.0.10 – het speltype-raster blijft altijd 2 x 2, ook op smalle schermen */
+.home-screen .game-grid,
+.game-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  grid-template-rows:repeat(2,minmax(0,1fr)) !important;
+  align-items:stretch;
+  min-width:0;
+}
+.home-screen .game-card,
+.game-card{
+  min-width:0;
+  min-height:0;
+  width:100%;
+  padding:clamp(5px,1.35vw,17px);
+  gap:clamp(2px,.65vw,8px);
+}
+@media(max-width:700px){
+  .home-screen .game-grid,.game-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows:repeat(2,minmax(112px,auto)) !important;
+    gap:clamp(6px,1.8vw,10px);
+  }
+  .home-screen .game-card,.game-card{padding:clamp(5px,1.5vw,10px);gap:clamp(2px,.7vw,5px);border-width:1.5px;border-radius:clamp(9px,2.5vw,15px)}
+  .home-screen .game-icon,.game-icon{height:clamp(25px,8vw,42px);font-size:clamp(25px,8vw,42px)}
+  .home-screen .people-icon,.people-icon{font-size:clamp(27px,8.5vw,44px)}
+  .home-screen .trophy-icon,.trophy-icon{font-size:clamp(29px,9vw,46px)}
+  .home-screen .game-card>strong,.game-card>strong{font-size:clamp(13px,3.9vw,22px);line-height:1.05}
+  .home-screen .game-description,.game-description{font-size:clamp(8px,2.45vw,13px);line-height:1.2}
+  .home-screen .game-start,.game-start{min-height:clamp(27px,7.8vw,38px);font-size:clamp(11px,3.2vw,16px);border-radius:8px;margin-top:2px}
+}
+@media(max-width:360px){
+  .home-screen .game-grid,.game-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-template-rows:repeat(2,minmax(105px,auto)) !important}
+  .home-screen .game-card,.game-card{min-height:0;padding:5px 4px;gap:2px}
+  .home-screen .game-card>strong,.game-card>strong{font-size:clamp(12px,4vw,15px)}
+  .home-screen .game-description,.game-description{font-size:clamp(8px,2.7vw,10px)}
+  .home-screen .game-start,.game-start{min-height:27px;font-size:12px}
+}
+
+/* V7.0.11 – challenge en individuele trainingskaarten */
+.home-screen-content{grid-template-rows:auto auto auto auto auto;gap:clamp(7px,1.1vh,13px)}
+.pin-note{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:3px 8px;border:1px solid #f58212;border-radius:20px;color:#ffe0a6;font-size:clamp(8px,1.15vh,12px);line-height:1.15;white-space:normal}
+.challenge-icon{color:#ff9416;text-shadow:0 1px 0 #fff;font-size:clamp(34px,6.2vh,62px)}
+.exercise-heading{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;color:#fff;text-align:center;font-size:clamp(16px,2.7vh,28px);font-weight:900}
+.exercise-heading:before,.exercise-heading:after{content:"";height:3px;flex:1;max-width:160px;background:linear-gradient(90deg,transparent,#f58212)}
+.exercise-heading:after{transform:scaleX(-1)}
+.exercise-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,12px)}
+.exercise-card{min-width:0;min-height:clamp(90px,15vh,150px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,.5vh,6px);padding:clamp(5px,.9vw,12px);border:1.5px solid #f58212;border-radius:clamp(10px,1.6vh,18px);background:radial-gradient(ellipse at 50% 0%,#242629,#111214 70%);color:#fff;text-align:center}
+.exercise-card>span{font-size:clamp(22px,4vh,40px);color:#ff9416;line-height:1}
+.exercise-card>b{font-size:clamp(12px,1.9vh,20px)}
+.exercise-card>small{font-size:clamp(8px,1.2vh,12px);line-height:1.2;color:#eee}
+.exercise-card>em{width:100%;margin-top:3px;padding:5px 2px;border-radius:7px;background:linear-gradient(180deg,#ff9416,#f07800);font-size:clamp(10px,1.5vh,15px);font-style:normal;font-weight:800}
+@media(max-width:700px){.exercise-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.exercise-card{min-height:95px;padding:4px 2px}.exercise-card>b{font-size:clamp(10px,2.8vw,14px)}.exercise-card>small{font-size:clamp(7px,1.9vw,10px)}.exercise-card>em{font-size:clamp(8px,2.2vw,11px);padding:4px 1px}.pin-note{font-size:clamp(7px,1.8vw,10px);padding:2px 4px}}
+
+/* V7.0.12 – speltypekaarten en actieknoppen overal exact uitlijnen */
+.home-screen .game-card,
+.game-card{
+  justify-content:flex-start;
+  align-items:stretch;
+  height:100%;
+}
+.home-screen .game-card .game-icon,
+.game-card .game-icon{
+  flex:0 0 clamp(25px,8vw,42px);
+  align-self:center;
+  width:100%;
+}
+.home-screen .game-card>strong,
+.game-card>strong{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:1.1em;
+  width:100%;
+  text-align:center;
+}
+.home-screen .game-card .game-description,
+.game-card .game-description{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  min-height:2.45em;
+  width:100%;
+  text-align:center;
+}
+.home-screen .game-card .pin-note,
+.game-card .pin-note{
+  min-height:1.35em;
+  align-self:center;
+}
+.home-screen .game-card .game-start,
+.game-card .game-start{
+  flex:0 0 auto;
+  margin-top:auto;
+  align-self:stretch;
+}
+.home-screen .exercise-card,
+.exercise-card{height:100%;justify-content:flex-start}
+.home-screen .exercise-card>em,
+.exercise-card>em{margin-top:auto;flex:0 0 auto}
+
+/* V7.1.0 – Challengekeuze en individuele training */
+.challenge-choice-list{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}
+.challenge-choice{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;background:linear-gradient(145deg,#292c2f,#17191b)!important;border:1px solid #a95813!important;border-radius:10px!important;color:#fff!important;padding:16px!important}
+.challenge-choice b{font-size:clamp(17px,2.2vh,22px);color:#ffb347}
+.challenge-choice small{font-size:14px;line-height:1.45;color:#ddd}
+.challenge-choice span{font-weight:800;color:#ff941f;margin-top:3px}
+.training-progress{background:#24272a;border:1px solid #75400f;border-radius:8px;padding:12px;text-align:center}
+.training-progress b{color:#ffb347}
+.training-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0;text-align:center}
+.training-summary b{font-size:26px;color:#ffb347;background:#24272a;border-radius:8px;padding:12px}
+.training-summary span{font-size:13px;color:#ddd;align-self:center}
+.dialog .actions button{min-height:48px}
+
+/* Informational competition teasers */
+.tablet-teaser{text-align:center;padding:12px 4px 4px}.tablet-teaser .teaser-icon{font-size:3.2rem;margin:2px auto 8px;filter:drop-shadow(0 0 16px #f28a2b55)}.tablet-teaser .teaser-kicker{font-size:.72rem;letter-spacing:.22em;color:#f28a2b;font-weight:800;margin:0 0 8px}.tablet-teaser h2{font-size:clamp(1.6rem,4vw,2.25rem);margin:0 0 8px}.tablet-teaser h3{color:#f28a2b;font-size:1.05rem;margin:0 0 16px}.tablet-teaser>p:not(.teaser-kicker){font-size:1.02rem;line-height:1.55;max-width:560px;margin:0 auto 18px;color:#e5e5e5}.tablet-teaser .teaser-extra{background:#24211e;border:1px solid #69401f;border-radius:12px;padding:12px;margin:0 auto 18px;max-width:560px;color:#ffbd7b;font-weight:650}.tablet-teaser .actions{justify-content:center;flex-wrap:wrap}.tablet-teaser .actions button.primary{background:#f28a2b;color:#17100a;border-color:#f28a2b;font-weight:800}
+
+/* V7.3.7 – League-kaart gecentreerd onder de twee bovenste speltypes */
+.home-screen .game-grid #league,
+.game-grid #league{
+  grid-column:1 / -1;
+  justify-self:center;
+  width:50%;
+  min-width:0;
+}
+@media(max-width:360px){
+  .home-screen .game-grid #league,.game-grid #league{width:50%;}
+}
+
+/* V7.3.8 – robuuste tabletindeling: geen vaste/overlappende gridrijen */
+@media (min-width:701px){
+  html,body{height:100%;min-height:100%;overflow:hidden}
+  .home-screen{
+    width:100%;max-width:1180px;height:100dvh;max-height:100dvh;
+    min-height:0;overflow-y:auto;overflow-x:hidden;
+    display:flex;flex-direction:column;
+  }
+  .home-screen-content{
+    display:grid;
+    grid-template-rows:auto auto auto auto auto auto;
+    grid-auto-rows:auto;
+    gap:clamp(8px,1.15vh,14px);
+    flex:0 0 auto;min-height:0;width:100%;
+  }
+  .brand-hero{min-height:clamp(92px,13vh,150px)}
+  .game-grid{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows:repeat(2,minmax(150px,auto)) !important;
+    grid-auto-flow:row;align-items:stretch;gap:clamp(8px,1.2vh,14px);
+    min-height:0;height:auto;
+  }
+  .game-grid>.game-card{height:auto;min-height:150px;width:100%;min-width:0}
+  .game-grid>#league{
+    grid-column:1 / -1;grid-row:auto;justify-self:center;
+    width:min(50%,520px);height:auto;min-height:142px;
+  }
+  .exercise-grid{grid-template-columns:repeat(4,minmax(0,1fr));height:auto}
+  .exercise-card{height:auto;min-height:clamp(92px,12vh,132px)}
+  .install-footer{min-height:clamp(100px,15vh,165px);flex-shrink:0}
+}
+@media (min-width:701px) and (max-height:850px){
+  .home-screen{overflow-y:auto}
+  .home-screen-content{gap:7px}
+  .brand-hero{min-height:82px}
+  .game-grid{grid-template-rows:repeat(2,minmax(126px,auto)) !important}
+  .game-grid>.game-card{min-height:126px}
+  .game-grid>#league{min-height:118px}
+  .exercise-card{min-height:82px}
+  .install-footer{min-height:92px}
+}
+
+/* V7.3.9 – compactere tabletweergave zodat ook de installatie/QR-sectie zichtbaar blijft */
+@media (min-width:701px) and (max-height:950px){
+  .home-screen-content{gap:5px;padding-top:2px;padding-bottom:2px}
+  .brand-hero{min-height:68px;padding-top:0}
+  .brand-mark{width:48px;height:48px}
+  .brand-hero h2{font-size:clamp(21px,3.2vh,32px);margin:2px 0 0}
+  .brand-hero p{font-size:clamp(11px,1.45vh,15px);margin-top:0}
+  .game-grid{grid-template-rows:repeat(2,minmax(106px,auto)) !important;gap:6px}
+  .game-grid>.game-card{min-height:106px;padding:5px 8px;gap:2px}
+  .game-grid #league{min-height:98px;padding:5px 8px}
+  .game-grid .game-icon{flex-basis:27px;height:27px;font-size:27px}
+  .game-grid .game-card>strong{font-size:clamp(17px,2.5vh,24px)}
+  .game-grid .game-description{font-size:clamp(10px,1.35vh,13px);min-height:2.1em}
+  .game-grid .game-start{min-height:32px;padding:4px 8px;font-size:clamp(13px,1.7vh,16px)}
+  .exercise-heading{font-size:clamp(15px,2.1vh,21px);line-height:1.05}
+  .exercise-card{min-height:68px;padding:4px 3px;gap:2px}
+  .exercise-card>span{font-size:24px}
+  .exercise-card>b{font-size:clamp(11px,1.5vh,15px)}
+  .exercise-card>small{font-size:clamp(8px,1.05vh,10px)}
+  .exercise-card>em{font-size:clamp(9px,1.25vh,12px);padding:3px 2px;margin-top:1px}
+  .install-footer{min-height:68px;padding:4px 4px 2px;gap:8px}
+  .install-phone img{width:42px;height:42px}
+  .install-copy h3{font-size:clamp(14px,1.9vh,19px);margin:0}
+  .install-copy ol,.install-hint{font-size:9px;line-height:1.15;margin:2px 0}
+  .qr{width:64px;height:64px;padding:3px}
+  .qr-wrap small{font-size:7px}
+}
+
+/* V7.3.10 – extra compacte vaste tabletstartpagina */
+@media (min-width:701px) and (max-height:1100px){
+  .home-screen{height:100dvh;max-height:100dvh;min-height:0;overflow:hidden;padding:5px 12px;gap:4px}
+  .home-screen-content{flex:1 1 auto;min-height:0;height:100%;grid-template-rows:minmax(0,1fr) auto minmax(0,2.1fr) auto minmax(0,1fr) auto;gap:4px;padding:0}
+  .home-screen .top{height:32px;min-height:32px;padding-bottom:3px}
+  .home-screen .top img{height:26px;width:26px}
+  .brand-hero{min-height:0;height:100%;padding:0 6px;justify-content:center}
+  .brand-mark{width:clamp(34px,4.2vh,46px);height:clamp(34px,4.2vh,46px)}
+  .brand-hero h2{font-size:clamp(19px,2.5vh,26px);margin:1px 0 0;line-height:1}
+  .brand-hero p{font-size:clamp(10px,1.25vh,13px);margin:1px 0 0;line-height:1.1}
+  .brand-darts{display:none}
+  .choose-heading{gap:7px}
+  .choose-heading>span{font-size:clamp(20px,2.6vh,28px)}
+  .choose-heading h2{font-size:clamp(17px,2.4vh,24px);line-height:1}
+  .choose-heading i{height:2px;margin:3px auto 0}
+  .game-grid{grid-template-rows:minmax(0,1fr) minmax(0,.82fr) !important;gap:5px;min-height:0;height:100%}
+  .game-grid>.game-card{min-height:0;height:100%;padding:4px 7px;gap:1px;border-width:1.5px;border-radius:12px}
+  .game-grid #league{min-height:0;height:100%;width:min(48%,440px);padding:3px 7px}
+  .game-grid .game-icon{flex:0 0 clamp(20px,2.8vh,29px);height:clamp(20px,2.8vh,29px);font-size:clamp(20px,2.8vh,29px)}
+  .game-grid .game-card>strong{font-size:clamp(14px,1.9vh,19px);line-height:1.05}
+  .game-grid .game-description{font-size:clamp(8px,1.1vh,11px);line-height:1.1;min-height:2.1em}
+  .game-grid .pin-note{font-size:clamp(7px,.9vh,9px);padding:1px 4px;min-height:0}
+  .game-grid .game-start{min-height:clamp(24px,3.2vh,34px);font-size:clamp(12px,1.6vh,16px);padding:2px 6px;margin-top:auto;border-radius:8px}
+  .exercise-heading{font-size:clamp(13px,1.8vh,18px);line-height:1;gap:6px}
+  .exercise-heading:before,.exercise-heading:after{height:2px}
+  .exercise-grid{height:100%;min-height:0;gap:5px}
+  .exercise-card{height:100%;min-height:0;padding:3px 2px;gap:1px;border-radius:9px}
+  .exercise-card>span{font-size:clamp(17px,2.4vh,24px)}
+  .exercise-card>b{font-size:clamp(9px,1.25vh,12px);line-height:1}
+  .exercise-card>small{font-size:clamp(7px,.85vh,9px);line-height:1.05}
+  .exercise-card>em{font-size:clamp(8px,1.05vh,11px);padding:3px 1px;margin-top:auto}
+  .install-footer{min-height:0;height:clamp(48px,6.2vh,62px);padding:3px 4px;gap:6px;grid-template-columns:minmax(0,1fr) auto;overflow:hidden}
+  .install-phone,.install-copy ol,.install-hint,.qr-wrap small{display:none !important}
+  .install-copy h3{font-size:clamp(12px,1.7vh,17px);margin:0;line-height:1.05}
+  .qr{width:clamp(42px,5.6vh,56px);height:clamp(42px,5.6vh,56px);padding:2px}
+}
+
+/* Cricket scoreboard – anonymous free-play mode */
+.cricket-board{display:flex;flex-direction:column;gap:clamp(6px,1vh,12px);min-height:0;flex:1;overflow:auto;background:linear-gradient(145deg,#102d43,#071a2c);border:1px solid #d5a900;border-radius:14px;padding:clamp(8px,1.3vh,16px)}
+.cricket-score-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cricket-player{display:grid;grid-template-columns:1fr auto;align-items:center;background:#102e58;border:2px solid #34778b;border-radius:10px;padding:8px 12px}.cricket-player.turn{border-color:#ffcc00;box-shadow:0 0 12px #ffcc0066}.cricket-player b{font-size:clamp(15px,2.1vh,24px)}.cricket-player strong{grid-row:span 2;font-size:clamp(30px,5vh,58px);color:#ffd21c}.cricket-player small{font-size:11px;color:#a9c7d7}.cricket-darts{text-align:center;font-size:clamp(14px,1.9vh,21px);font-weight:bold;color:#ffdc43}.cricket-grid{display:grid;grid-template-columns:.75fr 1fr 1fr;gap:3px;flex:1;min-height:0}.cricket-grid-head,.cricket-target,.cricket-mark{display:grid;place-items:center;background:#123d66;border:1px solid #28617b;min-height:clamp(30px,5.2vh,58px)}.cricket-grid-head{font-size:clamp(12px,1.7vh,18px);font-weight:bold;color:#ffdc43}.cricket-target{font-size:clamp(18px,2.8vh,30px);font-weight:bold;background:#0c2438}.cricket-mark{font-size:clamp(20px,3.3vh,36px);font-weight:bold;color:#b9f4ff}.cricket-mark.closed{color:#ffd21c;background:#1a4d5a}.cricket-rule{text-align:center;font-size:clamp(11px,1.45vh,16px);color:#c6dce7;line-height:1.35}.cricket-entry{background:#0b2235;border-radius:10px;padding:8px}.cricket-mult,.cricket-target-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.cricket-mult button,.cricket-target-buttons button{min-height:clamp(38px,5.5vh,58px);font-size:clamp(14px,2vh,21px);background:#123d66}.cricket-mult button.selected{background:#dca900;color:#071a2c;border-color:#ffe26a}.cricket-target-buttons{grid-template-columns:repeat(7,1fr);margin-top:7px}.cricket-target-buttons button{background:#174a76;border-color:#d5a900}.cricket-entry p{text-align:center;font-size:12px;color:#b8d5e2;margin:7px 0 0}.cricket-actions{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:7px}.cricket-actions button{min-height:clamp(42px,6vh,60px);font-size:clamp(13px,1.8vh,19px);padding:5px}.cricket-winner{text-align:center;font-size:clamp(22px,3.5vh,36px);font-weight:bold;color:#ffdc43;padding:12px}
+
+
+/* V7.3.12 – Cricket board tuned for Samsung Galaxy Tab A8 portrait.
+   The complete game stays inside the visible viewport; no inner scrolling. */
+.cricket-screen{height:100dvh;min-height:0;max-height:100dvh;overflow:hidden;padding:clamp(6px,1vh,12px);gap:clamp(4px,.65vh,8px)}
+.cricket-screen>.top{height:clamp(36px,4.2vh,48px);min-height:clamp(36px,4.2vh,48px);padding:0 2px 4px;gap:8px}
+.cricket-screen>.top img{width:clamp(28px,3.4vh,38px);height:clamp(28px,3.4vh,38px)}
+.cricket-screen>.top h1{font-size:clamp(16px,2vh,22px)}
+.cricket-screen>.top .smallbtn{padding:6px 10px;font-size:clamp(11px,1.35vh,14px)}
+.cricket-board{flex:1 1 0;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto auto;gap:clamp(4px,.65vh,8px);padding:clamp(6px,.9vh,10px);border-radius:12px}
+.cricket-score-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;min-height:0}
+.cricket-player{min-width:0;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:5px;padding:5px 8px;border-width:1.5px;border-radius:8px}
+.cricket-player b{font-size:clamp(12px,1.7vh,18px);line-height:1.05;overflow-wrap:anywhere}
+.cricket-player strong{grid-column:2;grid-row:1 / span 2;font-size:clamp(26px,4vh,42px);line-height:1;color:#ffd21c}
+.cricket-player small{font-size:clamp(8px,1.05vh,11px);line-height:1.05}
+.cricket-darts{font-size:clamp(11px,1.45vh,16px);line-height:1.1;padding:1px 0}
+.cricket-grid{grid-template-columns:minmax(52px,.7fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(8,minmax(0,1fr));gap:2px;min-height:0;overflow:hidden}
+.cricket-grid-head,.cricket-target,.cricket-mark{min-height:0;padding:1px;border-radius:4px}
+.cricket-grid-head{font-size:clamp(10px,1.35vh,15px);line-height:1.05;text-align:center;overflow-wrap:anywhere}
+.cricket-target{font-size:clamp(16px,2.4vh,25px);line-height:1}
+.cricket-mark{font-size:clamp(18px,2.8vh,30px);line-height:1}
+.cricket-rule{font-size:clamp(9px,1.15vh,12px);line-height:1.15;padding:0 3px;max-width:100%}
+.cricket-entry{padding:5px;border-radius:8px;display:grid;grid-template-rows:auto auto;gap:5px;min-height:0}
+.cricket-mult{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.cricket-mult button{min-height:clamp(32px,4.1vh,44px);padding:3px;font-size:clamp(12px,1.65vh,17px)}
+.cricket-target-buttons{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:0}
+.cricket-target-buttons button{min-width:0;min-height:clamp(38px,5vh,54px);padding:2px 0;font-size:clamp(12px,1.7vh,18px);border-radius:6px}
+.cricket-entry p{font-size:clamp(8px,1vh,10px);line-height:1;margin:0;display:none}
+.cricket-actions{grid-template-columns:1fr 1.25fr 1fr;gap:5px}
+.cricket-actions button{min-width:0;min-height:clamp(36px,4.8vh,52px);padding:3px;font-size:clamp(10px,1.45vh,15px);line-height:1.05}
+.cricket-winner{font-size:clamp(18px,2.6vh,28px);padding:3px}
+@media (orientation:portrait) and (min-width:701px){
+ .cricket-screen{padding:8px;gap:5px}
+ .cricket-board{gap:6px;padding:8px}
+ .cricket-score-row{min-height:64px}
+ .cricket-grid-head,.cricket-target,.cricket-mark{border-radius:5px}
+ .cricket-target-buttons button{min-height:48px}
+}
+@media (max-height:900px){
+ .cricket-screen{padding:5px;gap:3px}
+ .cricket-screen>.top{height:34px;min-height:34px}
+ .cricket-board{gap:3px;padding:5px}
+ .cricket-score-row{min-height:52px}
+ .cricket-target-buttons button{min-height:34px}
+ .cricket-actions button{min-height:34px}
+}
+
+/* V7.3.13 – Samsung Galaxy Tab A8 portrait: fit the complete home screen
+   into the available viewport. This override replaces the conflicting
+   V7.3.8–V7.3.10 height rules above for portrait tablets. */
+@media (min-width:701px) and (orientation:portrait){
+  html,body,#app{height:100%;min-height:0;overflow:hidden}
+  .home-screen{
+    box-sizing:border-box;width:100%;height:100dvh;min-height:0;max-height:100dvh;
+    padding:5px 12px;gap:4px;overflow:hidden;display:flex;flex-direction:column;
+  }
+  .home-screen>.top{flex:0 0 36px;height:36px;min-height:36px;padding:0 2px 3px;gap:8px}
+  .home-screen>.top img{width:28px;height:28px}
+  .home-screen>.top h1{font-size:clamp(14px,1.8vh,19px)}
+  .home-screen>.top .smallbtn{padding:5px 8px;font-size:clamp(10px,1.15vh,13px)}
+  .home-screen-content{
+    flex:1 1 0;height:auto;min-height:0;width:100%;
+    display:grid;grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(76px,.78fr) minmax(32px,.34fr) minmax(260px,2.6fr) minmax(24px,.28fr) minmax(90px,.9fr) minmax(58px,.58fr);
+    grid-auto-rows:minmax(0,1fr);gap:5px;padding:0;overflow:hidden;
+  }
+  .brand-hero{height:100%;min-height:0;padding:0 5px;gap:1px;justify-content:center}
+  .brand-mark{width:clamp(38px,6vh,66px);height:clamp(38px,6vh,66px)}
+  .brand-hero h2{font-size:clamp(20px,3vh,32px);line-height:1;margin:2px 0 0}
+  .brand-hero p{font-size:clamp(10px,1.45vh,15px);line-height:1.05;margin:2px 0 0}
+  .brand-darts{display:none}
+  .choose-heading{min-height:0;gap:7px;align-self:center}
+  .choose-heading>span{font-size:clamp(18px,2.4vh,25px)}
+  .choose-heading h2{font-size:clamp(16px,2.2vh,23px);line-height:1;margin:0}
+  .choose-heading i{height:2px;margin:3px auto 0}
+  .game-grid{
+    height:100%;min-height:0;display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:minmax(0,1fr) minmax(0,.82fr)!important;
+    grid-auto-flow:row;gap:5px;align-items:stretch;overflow:hidden;
+  }
+  .game-grid>.game-card{height:100%;min-height:0;min-width:0;width:100%;padding:5px 7px;gap:2px;border-width:1.5px;border-radius:11px}
+  .game-grid>#league{grid-column:1/-1;grid-row:2;justify-self:center;align-self:stretch;width:min(48%,440px);height:100%;min-height:0;padding:4px 7px}
+  .game-grid .game-icon{flex:0 0 clamp(21px,3vh,31px);height:clamp(21px,3vh,31px);font-size:clamp(21px,3vh,31px)}
+  .game-grid .game-card>strong{font-size:clamp(14px,2vh,21px);line-height:1.05}
+  .game-grid .game-description{font-size:clamp(9px,1.25vh,13px);line-height:1.1;min-height:0}
+  .game-grid .pin-note{font-size:clamp(7px,.95vh,10px);padding:1px 3px;min-height:0}
+  .game-grid .game-start{min-height:clamp(27px,3.8vh,40px);font-size:clamp(12px,1.7vh,18px);padding:3px 6px;margin-top:auto;border-radius:8px}
+  .exercise-heading{align-self:center;min-height:0;font-size:clamp(13px,1.8vh,19px);line-height:1;gap:6px;margin:0}
+  .exercise-grid{height:100%;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;overflow:hidden}
+  .exercise-card{height:100%;min-height:0;min-width:0;padding:4px 2px;gap:2px;border-radius:9px}
+  .exercise-card>span{font-size:clamp(17px,2.5vh,26px)}
+  .exercise-card>b{font-size:clamp(9px,1.35vh,14px);line-height:1.05}
+  .exercise-card>small{font-size:clamp(7px,.95vh,10px);line-height:1.05}
+  .exercise-card>em{font-size:clamp(8px,1.1vh,12px);padding:3px 1px;margin-top:auto}
+  .install-footer{height:100%;min-height:0;flex:initial;overflow:hidden;padding:3px 5px;gap:6px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .install-phone,.install-copy ol,.install-hint,.qr-wrap small{display:none!important}
+  .install-copy h3{font-size:clamp(12px,1.65vh,17px);line-height:1.05;margin:0}
+  .qr{width:clamp(44px,6vh,66px);height:clamp(44px,6vh,66px);padding:2px;border-radius:5px}
+  .home-screen>.status{display:none}
+}
+
+/* V7.3.15 – behoud de grotere branding en de originele kaartstijl,
+   maar maak de blokken net compact genoeg voor één scherm op Tab A8. */
+@media (min-width:701px) and (orientation:portrait){
+  html,body,#app{height:100%;min-height:0;overflow:hidden}
+  .home-screen{
+    box-sizing:border-box;width:100%;height:100dvh;min-height:0;max-height:100dvh;
+    padding:6px 12px;gap:5px;overflow:hidden;display:flex;flex-direction:column;
+  }
+  .home-screen>.top{flex:0 0 36px;height:36px;min-height:36px;padding:0 2px 3px;gap:8px}
+  .home-screen>.top img{width:30px;height:30px}
+  .home-screen>.top h1{font-size:clamp(15px,1.9vh,21px)}
+  .home-screen>.top .smallbtn{padding:5px 9px;font-size:clamp(10px,1.2vh,13px)}
+  .home-screen-content{
+    flex:1 1 0;height:auto;min-height:0;width:100%;
+    display:grid;grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(112px,1.08fr) minmax(40px,.42fr) minmax(245px,2.45fr) minmax(27px,.3fr) minmax(105px,1.05fr) minmax(70px,.7fr);
+    grid-auto-rows:minmax(0,1fr);gap:5px;padding:0;overflow:hidden;
+  }
+  .brand-hero{height:100%;min-height:0;padding:2px 12px 0;gap:1px;justify-content:center}
+  .brand-mark{width:clamp(52px,7.2vh,78px);height:clamp(52px,7.2vh,78px)}
+  .brand-hero h2{font-size:clamp(25px,3.5vh,38px);line-height:1;margin:3px 0 0}
+  .brand-hero p{font-size:clamp(11px,1.55vh,17px);line-height:1.08;margin:2px 0 0}
+  .brand-darts{display:flex;right:3%;top:4%;gap:3px}
+  .brand-darts span{font-size:clamp(26px,4.6vh,48px)}
+  .choose-heading{min-height:0;gap:8px;align-self:center}
+  .choose-heading>span{font-size:clamp(23px,3.1vh,34px)}
+  .choose-heading h2{font-size:clamp(19px,2.8vh,30px);line-height:1;margin:0}
+  .choose-heading i{height:3px;margin:4px auto 0}
+  .game-grid{
+    height:100%;min-height:0;display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:minmax(0,1.08fr) minmax(0,.92fr)!important;
+    grid-auto-flow:row;gap:6px;align-items:stretch;overflow:hidden;
+  }
+  .game-grid>.game-card{height:100%;min-height:0;min-width:0;width:100%;padding:7px 9px;gap:3px;border-width:2px;border-radius:15px}
+  .game-grid>#league{grid-column:1/-1;grid-row:2;justify-self:center;align-self:stretch;width:min(48%,440px);height:100%;min-height:0;padding:6px 9px}
+  .game-grid .game-icon{flex:0 0 clamp(27px,4vh,42px);height:clamp(27px,4vh,42px);font-size:clamp(27px,4vh,42px)}
+  .game-grid .game-card>strong{font-size:clamp(17px,2.45vh,26px);line-height:1.05}
+  .game-grid .game-description{font-size:clamp(10px,1.45vh,15px);line-height:1.13;min-height:0}
+  .game-grid .pin-note{font-size:clamp(8px,1.05vh,11px);padding:2px 4px;min-height:0}
+  .game-grid .game-start{min-height:clamp(30px,4.1vh,44px);font-size:clamp(14px,2vh,21px);padding:4px 7px;margin-top:auto;border-radius:10px}
+  .exercise-heading{align-self:center;min-height:0;font-size:clamp(15px,2.1vh,22px);line-height:1;gap:7px;margin:0}
+  .exercise-grid{height:100%;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;overflow:hidden}
+  .exercise-card{height:100%;min-height:0;min-width:0;padding:5px 3px;gap:3px;border-radius:11px}
+  .exercise-card>span{font-size:clamp(20px,3vh,31px)}
+  .exercise-card>b{font-size:clamp(10px,1.55vh,16px);line-height:1.05}
+  .exercise-card>small{font-size:clamp(8px,1.1vh,11px);line-height:1.08}
+  .exercise-card>em{font-size:clamp(9px,1.3vh,14px);padding:4px 2px;margin-top:auto}
+  .install-footer{height:100%;min-height:0;flex:initial;overflow:hidden;padding:5px 5px;gap:8px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .install-phone{display:none}
+  .install-copy h3{font-size:clamp(14px,2vh,21px);line-height:1.08;margin:0}
+  .install-copy ol,.install-hint{display:none!important}
+  .qr{width:clamp(58px,7.6vh,80px);height:clamp(58px,7.6vh,80px);padding:3px;border-radius:7px}
+  .qr-wrap small{display:none}
+  .home-screen>.status{display:none}
+}
+
+
+/* V7.3.16 – originele hero/branding uit de grote tablet-layout behouden.
+   Verticale ruimte wordt gewonnen in kaartpadding en tussenruimtes; QR blijft groot. */
+@media (min-width:701px) and (orientation:portrait){
+  html,body,#app{height:100%;min-height:0;overflow:hidden}
+  .home-screen{box-sizing:border-box;height:100dvh;min-height:0;max-height:100dvh;overflow:hidden;padding:5px 12px;gap:4px}
+  .home-screen>.top{flex:0 0 34px;height:34px;min-height:34px;padding:0 2px 3px;gap:8px}
+  .home-screen>.top img{width:29px;height:29px}
+  .home-screen-content{
+    flex:1 1 0;height:auto;min-height:0;width:100%;padding:0;gap:4px;overflow:hidden;
+    display:grid;grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(145px,1.35fr) minmax(42px,.38fr) minmax(250px,2.25fr) minmax(30px,.28fr) minmax(125px,1.05fr) minmax(82px,.72fr);
+  }
+  .brand-hero{height:100%;min-height:0;padding:2px 12px 0;gap:1px;justify-content:center}
+  .brand-mark{width:clamp(72px,9vh,100px);height:clamp(72px,9vh,100px)}
+  .brand-hero h2{font-size:clamp(29px,3.8vh,42px);line-height:1;margin:3px 0 0}
+  .brand-hero p{font-size:clamp(12px,1.65vh,18px);line-height:1.08;margin:3px 0 0}
+  .brand-darts{display:flex;right:3%;top:4%;gap:3px}
+  .brand-darts span{font-size:clamp(30px,5vh,52px)}
+  .choose-heading{min-height:0;gap:8px;align-self:center}
+  .choose-heading>span{font-size:clamp(24px,3.2vh,35px)}
+  .choose-heading h2{font-size:clamp(20px,2.9vh,31px);line-height:1;margin:0}
+  .choose-heading i{height:3px;margin:4px auto 0}
+  .game-grid{height:100%;min-height:0;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1.08fr) minmax(0,.92fr)!important;grid-auto-flow:row;gap:6px;align-items:stretch;overflow:hidden}
+  .game-grid>.game-card{height:100%;min-height:0;min-width:0;width:100%;padding:8px 10px;gap:4px;border-width:2px;border-radius:16px}
+  .game-grid>#league{grid-column:1/-1;grid-row:2;justify-self:center;align-self:stretch;width:min(48%,440px);height:100%;min-height:0;padding:7px 10px}
+  .game-grid .game-icon{flex:0 0 clamp(30px,4.4vh,46px);height:clamp(30px,4.4vh,46px);font-size:clamp(30px,4.4vh,46px)}
+  .game-grid .game-card>strong{font-size:clamp(18px,2.65vh,28px);line-height:1.05}
+  .game-grid .game-description{font-size:clamp(10px,1.55vh,16px);line-height:1.13;min-height:0}
+  .game-grid .pin-note{font-size:clamp(8px,1.1vh,12px);padding:2px 5px;min-height:0}
+  .game-grid .game-start{min-height:clamp(32px,4.3vh,46px);font-size:clamp(15px,2.1vh,22px);padding:4px 8px;margin-top:auto;border-radius:10px}
+  .exercise-heading{align-self:center;min-height:0;font-size:clamp(16px,2.2vh,23px);line-height:1;gap:7px;margin:0}
+  .exercise-grid{height:100%;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;overflow:hidden}
+  .exercise-card{height:100%;min-height:0;min-width:0;padding:6px 3px;gap:3px;border-radius:12px}
+  .exercise-card>span{font-size:clamp(21px,3.2vh,33px)}
+  .exercise-card>b{font-size:clamp(11px,1.65vh,17px);line-height:1.05}
+  .exercise-card>small{font-size:clamp(8px,1.15vh,12px);line-height:1.08}
+  .exercise-card>em{font-size:clamp(9px,1.4vh,15px);padding:4px 2px;margin-top:auto}
+  .install-footer{height:100%;min-height:0;flex:initial;overflow:hidden;padding:4px 5px;gap:8px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .install-phone{display:none}
+  .install-copy h3{font-size:clamp(15px,2.1vh,22px);line-height:1.08;margin:0}
+  .install-copy ol,.install-hint{display:none!important}
+  .qr{width:clamp(76px,9vh,96px);height:clamp(76px,9vh,96px);padding:3px;border-radius:7px}
+  .qr-wrap small{display:none}
+  .home-screen>.status{display:none}
+}
+
+
+/* V7.3.20 – herstel de volledige installatie-uitleg op het tablet-startscherm. */
+@media (min-width:701px) and (orientation:portrait){
+  .home-screen-content{
+    grid-template-rows:minmax(120px,1fr) minmax(36px,.3fr) minmax(230px,1.9fr) minmax(25px,.22fr) minmax(110px,.9fr) minmax(165px,1.35fr)!important;
+  }
+  .install-footer{
+    min-height:0!important;height:100%;overflow:visible!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center;gap:8px;padding:5px 8px!important;
+  }
+  .install-copy{display:block!important;min-width:0;align-self:center}
+  .install-copy h3{font-size:clamp(15px,2.0vh,22px)!important;line-height:1.08;margin:0 0 4px!important}
+  .install-copy ol{display:block!important;font-size:clamp(10px,1.25vh,14px)!important;line-height:1.2!important;margin:2px 0!important;padding-left:18px!important}
+  .install-copy ol li{margin:1px 0}
+  .install-hint{display:block!important;font-size:clamp(9px,1.1vh,12px)!important;line-height:1.15!important;margin:4px 0 0!important}
+  .install-phone{display:none!important}
+  .qr-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .qr{width:clamp(88px,10vh,112px)!important;height:clamp(88px,10vh,112px)!important}
+  .qr-wrap small{display:block!important;font-size:clamp(8px,.95vh,10px)!important;text-align:center;max-width:112px}
+}
+
+/* V7.10.20 – kleine resetactie uitsluitend bij een actieve Challenge. */
+.home-tool.challenge-reset-tool{width:auto;min-width:58px;padding:0 9px;font-size:12px;font-weight:800;letter-spacing:.01em;color:#ffe05a;border-color:#b58a17}
+
+/* V7.10.21 – checkoutvoorstel, wedstrijdsamenvatting en duidelijke hervat/resetacties. */
+.home-tool.resume-match-tool{width:auto;min-width:66px;padding:0 10px;font-size:12px;font-weight:800;letter-spacing:.01em}
+.home-tool.challenge-reset-tool{width:auto;min-width:58px;padding:0 9px;font-size:11px;font-weight:800;letter-spacing:0;color:#ffe05a;border-color:#b58a17}
+.checkout-panel{flex:0 0 auto;display:grid;gap:4px;padding:6px 10px;background:linear-gradient(100deg,#211a12,#17191b);border:1px solid #925018;border-radius:8px;min-height:0}
+.checkout-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#ffbd59;font-size:clamp(10px,1.35vh,14px);letter-spacing:.7px}
+.checkout-panel-heading span{color:#d7dce2;font-size:clamp(10px,1.25vh,13px);letter-spacing:0}
+.checkout-routes{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center}
+.checkout-route{display:flex;align-items:center;gap:7px;min-width:0}
+.checkout-route small{font-size:clamp(8px,1.05vh,10px);color:#b4bdc7;font-weight:700;white-space:nowrap}
+.checkout-route b{font-size:clamp(13px,1.75vh,18px);color:#fff;white-space:nowrap}
+.checkout-route i{font-style:normal;color:#ff9b20;padding:0 2px}
+.checkout-none{margin:0;color:#c5cbd2;font-size:clamp(10px,1.25vh,13px)}
+.match-summary{display:grid;gap:11px;text-align:center}
+.summary-kicker{margin:0;color:#efa15c;font-size:10px;font-weight:900;letter-spacing:2px}
+.match-summary h2{margin:0!important;color:#fff!important;font-size:clamp(22px,3vh,30px)}
+.summary-format{margin:0;color:#bac4ce;font-size:13px}
+.summary-winner{padding:10px;border:1px solid #a15a18;border-radius:9px;background:#24190e;color:#ffd36b;font-size:clamp(16px,2.2vh,22px);font-weight:800}
+.summary-score{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.summary-score>div{display:grid;align-content:start;gap:5px;padding:12px 8px;background:#202326;border:1px solid #41464b;border-radius:10px;min-width:0}
+.summary-score>div> b{font-size:clamp(12px,1.7vh,17px);overflow-wrap:anywhere}
+.summary-score>div>strong{font-size:clamp(42px,7vh,72px);line-height:1;color:#ffb347}
+.summary-metric{display:flex;justify-content:space-between;gap:6px;padding-top:5px;border-top:1px solid #41464b;text-align:left}
+.summary-metric small{color:#c0c6ce;font-size:10px}
+.summary-metric b{font-size:12px;color:#fff}
+.summary-footnote{margin:0;color:#9da8b4;font-size:11px}
+.summary-home{width:100%;min-height:48px;font-weight:800}
+@media(max-height:620px){.checkout-panel{padding:4px 8px}.checkout-panel-heading{font-size:9px}.checkout-route b{font-size:12px}.summary-score>div{padding:8px 6px}.summary-score>div>strong{font-size:38px}}
+
+.checkout-waiting{padding-top:5px;padding-bottom:5px}.checkout-waiting .checkout-none{margin:0;font-size:clamp(10px,1.2vh,12px);color:#c3c8ce}
+
+
+/* V7.10.22 – uitgebreid wedstrijdrapport in de stijl van dartsstatistiek-apps. */
+.dialog:has(.match-summary){width:min(780px,100%);max-height:94dvh;padding:14px;}
+.match-summary{gap:10px;text-align:center;}
+.summary-players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;text-align:left;}
+.summary-player-card{min-width:0;padding:10px;background:#1a2e49;border:1px solid #3c526d;border-radius:10px;color:#eaf1fa;display:grid;align-content:start;gap:8px;}
+.summary-player-head{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 6px;padding-bottom:7px;border-bottom:1px solid #405675;}
+.summary-player-head>b{font-size:clamp(13px,1.8vh,18px);overflow-wrap:anywhere;}
+.summary-player-head>strong{grid-row:span 2;color:#ffb347;font-size:clamp(28px,4vh,42px);line-height:1;}
+.summary-player-head>small{font-size:10px;color:#9eb0c8;}
+.summary-stat-group{display:grid;gap:3px;}
+.summary-stat-group h3{margin:0 0 2px;color:#fff;font-size:clamp(12px,1.7vh,16px);font-weight:900;letter-spacing:.3px;}
+.summary-stat-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 0;color:#aab8cf;font-size:clamp(10px,1.4vh,13px);line-height:1.25;}
+.summary-stat-row b{color:#f3f6fb;font-weight:700;font-variant-numeric:tabular-nums;}
+.summary-footnote{font-size:10px;line-height:1.35;}
+@media(max-width:520px){.summary-players{grid-template-columns:1fr;}.dialog:has(.match-summary){padding:10px;}.summary-player-card{padding:9px;}}
+@media(max-height:700px){.dialog:has(.match-summary){max-height:96dvh;padding:9px;}.match-summary{gap:7px;}.summary-player-card{gap:5px;padding:8px;}.summary-stat-row{padding:1px 0;}}
+
+
+/* V7.10.23 – werkende individuele trainingsoefeningen */
+.league-help-link{display:block;margin:4px auto 10px;padding:7px 12px;border:1px solid #74420f;border-radius:20px;background:#17191b;color:#ffb347;font-size:12px}
+.league-help-link.hidden{display:none}
+.training-board{width:min(1100px,100%);margin:0 auto;padding:clamp(12px,2.4vw,24px);display:flex;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;flex-direction:column;gap:14px}
+.training-player{text-align:center;color:#ffb347;font-weight:800;font-size:clamp(16px,2.5vw,25px);margin:0}
+.training-target-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border:1px solid #8e4a12;border-radius:10px;background:linear-gradient(145deg,#292c2f,#17191b)}
+.training-target-head small{color:#c5c5c5;font-weight:800;letter-spacing:.08em}
+.training-target-head strong{font-size:clamp(28px,6vw,48px);color:#ffb347}
+.training-target-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.training-target-grid.training-doubles{grid-template-columns:repeat(5,minmax(0,1fr))}
+.training-target-grid button,.training-hit-grid button,.training-result-grid button{min-height:48px;border:1px solid #75400f;border-radius:8px;background:#202326;color:#fff;font-size:17px;font-weight:800}
+.training-target-grid button.selected,.training-hit-grid button.selected,.training-result-grid button.selected{background:#ff941f;color:#111;outline:2px solid #ffd08a}
+.training-target-select select{width:100%;min-height:48px;background:#202326;color:#fff;border:1px solid #a95813;border-radius:8px;padding:10px;font-size:18px}
+.training-hit-grid{display:grid;grid-template-columns:1fr repeat(4,58px);gap:8px;align-items:center}
+.training-hit-grid span{color:#ddd;font-weight:700}
+.training-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.training-live-stats,.training-complete-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.training-live-stats>div,.training-complete-stats>div{border:1px solid #45484b;border-radius:9px;padding:12px 8px;text-align:center;background:#202326}
+.training-live-stats b,.training-complete-stats b{display:block;font-size:clamp(22px,4vw,32px);color:#ffb347}
+.training-live-stats small,.training-complete-stats small{display:block;color:#ccc;font-size:12px}
+.training-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.training-actions button{min-height:52px;border:1px solid #ffb34d;border-radius:8px;background:#292c2f;color:#fff;font-weight:800}
+.training-actions button.primary{background:linear-gradient(180deg,#ff9b20,#e87508);color:#111}
+.training-hint{margin:0;color:#c5c5c5;text-align:center;font-size:13px}
+.training-complete{display:flex;flex-direction:column;gap:12px;text-align:center}
+.training-complete h3{margin:0;color:#ffb347}
+.training-complete p{color:#ddd}
+@media(max-width:520px){.training-target-grid.training-doubles{grid-template-columns:repeat(4,minmax(0,1fr))}.training-hit-grid{grid-template-columns:1fr repeat(4,44px)}.training-result-grid{grid-template-columns:1fr}}
+
+
+/* V7.10.24 – lokale dartspellen, laatste beurt en opvallende stopbediening */
+.stop-match-button,
+.home-tool.stop-match-tool{
+  background:linear-gradient(180deg,#ef5145,#b91f26)!important;
+  border:1px solid #ff8e83!important;
+  color:#fff!important;
+  font-weight:900!important;
+  box-shadow:0 0 0 1px #7f171b inset,0 2px 8px #0008;
+}
+.stop-match-button{padding:7px 12px!important;font-size:clamp(11px,1.35vh,14px)!important;}
+.home-tool.stop-match-tool{width:auto;min-width:76px;height:34px;padding:0 9px!important;border-radius:8px;font-size:clamp(10px,1.25vh,13px)!important;line-height:1.1;}
+.home-tool.resume-match-tool{width:auto;min-width:72px;padding:0 8px!important;font-size:clamp(10px,1.2vh,13px)!important;}
+.top .stop-match-button:active,.home-tool.stop-match-tool:active{background:#92171d!important;transform:translateY(1px);}
+.last-visit{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:7px 11px;background:linear-gradient(90deg,#2c1c0c,#191a1b);border:1px solid #a95813;border-radius:7px;color:#fff;font-size:clamp(12px,1.5vh,16px);font-variant-numeric:tabular-nums;}
+.last-visit b{color:#ffb347;font-size:clamp(10px,1.2vh,12px);letter-spacing:.04em;white-space:nowrap;}
+.last-visit span{font-weight:800;text-align:right;}
+.game-select-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;}
+.game-select-row select{min-width:0;}
+.game-select-row button{min-height:44px;padding:8px 14px;border:1px solid #d17a20;border-radius:8px;background:#28211a;color:#ffbd75;font-weight:800;}
+.tactics-number-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:8px 0;}
+.tactics-number-grid label{display:flex;align-items:center;justify-content:center;gap:5px;margin:0;padding:8px 4px;border:1px solid #75400f;border-radius:7px;background:#202326;color:#fff;font-weight:800;}
+.tactics-number-grid input{width:18px;min-height:18px;accent-color:#ff941f;}
+.mini-board,.cricket-board{width:min(1200px,100%);margin:0 auto;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:clamp(8px,1.2vh,14px);padding:clamp(6px,1.2vh,12px);}
+.mini-player-grid{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));}
+.mini-player{min-width:0;display:grid;gap:3px;align-content:center;text-align:center;padding:9px 5px;background:linear-gradient(145deg,#292c2f,#17191b);border:1px solid #4d4d4d;border-radius:8px;color:#fff;}
+.mini-player b{font-size:clamp(11px,1.5vh,16px);overflow-wrap:anywhere;}
+.mini-player strong{font-size:clamp(25px,4.2vh,44px);color:#ffb347;line-height:1.05;font-variant-numeric:tabular-nums;}
+.mini-player small{font-size:clamp(9px,1.15vh,12px);color:#c8c8c8;}
+.mini-player.active{border:2px solid #ff941f;background:linear-gradient(145deg,#3b2917,#171411);}
+.mini-player.eliminated{opacity:.42;filter:grayscale(1);}
+.mini-turn,.mini-current-target{padding:10px;text-align:center;border:1px solid #75400f;border-radius:8px;background:#202326;color:#fff;font-size:clamp(14px,2vh,20px);font-weight:800;}
+.mini-current-target{color:#ffb347;}
+.mini-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:7px;}
+.mini-actions button,.mini-footer button,.mini-control-row select{min-height:48px;padding:8px;border:1px solid #a95813;border-radius:8px;background:linear-gradient(145deg,#292c2f,#17191b);color:#fff;font-weight:800;font-size:clamp(12px,1.6vh,17px);}
+.mini-control-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.mini-actions button:active,.mini-footer button:active{background:#f58212;color:#111;}
+.mini-hint,.mini-board .status{color:#c9c9c9;text-align:center;font-size:clamp(10px,1.3vh,13px);line-height:1.35;}
+.mini-tactics-board{display:grid;gap:3px;overflow-x:auto;}
+.mini-tactics-head,.mini-tactics-row{display:grid;grid-template-columns:minmax(48px,.6fr) repeat(auto-fit,minmax(70px,1fr));gap:3px;}
+.mini-tactics-head>* ,.mini-tactics-row>*{padding:7px 4px;text-align:center;background:#202326;border:1px solid #5b3b20;border-radius:4px;font-size:clamp(10px,1.2vh,13px);}
+.mini-tactics-head>*{color:#ffb347;}
+.mini-tactics-row>b{color:#ffbd75;}
+.mini-tactics-row span{letter-spacing:2px;color:#ff941f;font-weight:900;}
+.mini-footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:auto;}
+.mini-winner,.cricket-winner{padding:12px;border:1px solid #d07b24;border-radius:9px;background:#352310;color:#ffc16d;text-align:center;font-size:clamp(18px,3vh,28px);font-weight:900;}
+.checkout-darts-choice{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;}
+.checkout-darts-choice button{min-height:64px;font-size:clamp(17px,2.4vh,24px);font-weight:900;}
+.checkout-darts-choice button:active{background:#ff941f;color:#111;}
+.keypad button,.mini-actions button,.cricket-entry button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;}
+@media(max-width:700px){
+ .home-screen>.top{gap:5px;}
+ .home-screen>.top .home-tool.stop-match-tool{min-width:67px;padding:0 6px!important;font-size:10px!important;}
+ .home-screen>.top .home-tool.resume-match-tool{min-width:60px;padding:0 6px!important;font-size:10px!important;}
+ .home-screen>.top .smallbtn{padding:5px 6px;font-size:10px;}
+ .mini-player-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ .mini-footer{grid-template-columns:1fr 1fr;}
+ .mini-footer button:last-child{grid-column:1/-1;}
+ .tactics-number-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+@media(max-height:620px){.mini-board,.cricket-board{gap:6px;padding:4px}.mini-player{padding:5px}.mini-player strong{font-size:24px}.mini-actions button,.mini-footer button{min-height:40px}.last-visit{min-height:30px;padding:5px 8px;}}
+
+
+/* V7.10.25 – overzichtelijke vrije-wedstrijdweergave */
+.local-free-head .player-head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:44px;padding:6px 4px;line-height:1.15;font-size:clamp(12px,1.8vh,18px)!important;overflow-wrap:anywhere;}
+.local-free-head .player-head small{color:#ffb347;font-size:clamp(9px,1.15vh,12px);font-weight:900;letter-spacing:.08em;}
+.local-free-legs{display:grid;gap:4px;min-height:32px;padding:4px 6px;background:#1d2022;border:1px solid #6f3b12;}
+.local-free-leg{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;color:#c5c5c5;font-size:clamp(10px,1.25vh,13px);}
+.local-free-leg span{font-size:clamp(9px,1.1vh,11px);font-weight:800;letter-spacing:.06em;color:#d5a16b;}
+.local-free-leg b{min-width:24px;padding:2px 7px;text-align:center;background:#e87508;color:#111;border-radius:3px;font-size:clamp(12px,1.5vh,16px);}
+.local-free-card{flex-direction:column;gap:0;min-width:0;padding:8px 3px;}
+.local-free-score{display:block;max-width:100%;line-height:1;font-weight:300;letter-spacing:-3px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.local-free-sidekeys{grid-template-rows:repeat(3,minmax(0,1fr));}
+.local-free-sidekeys button{min-height:0;font-size:clamp(12px,1.7vh,17px);line-height:1.15;padding:5px 3px;}
+@media(max-width:520px){.local-free-head .player-head{padding:5px 2px}.local-free-score{letter-spacing:-2px}.local-free-leg{gap:4px}}
+
+
+/* V7.10.26 – expliciete, goed zichtbare knop voor de laatste beurt ongedaan maken */
+.entry{grid-template-columns:minmax(0,1fr) minmax(100px,auto);}
+.entry .undo.undo-labeled{width:auto;min-width:100px;height:58px;padding:5px 9px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #a95813;border-radius:7px;background:linear-gradient(180deg,#30251a,#1d1712);color:#ffb347;font-size:clamp(12px,1.45vh,16px);font-weight:900;white-space:nowrap;}
+.entry .undo.undo-labeled span:first-child{font-size:clamp(20px,2.4vh,28px);line-height:1;}
+.entry .undo.undo-labeled:disabled{opacity:.35;filter:grayscale(.4);}
+.entry .undo.undo-labeled:not(:disabled):active{background:#ff941f;color:#111;transform:translateY(1px);}
+@media(max-width:420px){.entry{grid-template-columns:minmax(0,1fr) minmax(88px,auto);gap:5px}.entry .undo.undo-labeled{min-width:88px;padding:4px 5px;font-size:12px;}}
+
+
+/* V7.10.28 – opgeschoonde, vaste scorebordindeling voor lokale en online X01-wedstrijden */
+.local-free-head,
+.match-score-head{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px;
+  flex:0 0 auto;
+  min-height:0;
+  align-items:stretch;
+}
+.local-player-head,
+.match-player-head{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  min-height:58px;
+  padding:7px 9px!important;
+  border:1px solid #8e4a12!important;
+  border-top:2px solid #e87508!important;
+  border-radius:6px;
+  background:linear-gradient(145deg,#24272a,#151719)!important;
+  text-align:left;
+  overflow:hidden;
+}
+.local-player-head.is-turn,
+.match-player-head.is-turn{
+  background:linear-gradient(145deg,#3b2917,#1b1712)!important;
+  box-shadow:inset 0 0 0 1px #e87508;
+}
+.local-player-identity,
+.match-player-identity{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:4px;
+  min-width:0;
+}
+.local-player-name,
+.match-player-name{
+  display:block;
+  max-width:100%;
+  color:#fff;
+  font-size:clamp(13px,1.9vh,18px);
+  font-weight:900;
+  line-height:1.15;
+  overflow-wrap:anywhere;
+}
+.local-player-turn,
+.match-player-turn{
+  display:block;
+  color:#ffb347;
+  font-size:clamp(9px,1.15vh,11px);
+  font-weight:900;
+  letter-spacing:.08em;
+  line-height:1.1;
+}
+.local-player-legs,
+.match-player-legs{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  min-width:43px;
+  padding:3px 7px;
+  border:1px solid #75400f;
+  border-radius:5px;
+  background:#202326;
+}
+.local-player-legs small,
+.match-player-legs small{
+  color:#d5a16b;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.08em;
+  line-height:1;
+}
+.local-player-legs b,
+.match-player-legs b{
+  display:block;
+  color:#111;
+  background:#e87508;
+  border-radius:3px;
+  min-width:25px;
+  padding:2px 6px;
+  text-align:center;
+  font-size:clamp(14px,1.7vh,18px);
+  line-height:1.1;
+  font-variant-numeric:tabular-nums;
+}
+.local-free-scores,
+.match-scores{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:5px;
+  flex:1 1 0;
+  min-height:clamp(125px,20vh,190px);
+  align-items:stretch;
+}
+.local-free-card,
+.match-scores .score-card{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:0;
+  width:100%;
+  padding:8px 4px;
+  overflow:hidden;
+  text-align:center;
+}
+.local-free-score,
+.match-score-value{
+  display:block;
+  max-width:100%;
+  color:inherit;
+  font-size:clamp(60px,16vh,118px);
+  font-weight:300;
+  line-height:1;
+  letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.local-free-count-3 .local-free-score,
+.local-free-count-4 .local-free-score{font-size:clamp(46px,10vh,78px);}
+.local-free-count-5 .local-free-score,
+.local-free-count-6 .local-free-score,
+.local-free-count-7 .local-free-score,
+.local-free-count-8 .local-free-score{font-size:clamp(34px,7vh,58px);}
+.local-free-count-5,
+.local-free-count-6,
+.local-free-count-7,
+.local-free-count-8{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+.local-free-count-3,
+.local-free-count-4{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+.local-free-head .local-player-head{min-height:54px;}
+.local-free-head .local-player-name{font-size:clamp(12px,1.65vh,16px);}
+.local-free-head .local-player-legs{min-width:38px;padding:3px 5px;}
+.local-free-head .local-player-legs b{min-width:22px;}
+@media(max-width:520px){
+  .local-player-head,.match-player-head{min-height:52px;padding:5px 6px!important;gap:5px;}
+  .local-player-name,.match-player-name{font-size:clamp(12px,1.65vh,15px);}
+  .local-player-legs,.match-player-legs{min-width:37px;padding:3px 4px;}
+  .local-free-score,.match-score-value{font-size:clamp(58px,15vh,108px);}
+}
+@media(max-height:620px){
+  .local-player-head,.match-player-head{min-height:46px;padding:4px 6px!important;}
+  .local-free-scores,.match-scores{min-height:105px;}
+  .local-free-score,.match-score-value{font-size:clamp(54px,14vh,88px);}
+}
+
+/* V7.10.28: provide return and undo actions in the checkout-darts prompt. */
+.checkout-prompt-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.checkout-prompt-actions button{width:100%;min-height:48px;font-size:clamp(14px,1.9vh,18px);}
+.dialog .checkout-back{background:linear-gradient(180deg,#33383d,#202326)!important;border-color:#a95813!important;color:#ffbd75!important;}
+.dialog .checkout-undo{background:linear-gradient(180deg,#6e2923,#4a1916)!important;border-color:#b94a36!important;color:#fff!important;}
+.checkout-back-hint{margin:7px 0 0;color:#c9c9c9;font-size:12px;text-align:center;}
+
+/* V7.10.29: a clear, full-width Back button directly below checkout choices. */
+.checkout-darts-choice{margin-bottom:12px;}
+.dialog button.checkout-back{display:block;width:100%;min-height:54px;margin:0;padding:13px 18px;font-size:clamp(17px,2.2vh,22px);font-weight:800;background:linear-gradient(180deg,#33383d,#202326)!important;border:1px solid #ff941f!important;border-radius:8px;color:#fff!important;box-shadow:0 0 0 1px #0005 inset;}
+.dialog button.checkout-back:active{background:#ff941f!important;color:#111!important;}
+
+/* V7.10.35 – enlarge only the numerals; keep the score panels unchanged. */
+.local-free-card,
+.match-scores .score-card{
+  container-type:inline-size;
+}
+.local-free-count-2 .local-free-score,
+.match-scores .match-score-value{
+  /* Viewport-based fallback for browsers without container query units. */
+  font-size:clamp(96px,min(28vh,30vw),210px)!important;
+  /* Scale to the actual score panel width so three digits stay inside the card. */
+  font-size:clamp(96px,min(28vh,61cqw),210px)!important;
+  font-weight:300!important;
+  line-height:1!important;
+  letter-spacing:-.035em!important;
+  font-stretch:normal!important;
+  transform:none!important;
+  transform-origin:center;
+}

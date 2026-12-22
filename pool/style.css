@@ -7263,7 +7263,7 @@ filter:
   display: none;
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 1000px), (min-width: 900px) and (orientation: landscape) {
   :root {
     --desktop-sidebar-width: 285px;
   }
@@ -7617,4 +7617,18 @@ filter:
     max-width: none;
   }
 
+}
+
+/* 4 competitietabs altijd op één rij */
+#competitionsScreen .tab-bar {
+  gap: 6px;
+}
+
+#competitionsScreen .tab {
+  min-width: 0;
+  padding: 10px 4px;
+  font-size: 11px;
+  line-height: 1.15;
+  white-space: normal;
+  text-align: center;
 }
