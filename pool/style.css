@@ -7633,45 +7633,33 @@ filter:
   text-align: center;
 }
 
-/* Club App integratie – Pool-homehero gebruikt exact dezelfde branding als Darts. */
+/* Pool-homehero: exact original Bal Enzo-logo, transparent, with POOL in orange below. */
 #homeScreen .hero {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 0;
 }
 
 #homeScreen .hero .hero-logo {
   position: static;
   inset: auto;
   display: block;
-  width: 150px;
-  max-width: 47%;
+  width: 160px;
+  max-width: 48%;
   height: auto;
-  max-height: 150px;
+  max-height: 180px;
   margin: 0;
   transform: none;
   object-fit: contain;
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.34));
 }
 
-#homeScreen .hero .hero-sport-label {
-  position: static;
-  display: block;
-  margin: 0;
-  color: #efa15c;
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: 7px;
-  text-align: center;
-}
-
 @media (min-width: 900px) {
   #homeScreen .hero .hero-logo {
     width: 165px;
     max-width: 165px;
-    max-height: 165px;
+    max-height: 180px;
   }
 }

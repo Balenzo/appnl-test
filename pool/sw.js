@@ -1,11 +1,11 @@
 const SCOPE_SEGMENT = new URL(self.registration.scope).pathname.split('/').filter(Boolean)[0] || 'root';
 const CACHE_PREFIX = `bal-enzo-pool-${SCOPE_SEGMENT}-`;
-const CACHE_NAME = CACHE_PREFIX + 'v63';
+const CACHE_NAME = CACHE_PREFIX + 'v64';
 
 const FILES_TO_CACHE = [
   './',
   './index.html',
-  './style.css',
+  './style.css?v=64',
   './app.js',
   './translations.js',
   './manifest.json',
@@ -16,7 +16,7 @@ const FILES_TO_CACHE = [
   './switcher.js?v=3',
   './module-guard.js?v=1',
   '../gateway-config.js?v=1',
-  './balenzo-pool-hero-v1.png'
+  './pool-hero-lockup-v2.png'
 ];
 
 // Installatie: bestanden vooraf cachen
