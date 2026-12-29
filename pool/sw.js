@@ -1,6 +1,6 @@
 const SCOPE_SEGMENT = new URL(self.registration.scope).pathname.split('/').filter(Boolean)[0] || 'root';
 const CACHE_PREFIX = `bal-enzo-pool-${SCOPE_SEGMENT}-`;
-const CACHE_NAME = CACHE_PREFIX + 'v78';
+const CACHE_NAME = CACHE_PREFIX + 'v79';
 
 const FILES_TO_CACHE = [
   './',

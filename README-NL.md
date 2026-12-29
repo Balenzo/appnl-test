@@ -294,3 +294,9 @@ Geen Supabase-tabellen, policies, functies, triggers, accounts, wedstrijden of b
 ## v0.10.12 – Terugnavigatie
 
 Vanuit Pool naar Privéberichten terugkeren brengt je terug naar je vorige Pool-scherm.
+
+
+## v0.10.13 – Ondertitel privéberichten
+
+- De Pool-home-tegel Privéberichten toont nu “Berichten aan spelers”.
+- Pool-service-workercache verhoogd naar v79.
