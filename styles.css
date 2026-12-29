@@ -63,3 +63,36 @@ footer{text-align:center;color:#7890aa;font-size:11px;margin:18px 0 0;letter-spa
   .sport-grid{gap:18px}
   .panel{padding:32px}
 }
+
+
+/* v0.10 – centrale accountregistratie en verplichte voorkeursport (visuele fase) */
+.account-switch{margin-top:13px;font-weight:700}
+.register-panel{padding:26px}
+.back-link{display:inline-flex;align-items:center;margin:-5px 0 15px;padding:5px 0;background:transparent;border:0;color:#b8c9dc;font:700 13px inherit;cursor:pointer}
+.back-link:hover{color:var(--accent)}
+.register-name-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.register-name-grid input{min-width:0}
+.preference-heading{display:flex;flex-direction:column;gap:4px;margin:22px 0 10px;color:#e3edf8;font-size:14px;font-weight:800}
+.preference-heading small{color:var(--muted);font-size:11px;font-weight:500}
+.preference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.preference-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;margin:0;padding:10px 8px 12px;border:1px solid #315d86;border-radius:15px;background:linear-gradient(155deg,#102b47,#07172a);cursor:pointer;transition:border-color .16s,background .16s,transform .16s}
+.preference-card:has(input:checked){border-color:var(--accent);background:linear-gradient(155deg,#2c3c4e,#10233a);box-shadow:0 0 0 2px #ff94182a,inset 0 0 0 1px #ff94184a}
+.preference-card input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.preference-card:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.preference-art{display:block;width:100%;height:104px;overflow:hidden}
+.preference-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 12px #0007)}
+.preference-card b{color:var(--accent);font-size:12px;letter-spacing:.18em}
+.preference-card small{color:var(--muted);font-size:10px;text-align:center}
+.preference-note{margin:10px 0 0;color:#aebdd0;font-size:11px;line-height:1.5}
+.register-panel .primary-button{margin-top:17px}
+@media(max-width:420px){.register-panel{padding:21px 17px}.register-name-grid{gap:8px}.preference-art{height:88px}.preference-card{padding:8px 5px 10px}}
+
+
+/* v0.10.1 – expliciete keuze van bestaand Pool- of Darts-account tijdens de overgangsfase */
+.login-provider-picker{margin:0 0 15px;padding:12px;border:1px solid #244c70;border-radius:13px;background:#06172a}
+.login-provider-title{display:block;color:#e3edf8;font-size:12px;font-weight:800;margin-bottom:9px}
+.login-provider-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.login-provider-option{min-height:42px;padding:8px 10px;border:1px solid #315d86;border-radius:10px;background:#0b223a;color:#c5d3e2;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.login-provider-option.is-selected{border-color:var(--accent);background:linear-gradient(120deg,#344154,#162b43);color:#fff;box-shadow:inset 0 0 0 1px #ff94184a}
+.login-provider-option:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.login-provider-picker small{display:block;margin-top:8px;color:var(--muted);font-size:10px;line-height:1.45}

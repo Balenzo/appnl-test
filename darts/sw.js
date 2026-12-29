@@ -1,13 +1,13 @@
-const APP_VERSION = '7.10.39-shell';
+const APP_VERSION = '7.10.51-return-to-origin';
 const SCOPE_SEGMENT = new URL(self.registration.scope).pathname.split('/').filter(Boolean)[0] || 'root';
 const CACHE_PREFIX = `balenzo-darts-${SCOPE_SEGMENT}-`;
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
 const PRECACHE = [
   './',
   './index.html',
-  './style.css?v=7.10.29',
-  './app.js?v=7.10.29',
-  './auth.js?v=7.10.29',
+  './style.css?v=7.10.50',
+  './app.js?v=7.10.51',
+  './auth.js?v=7.10.30',
   './push-config.js?v=7.10.29',
   './notifications.js?v=7.10.29',
   './manifest.json',
@@ -17,7 +17,6 @@ const PRECACHE = [
   './tablet-manifest.json',
   './hero.jpg',
   './logo.png',
-  './clubpagina.jpg',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
@@ -25,9 +24,9 @@ const PRECACHE = [
   './admin.js?v=7.10.29',
   './admin.css?v=7.10.29',
   './switcher.css?v=3',
-  './switcher.js?v=3',
-  './module-guard.js?v=1',
-  '../gateway-config.js?v=1'
+  './switcher.js?v=5',
+  './module-guard.js?v=2',
+  '../gateway-config.js?v=2'
 ];
 
 self.addEventListener('install', event => {
@@ -103,9 +102,16 @@ self.addEventListener('notificationclick', event => {
   const route = typeof event.notification.data?.route === 'string' && /^#[a-zA-Z0-9/_-]*$/.test(event.notification.data.route)
     ? event.notification.data.route : '#home';
   event.waitUntil((async () => {
-    const target = new URL(self.registration.scope);
-    target.hash = route.slice(1);
-    const scopePath = new URL(self.registration.scope).pathname;
+    // Sparring Match-pushmeldingen worden centraal verstuurd vanuit Darts,
+    // maar de volledige Sparring Match-interface staat in de Pool-module.
+    const isMoneygame = route === '#pool-moneygames';
+    const target = isMoneygame
+      ? new URL('../pool/?open=moneygames', self.registration.scope)
+      : new URL(self.registration.scope);
+    if (!isMoneygame) target.hash = route.slice(1);
+    const scopePath = isMoneygame
+      ? new URL('../pool/', self.registration.scope).pathname
+      : new URL(self.registration.scope).pathname;
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     const client = windows.find(item => {
       try {

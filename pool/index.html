@@ -8,7 +8,7 @@
       name="viewport"
     />
     <title>Bal Enzo Club App</title>
-    <link href="style.css?v=64" rel="stylesheet" />
+    <link href="style.css?v=67" rel="stylesheet" />
     <link href="switcher.css?v=3" rel="stylesheet" />
     <meta content="#000000" name="theme-color" />
     <link href="icon.png" rel="apple-touch-icon" />
@@ -34,15 +34,19 @@
           <span>⌂</span> Home
         </button>
 
+        <button class="desktop-menu-main" type="button" onclick="window.location.href='../darts/?return=pool#messages'">
+          <span>✉</span> Privéberichten
+        </button>
+
         <details class="desktop-menu-group" open>
           <summary><span>🏆</span> Competities</summary>
 
           <details class="desktop-menu-subgroup" open>
             <summary>Brabant / Antwerpen</summary>
-            <button type="button" onclick="openCompetitionDetail(74130085)">Eerste Klasse</button>
-            <button type="button" onclick="openCompetitionDetail(74130109)">Tweede Klasse</button>
-            <button type="button" onclick="openCompetitionDetail(74130127)">Derde Klasse</button>
-            <button type="button" onclick="openCompetitionDetail(74130139)">Beker</button>
+            <button type="button" onclick="openCompetitionDetail(94859095)">Eerste Klasse</button>
+            <button type="button" onclick="openCompetitionDetail(94859122)">Tweede Klasse</button>
+            <button type="button" onclick="openCompetitionDetail(94859125)">Derde Klasse</button>
+            <button type="button" onclick="openCompetitionDetail(94859131)">Beker</button>
           </details>
 
           <details class="desktop-menu-subgroup">
@@ -77,7 +81,7 @@
         <details class="desktop-menu-group">
           <summary><span>🏠</span> Club</summary>
           <button type="button" onclick="openTableReservation()">Tafel reserveren</button>
-          <button type="button" onclick="openOurClub()">Onze Club</button>
+          <button type="button" onclick="document.querySelector('.bottom-nav .nav-item[data-target=&quot;clubScreen&quot;]').click()">Cluboverzicht</button>
         </details>
 
         <button class="desktop-menu-main" type="button"
@@ -91,10 +95,10 @@
        HOME SCREEN
   ========================== -->
     <section class="screen active" id="homeScreen">
-      <!-- HERO -->
+      <!-- Pool-homebanner behouden: originele clubfoto met Pool-lockup. -->
       <header class="hero">
         <img
-          alt="Bal Enzo – Billiards & Darts – Pool"
+          alt="Bal Enzo Pool"
           class="hero-logo"
           src="pool-hero-lockup-v2.png"
         />
@@ -183,25 +187,19 @@
             </div>
           </button>
           <button
-            class="quick-action-card"
-            onclick="openOurClub()"
+            class="quick-action-card messages-quick-card"
+            onclick="window.location.href='../darts/?return=pool#messages'"
             style="border: none; cursor: pointer; padding: 0"
             type="button"
           >
-            <img alt="Onze Club" src="clubpagina.jpg" />
+            <img alt="Privéberichten voor Pool- en Darts-spelers" src="berichten.jpg" />
             <div class="quick-action-content">
-              <div class="quick-action-title" data-i18n="ui.onze.club">
-                Onze Club
-              </div>
-              <div
-                class="quick-action-subtitle"
-                data-i18n="ui.ontdek.meer.over.bal.enzo"
-              >
-                Ontdek meer over Bal Enzo
-              </div>
-              <div class="quick-action-external">↗</div>
+              <div class="quick-action-title">Privéberichten</div>
+              <div class="quick-action-subtitle">Berichten aan Pool- en Darts-spelers</div>
+              <div class="quick-action-external">›</div>
             </div>
           </button>
+
         </div>
       </section>
     </section>
@@ -1113,11 +1111,12 @@
                   id="moneygamesAccountEmailInput"
                   placeholder="E-mailadres"
                   type="email"
+                  readonly
                 />
                 <button
                   class="moneygames-primary-btn"
                   data-i18n="ui.gegevens.opslaan"
-                  onclick="saveMoneygamesAccount()"
+                  onclick="updateMoneygamesAccount()"
                   type="button"
                 >
                   Gegevens opslaan
@@ -1275,46 +1274,7 @@
       </main>
     </section>
 
-    <!-- =========================
-     ONZE CLUB SCREEN
-========================= -->
-<section class="screen" id="ourClubScreen">
-  <div class="page-header">
-    <button
-      onclick="closeOurClub()"
-      style="
-        background: none;
-        border: none;
-        color: white;
-        font-size: 24px;
-        cursor: pointer;
-        margin-right: 10px;
-      "
-    >
-      ‹
-    </button>
-
-    <span data-i18n="ui.onze.club">Onze Club</span>
-  </div>
-
-  <main class="content">
-    <section class="our-club-native">
-      <div class="our-club-hero">
-        <img src="balenzologo.png" alt="Bal Enzo" class="our-club-logo">
-        <div><h2>Bal Enzo Billiards &amp; Darts</h2><p>Poolbiljart in Wilrijk</p></div>
-      </div>
-      <div class="our-club-info-card">
-        <div class="our-club-info-icon">⌖</div>
-        <div><strong>Adres</strong><span>Jules Moretuslei 231 · 2610 Wilrijk</span></div>
-      </div>
-      <button class="our-club-action" type="button" onclick="openTableReservation()"><span>Tafel reserveren</span><span>›</span></button>
-      <a class="our-club-action" href="https://cuescore.com/bal-enzobilliardsdarts" target="_blank" rel="noopener noreferrer"><span>Bekijk Bal Enzo op CueScore</span><span>↗</span></a>
-      <a class="our-club-action" href="https://www.facebook.com/billiardsendarts" target="_blank" rel="noopener noreferrer"><span>Facebook</span><span>↗</span></a>
-      <a class="our-club-action" href="https://www.instagram.com/balenzo_billiards_darts/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span>↗</span></a>
-    </section>
-  </main>
-</section>
-
+    <!-- De voormalige Onze Club-pagina is opgenomen in de onderste Club-tab. -->
 <section class="screen" id="myProfileScreen">
   <div class="page-header">
     <button
@@ -1574,7 +1534,7 @@
           <button
   class="competition-card competition-card-photo"
   style="--competition-bg: url('style/eersteklasse.webp');"
-  onclick="openCompetitionDetail(74130085)"
+  onclick="openCompetitionDetail(94859095)"
 >
             <div class="competition-icon">
   <svg class="competition-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
@@ -1601,7 +1561,7 @@
           </button>
           <div
             class="competition-card competition-card-photo"
-            onclick="openCompetitionDetail(74130109)"
+            onclick="openCompetitionDetail(94859122)"
             style="cursor: pointer; --competition-bg: url('style/tweedeklasse.webp');"
           >
             <div class="competition-icon">
@@ -1629,7 +1589,7 @@
           </div>
           <div
             class="competition-card competition-card-photo"
-            onclick="openCompetitionDetail(74130127)"
+            onclick="openCompetitionDetail(94859125)"
             style="cursor: pointer; --competition-bg: url('style/derdeklasse.webp');"
           >
             <div class="competition-icon">
@@ -1657,7 +1617,7 @@
           </div>
           <div
             class="competition-card competition-card-photo"
-            onclick="openCompetitionDetail(74130139)"
+            onclick="openCompetitionDetail(94859131)"
             style="cursor: pointer; --competition-bg: url('style/beker.webp');"
           >
             <div class="competition-icon">
@@ -2373,6 +2333,19 @@
   <span data-i18n="ui.club.2">Club</span>
 </div>
       <main class="content">
+        <section class="our-club-native">
+          <div class="our-club-hero">
+            <img src="balenzologo.png" alt="Bal Enzo" class="our-club-logo">
+            <div><h2>Bal Enzo Billiards &amp; Darts</h2><p>Poolbiljart in Wilrijk</p></div>
+          </div>
+          <div class="our-club-info-card">
+            <div class="our-club-info-icon" aria-hidden="true">⌖</div>
+            <div><strong>Adres</strong><span>Jules Moretuslei 231 · 2610 Wilrijk</span></div>
+          </div>
+          <button class="our-club-action" type="button" onclick="openTableReservation()"><span>Tafel reserveren</span><span>›</span></button>
+          <a class="our-club-action" href="https://cuescore.com/bal-enzobilliardsdarts" target="_blank" rel="noopener noreferrer"><span>Bekijk Bal Enzo op CueScore</span><span>↗</span></a>
+        </section>
+
         <!-- Facebook -->
         <a
           class="competition-card"
@@ -3142,13 +3115,13 @@
       </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js"></script>
+    <script src="supabase-config.js?v=2"></script>
     <script src="translations.js"></script>
-    <script src="auth.js"></script>
+    <script src="auth.js?v=6"></script>
     <script src="../gateway-config.js?v=1"></script>
-    <script src="module-guard.js?v=1"></script>
+    <script src="module-guard.js?v=6"></script>
     <script src="app.js"></script>
-    <script src="switcher.js?v=3"></script>
+    <script src="switcher.js?v=5"></script>
 
 <!-- =========================
      SPARRING MATCHES ACTIEPOP-UP

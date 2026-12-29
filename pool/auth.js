@@ -133,344 +133,135 @@ function convertVapidKeyToUint8Array(base64String) {
 }
 
 async function enableMoneygamesPushNotifications() {
-  if (
-    !("serviceWorker" in navigator) ||
-    !("PushManager" in window) ||
-    !("Notification" in window)
-  ) {
-    throw new Error(
-      moneygameTr(
-        "moneygames.pushNotSupported",
-        "Pushmeldingen worden niet ondersteund op dit toestel."
-      )
-    );
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+    throw new Error(moneygameTr('moneygames.pushNotSupported', 'Pushmeldingen worden niet ondersteund op dit toestel.'));
   }
-
-  /*
-   * De toestemming wordt rechtstreeks vanuit de klik
-   * van de gebruiker gevraagd. Dit is vereist op iPhone.
-   */
-  const permission =
-    Notification.permission === "granted"
-      ? "granted"
-      : await Notification.requestPermission();
-
-  if (permission !== "granted") {
-    throw new Error(
-      moneygameTr(
-        "moneygames.pushPermissionDenied",
-        "Je hebt geen toestemming gegeven voor pushmeldingen."
-      )
-    );
-  }
-
+  const permission = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+  if (permission !== 'granted') throw new Error(moneygameTr('moneygames.pushPermissionDenied', 'Je hebt geen toestemming gegeven voor pushmeldingen.'));
   const user = await getCurrentUser();
+  if (!user) throw new Error(moneygameTr('moneygames.notLoggedIn', 'Je bent niet ingelogd.'));
 
-  if (!user) {
-    throw new Error(
-      moneygameTr(
-        "moneygames.notLoggedIn",
-        "Je bent niet ingelogd."
-      )
-    );
+  const registration = await navigator.serviceWorker.ready;
+  let subscription = await registration.pushManager.getSubscription();
+  if (subscription) {
+    const registered = await supabaseClient.rpc('v7_push_registered', { p_endpoint: subscription.endpoint });
+    if (registered.error) throw registered.error;
+    // Oude Pool-abonnementen gebruiken een andere VAPID-sleutel.
+    // Verwijder zo'n abonnement en maak een nieuw centraal Darts-abonnement.
+    if (registered.data !== true) {
+      await subscription.unsubscribe();
+      subscription = null;
+    }
   }
-
-  const registration =
-    await navigator.serviceWorker.ready;
-
-  let subscription =
-    await registration.pushManager.getSubscription();
-
   if (!subscription) {
-    subscription =
-      await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey:
-          convertVapidKeyToUint8Array(
-            VAPID_PUBLIC_KEY
-          )
-      });
+    subscription = await registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: convertVapidKeyToUint8Array(VAPID_PUBLIC_KEY)
+    });
   }
-
-  const subscriptionData =
-    subscription.toJSON();
-
-  if (
-    !subscriptionData.endpoint ||
-    !subscriptionData.keys?.p256dh ||
-    !subscriptionData.keys?.auth
-  ) {
-    throw new Error(
-      moneygameTr(
-        "moneygames.pushRegistrationFailed",
-        "Het toestel kon niet voor pushmeldingen geregistreerd worden."
-      )
-    );
-  }
-
-  const { error } = await supabaseClient
-    .from("push_subscriptions")
-    .upsert(
-      {
-        user_id: user.id,
-        endpoint: subscriptionData.endpoint,
-        p256dh: subscriptionData.keys.p256dh,
-        auth_key: subscriptionData.keys.auth,
-locale: (
-  ["nl", "en", "fr"].includes(
-    moneygameLocale()
-      .split("-")[0]
-      .toLowerCase()
-  )
-    ? moneygameLocale()
-        .split("-")[0]
-        .toLowerCase()
-    : "nl"
-),
-updated_at: new Date().toISOString()
-      },
-      {
-        onConflict: "endpoint"
-      }
-    );
-
-  if (error) {
-    throw error;
-  }
-
+  const keys = subscription.toJSON().keys || {};
+  if (!subscription.endpoint || !keys.p256dh || !keys.auth) throw new Error('Het toestel kon niet voor pushmeldingen worden geregistreerd.');
+  const saved = await supabaseClient.rpc('v7_push_save', {
+    p_endpoint: subscription.endpoint,
+    p_p256dh: keys.p256dh,
+    p_auth: keys.auth
+  });
+  if (saved.error) throw saved.error;
   return subscription;
 }
 
 async function disableMoneygamesPushNotifications() {
-  if (
-    !("serviceWorker" in navigator) ||
-    !("PushManager" in window)
-  ) {
-    return;
-  }
-
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
   const user = await getCurrentUser();
-
-  if (!user) {
-    throw new Error(
-      moneygameTr(
-        "moneygames.notLoggedIn",
-        "Je bent niet ingelogd."
-      )
-    );
-  }
-
-  const registration =
-    await navigator.serviceWorker.ready;
-
-  const subscription =
-    await registration.pushManager.getSubscription();
-
-  if (!subscription) {
-    return;
-  }
-
-  const endpoint = subscription.endpoint;
-
-  const unsubscribed =
-    await subscription.unsubscribe();
-
-  if (!unsubscribed) {
-    throw new Error(
-      "Pushmeldingen konden niet uitgeschakeld worden."
-    );
-  }
-
-  const { error } = await supabaseClient
-    .from("push_subscriptions")
-    .delete()
-    .eq("user_id", user.id)
-    .eq("endpoint", endpoint);
-
-  if (error) {
-    throw error;
-  }
+  if (!user) throw new Error(moneygameTr('moneygames.notLoggedIn', 'Je bent niet ingelogd.'));
+  const registration = await navigator.serviceWorker.ready;
+  const subscription = await registration.pushManager.getSubscription();
+  if (!subscription) return;
+  const removed = await supabaseClient.rpc('v7_push_remove', { p_endpoint: subscription.endpoint });
+  if (removed.error) throw removed.error;
+  const unsubscribed = await subscription.unsubscribe();
+  if (!unsubscribed) throw new Error('Pushmeldingen konden niet uitgeschakeld worden.');
 }
 
 async function updateMoneygamesPushButton() {
-  const button =
-    moneygameEl("moneygamesPushButton");
-
-  const testButton =
-    moneygameEl("moneygamesTestPushButton");
-
+  const button = moneygameEl('moneygamesPushButton');
+  const testButton = moneygameEl('moneygamesTestPushButton');
   if (!button) return;
-
-  if (
-    !("serviceWorker" in navigator) ||
-    !("PushManager" in window) ||
-    !("Notification" in window)
-  ) {
-    button.textContent =
-      "Pushmeldingen niet ondersteund";
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+    button.textContent = 'Pushmeldingen niet ondersteund';
     button.disabled = true;
-    button.dataset.pushEnabled = "false";
-
-    if (testButton) {
-      testButton.style.display = "none";
-    }
-
+    button.dataset.pushEnabled = 'false';
+    if (testButton) testButton.style.display = 'none';
     return;
   }
-
-  if (Notification.permission === "denied") {
-    button.textContent =
-      "Pushmeldingen geblokkeerd";
+  if (Notification.permission === 'denied') {
+    button.textContent = 'Pushmeldingen geblokkeerd';
     button.disabled = true;
-    button.dataset.pushEnabled = "false";
-
-    if (testButton) {
-      testButton.style.display = "none";
-    }
-
+    button.dataset.pushEnabled = 'false';
+    if (testButton) testButton.style.display = 'none';
     return;
   }
-
-  const registration =
-    await navigator.serviceWorker.ready;
-
-  const subscription =
-    await registration.pushManager.getSubscription();
-
-  if (subscription) {
-    button.textContent =
-      "🔕 Pushmeldingen uitschakelen";
-    button.disabled = false;
-    button.dataset.pushEnabled = "true";
-
-    if (testButton) {
-      testButton.style.display = "block";
+  try {
+    const registration = await navigator.serviceWorker.ready;
+    const subscription = await registration.pushManager.getSubscription();
+    let enabled = false;
+    if (subscription) {
+      const registered = await supabaseClient.rpc('v7_push_registered', { p_endpoint: subscription.endpoint });
+      if (registered.error) throw registered.error;
+      enabled = registered.data === true;
     }
-  } else {
-    button.textContent =
-      "🔔 Pushmeldingen inschakelen";
+    button.textContent = enabled ? '🔕 Pushmeldingen uitschakelen' : '🔔 Pushmeldingen inschakelen';
     button.disabled = false;
-    button.dataset.pushEnabled = "false";
-
-    if (testButton) {
-      testButton.style.display = "none";
-    }
+    button.dataset.pushEnabled = String(enabled);
+    if (testButton) testButton.style.display = enabled ? 'block' : 'none';
+  } catch (error) {
+    console.error('Pushstatus controleren mislukt:', error);
+    button.textContent = '🔔 Pushmeldingen inschakelen';
+    button.disabled = false;
+    button.dataset.pushEnabled = 'false';
+    if (testButton) testButton.style.display = 'none';
   }
 }
 
 async function handleEnableMoneygamesPushNotifications() {
-  const button =
-    moneygameEl("moneygamesPushButton");
-
+  const button = moneygameEl('moneygamesPushButton');
   if (!button) return;
-
-  const shouldDisable =
-    button.dataset.pushEnabled === "true";
-
+  const shouldDisable = button.dataset.pushEnabled === 'true';
   button.disabled = true;
-  button.textContent = "Even wachten...";
-
-  setMoneygameMessage(
-    "moneygamesPushMessage",
-    ""
-  );
-
+  button.textContent = 'Even wachten…';
+  setMoneygameMessage('moneygamesPushMessage', '');
   try {
     if (shouldDisable) {
       await disableMoneygamesPushNotifications();
-
-      setMoneygameMessage(
-        "moneygamesPushMessage",
-        "Pushmeldingen zijn op dit toestel uitgeschakeld.",
-        "success"
-      );
+      setMoneygameMessage('moneygamesPushMessage', 'Pushmeldingen zijn op dit toestel uitgeschakeld.', 'success');
     } else {
       await enableMoneygamesPushNotifications();
-
-      setMoneygameMessage(
-        "moneygamesPushMessage",
-        "Dit toestel ontvangt voortaan pushmeldingen.",
-        "success"
-      );
+      setMoneygameMessage('moneygamesPushMessage', 'Dit toestel ontvangt voortaan pushmeldingen via het centrale Bal Enzo-account.', 'success');
     }
-
-    await updateMoneygamesPushButton();
   } catch (error) {
-    setMoneygameMessage(
-      "moneygamesPushMessage",
-      error?.message ||
-        "De instelling voor pushmeldingen kon niet gewijzigd worden.",
-      "error"
-    );
-
+    setMoneygameMessage('moneygamesPushMessage', error?.message || 'De instelling voor pushmeldingen kon niet gewijzigd worden.', 'error');
+  } finally {
     await updateMoneygamesPushButton();
   }
 }
 
 async function sendMoneygamesTestPush() {
-  const button =
-    moneygameEl("moneygamesTestPushButton");
-
+  const button = moneygameEl('moneygamesTestPushButton');
   if (!button) return;
-
   button.disabled = true;
-  button.textContent = "Testmelding versturen...";
-
-  setMoneygameMessage(
-    "moneygamesPushMessage",
-    ""
-  );
-
+  button.textContent = 'Testmelding versturen…';
+  setMoneygameMessage('moneygamesPushMessage', '');
   try {
-    const { data, error } =
-      await supabaseClient.functions.invoke(
-        "send-test-push",
-        {
-          body: {}
-        }
-      );
-
-    if (error) {
-      let errorMessage = error.message;
-
-      if (error.context instanceof Response) {
-        try {
-          const errorData =
-            await error.context.json();
-
-          errorMessage =
-            errorData?.error || errorMessage;
-        } catch (readError) {
-          // De standaard foutmelding blijft behouden.
-        }
-      }
-
-      throw new Error(errorMessage);
-    }
-
-    if (!data?.success) {
-      throw new Error(
-        data?.error ||
-        "De testmelding kon niet worden verstuurd."
-      );
-    }
-
-    setMoneygameMessage(
-      "moneygamesPushMessage",
-      "Testmelding verstuurd.",
-      "success"
-    );
+    const { data, error } = await supabaseClient.rpc('v7_push_test');
+    if (error) throw error;
+    const queued = Number(data?.queued || 0);
+    if (!queued) throw new Error('Er is geen actieve pushinschrijving op dit toestel gevonden. Schakel meldingen eerst in.');
+    setMoneygameMessage('moneygamesPushMessage', 'Testmelding in wachtrij gezet.', 'success');
   } catch (error) {
-    setMoneygameMessage(
-      "moneygamesPushMessage",
-      error?.message ||
-        "De testmelding kon niet worden verstuurd.",
-      "error"
-    );
+    setMoneygameMessage('moneygamesPushMessage', error?.message || 'De testmelding kon niet worden ingepland.', 'error');
   } finally {
     button.disabled = false;
-    button.textContent =
-      "Testmelding versturen";
+    button.textContent = 'Testmelding versturen';
   }
 }
 
@@ -1243,7 +1034,11 @@ async function handleMoneygamesLogin() {
 
 
 async function updateMoneygamesAuthUI() {
-  const user = await getCurrentUser();
+  // Wacht tot de modulebeveiliging heeft vastgesteld via welk account
+  // de gebruiker Pool heeft geopend.
+  if (window.BALENZO_MODULE_ACCESS_READY) {
+    try { await window.BALENZO_MODULE_ACCESS_READY; } catch {}
+  }
 
   const authBox = moneygameEl("moneygamesAuth");
   const appBox = moneygameEl("moneygamesApp");
@@ -1251,6 +1046,27 @@ async function updateMoneygamesAuthUI() {
   const accountEmail = moneygameEl("moneygamesAccountEmail");
 
   if (!authBox || !appBox) return;
+
+  if (
+    window.BALENZO_MODULE_ACCESS?.module === "pool" &&
+    window.BALENZO_MODULE_ACCESS?.provider === "darts" &&
+    window.BALENZO_MODULE_ACCESS?.viewOnly === true
+  ) {
+    authBox.style.display = "block";
+    appBox.style.display = "none";
+    authBox.innerHTML = `
+      <div class="moneygames-shared-access-note" role="status" style="padding:16px;border:1px solid #795027;border-radius:12px;background:#172638;color:#eaf0f6;line-height:1.55">
+        <strong style="display:block;color:#ffbd7d;margin-bottom:6px">Je bent al ingelogd bij Bal Enzo.</strong>
+        De Sparring Matches worden samen met de Pool-accounts naar de centrale Darts-omgeving overgezet. Je hoeft hiervoor geen tweede account aan te maken. De wedstrijdacties worden beschikbaar zodra de gegevensmigratie is afgerond.
+      </div>`;
+    setMoneygamesNotificationBadge(0);
+    closeMoneygamesActionPopup();
+    moneygamesActionPopupShown = false;
+    clearMoneygamesPrivateViews();
+    return;
+  }
+
+  const user = await getCurrentUser();
 
   if (user) {
     authBox.style.display = "none";
@@ -4782,8 +4598,8 @@ async function handleMoneygamesForgotPassword() {
     return;
   }
 
-  const redirectUrl =
-    `${window.location.origin}${window.location.pathname}`;
+  // Central password recovery is handled in the Darts profile screen.
+  const redirectUrl = new URL('../', window.location.href).href;
 
   const { error } =
     await supabaseClient.auth.resetPasswordForEmail(
@@ -4843,14 +4659,8 @@ async function handleMoneygamesLogout() {
     return;
   }
 
-  const panel =
-    moneygameEl("moneygamesAccountPanel");
-
-  if (panel) {
-    panel.style.display = "none";
-  }
-
-  await updateMoneygamesAuthUI();
+  // De volledige Club App gebruikt één centrale sessie.
+  location.replace(new URL('../', window.location.href).href);
 }
 
 

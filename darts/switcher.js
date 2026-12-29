@@ -7,11 +7,12 @@
   const moduleName = isDarts ? 'darts' : 'pool';
   const pagePath = location.pathname.toLowerCase();
 
-  // Alleen de hoofdindex van Pool of Darts mag de wisselknop tonen.
+  // De sportwissel wordt alleen op de hoofdindex van de betreffende sport geladen.
   if (!new RegExp('/' + moduleName + '/(?:index\\.html)?$').test(pagePath)) return;
 
   const baseUrl = new URL('../', scriptUrl);
   const target = isDarts ? 'pool' : 'darts';
+  const targetLabel = target === 'pool' ? 'Pool' : 'Darts';
   const activeKey = 'balenzo-active-app-v1:' + baseUrl.pathname;
 
   try { localStorage.setItem(activeKey, moduleName); } catch {}
@@ -21,50 +22,44 @@
   button.type = 'button';
   button.className = 'balenzo-app-switcher';
   button.hidden = true;
-  button.setAttribute('aria-label', 'Wissel naar ' + (target === 'pool' ? 'Pool' : 'Darts'));
-  button.innerHTML = '<span class="switch-icon" aria-hidden="true">⇄</span><span>' + (target === 'pool' ? 'Pool' : 'Darts') + '</span>';
+  button.setAttribute('aria-label', 'Wissel naar ' + targetLabel);
+  button.title = 'Wissel van sport vanaf het homescherm';
+  button.innerHTML = '<span class="switch-icon" aria-hidden="true">⇄</span><span>' + targetLabel + '</span>';
   button.addEventListener('click', () => {
     try { localStorage.setItem(activeKey, target); } catch {}
-    location.href = new URL(target + '/', baseUrl).href;
+    // De andere sport opent op Home; de bestaande accountcontrole blijft ongewijzigd.
+    location.assign(new URL(target + '/', baseUrl).href);
   });
   document.body.appendChild(button);
 
-  function isHomeScreen() {
+  function isHomeScreenActive() {
     if (isDarts) {
-      const route = decodeURIComponent(location.hash.slice(1)).toLowerCase();
-      // Darts gebruikt de hashrouter; zonder hash opent de app eveneens op Home.
-      return route === '' || route === 'home';
+      // Darts is een hash-gestuurde SPA; Home is de standaardroute en #home.
+      const route = (location.hash || '#home').slice(1);
+      return route === 'home';
     }
-    const home = document.getElementById('homeScreen');
-    return Boolean(home && home.classList.contains('active'));
+
+    // Pool gebruikt afzonderlijke schermen binnen dezelfde indexpagina.
+    const homeScreen = document.getElementById('homeScreen');
+    return Boolean(homeScreen && homeScreen.classList.contains('active'));
   }
 
   function updateVisibility() {
-    button.hidden = !isHomeScreen();
+    const authCheck = document.getElementById('balenzo-auth-check-overlay');
+    button.hidden = Boolean(authCheck) || !isHomeScreenActive();
   }
 
-  // Pool wisselt schermen via de .screen.active-klasse; Darts via de hashrouter.
-  window.addEventListener('hashchange', updateVisibility);
+  // Pool wisselt intern van scherm via de class 'active'; Darts via de URL-hash.
+  const observer = new MutationObserver(updateVisibility);
+  observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class']
+  });
+
   window.addEventListener('pageshow', updateVisibility);
-  window.addEventListener('DOMContentLoaded', updateVisibility, { once: true });
-
-  if (isDarts) {
-    const main = document.querySelector('main');
-    if (main) {
-      new MutationObserver(updateVisibility).observe(main, {
-        childList: true,
-        subtree: false
-      });
-    }
-  } else {
-    const home = document.getElementById('homeScreen');
-    if (home) {
-      new MutationObserver(updateVisibility).observe(home, {
-        attributes: true,
-        attributeFilter: ['class']
-      });
-    }
-  }
-
+  window.addEventListener('hashchange', updateVisibility);
+  document.addEventListener('visibilitychange', updateVisibility);
   updateVisibility();
 })();

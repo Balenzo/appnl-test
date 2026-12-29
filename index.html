@@ -9,10 +9,10 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="gateway-config.js?v=1"></script>
-  <script defer src="gateway.js?v=1"></script>
+  <script defer src="gateway-config.js?v=2"></script>
+  <script defer src="gateway.js?v=5"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'})
@@ -34,9 +34,9 @@
     <section class="panel login-panel" id="login-view" aria-labelledby="login-title">
       <div class="eyebrow">WELKOM BIJ BAL ENZO</div>
       <h1 id="login-title">Inloggen</h1>
-      <p class="panel-intro">Gebruik je bestaande Pool- of Darts-account.</p>
+      <p class="panel-intro">Log in met je centrale Bal Enzo-account. Je voorkeursport opent automatisch; je kunt later altijd wisselen.</p>
       <form id="login-form" autocomplete="on">
-        <label for="email">E-mailadres</label>
+<label for="email">E-mailadres</label>
         <input id="email" name="email" type="email" autocomplete="username" placeholder="naam@voorbeeld.be" required>
         <label for="password">Wachtwoord</label>
         <div class="password-wrap">
@@ -46,13 +46,52 @@
         <button id="login-button" class="primary-button" type="submit">Inloggen <span>›</span></button>
         <p id="login-status" class="status" role="status" aria-live="polite"></p>
       </form>
-      <div class="login-footnote">Een Pool-account en een Darts-account blijven afzonderlijk. Eén van beide volstaat om Bal Enzo te openen.</div>
+      <div class="login-footnote">Pool en Darts gebruiken nu dezelfde centrale account. Je bestaande account blijft behouden.</div>
+      <button class="text-button account-switch" id="open-register" type="button">Nog geen account? Account aanmaken</button>
+    </section>
+
+
+    <section class="panel register-panel" id="register-view" aria-labelledby="register-title" hidden>
+      <button class="back-link" id="back-to-login" type="button">‹ Terug naar inloggen</button>
+      <div class="eyebrow">BAL ENZO CLUB APPS</div>
+      <h1 id="register-title">Maak je account aan</h1>
+      <p class="panel-intro">Eén account voor Pool én Darts. Kies welke sport standaard opent wanneer je de app start.</p>
+      <form id="register-form" autocomplete="on">
+        <div class="register-name-grid">
+          <div><label for="register-first-name">Voornaam</label><input id="register-first-name" name="first_name" autocomplete="given-name" placeholder="Voornaam" required></div>
+          <div><label for="register-last-name">Achternaam</label><input id="register-last-name" name="last_name" autocomplete="family-name" placeholder="Achternaam" required></div>
+        </div>
+        <label for="register-email">E-mailadres</label>
+        <input id="register-email" name="email" type="email" autocomplete="email" placeholder="naam@voorbeeld.be" required>
+        <label for="register-password">Wachtwoord</label>
+        <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Kies een wachtwoord" minlength="8" required>
+        <div class="preference-heading">
+          <span>Mijn voorkeursport</span>
+          <small>Verplicht · bepaalt je startomgeving</small>
+        </div>
+        <div class="preference-grid" role="radiogroup" aria-label="Kies je voorkeursport">
+          <label class="preference-card">
+            <input type="radio" name="preferred_sport" value="pool" required>
+            <span class="preference-art"><img src="pool-choice.png?v=5" alt=""></span>
+            <b>POOL</b><small>Pool als startomgeving</small>
+          </label>
+          <label class="preference-card">
+            <input type="radio" name="preferred_sport" value="darts" required>
+            <span class="preference-art"><img src="darts-choice.png?v=5" alt=""></span>
+            <b>DARTS</b><small>Darts als startomgeving</small>
+          </label>
+        </div>
+        <p class="preference-note">Je keuze bepaalt alleen welke sport standaard opent. Je account geeft toegang tot beide onderdelen.</p>
+        <button id="register-button" class="primary-button" type="submit">Account aanmaken <span>›</span></button>
+        <p id="register-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="login-footnote">Je account geeft toegang tot beide sportonderdelen. De gekozen voorkeursport bepaalt alleen welke omgeving standaard opent.</div>
     </section>
 
     <section class="panel chooser-panel" id="choose-view" aria-labelledby="choose-title" hidden>
       <div class="eyebrow">BAL ENZO CLUB APPS</div>
       <h1 id="choose-title">Kies jouw sport</h1>
-      <p class="panel-intro">Je keuze wordt onthouden. Je kunt later altijd wisselen.</p>
+      <p class="panel-intro">Je voorkeursport opent standaard. Je kunt later altijd wisselen.</p>
       <div class="sport-grid">
         <a class="sport-card darts-card" href="darts/" data-sport="darts" aria-label="Open Bal Enzo Darts">
           <div class="sport-image"><img src="darts-choice.png?v=5" alt="Bal Enzo Darts – dartbord met het originele Bal Enzo-logo"></div>

@@ -6188,8 +6188,8 @@ filter:
 #moneygamesScreen select:focus,
 #moneygamesScreen textarea:focus { border-color: var(--be-orange) !important; outline:none; }
 
-/* Onze Club: native appscherm i.p.v. website-in-iframe */
-.our-club-native { display:flex; flex-direction:column; gap:14px; }
+/* Clubinformatie is geïntegreerd in de bestaande Club-tab onderaan. */
+.our-club-native { display:flex; flex-direction:column; gap:14px; margin-bottom:14px; }
 .our-club-hero {
   display:flex; align-items:center; gap:16px; padding:18px;
   background:linear-gradient(145deg,rgba(15,33,54,.97),rgba(8,21,36,.97));
@@ -7663,3 +7663,4 @@ filter:
     max-height: 180px;
   }
 }
+

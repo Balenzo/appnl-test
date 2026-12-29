@@ -370,28 +370,28 @@ const favoriteOptions = {
     icon: favoriteIcon('trophy'),
     title: tr('competition.firstDivision', 'Eerste Klasse'),
     url: null,
-    action: () => openCompetitionDetail("74130085")
+    action: () => openCompetitionDetail("94859095")
 },
 
 'competition-second': {
     icon: favoriteIcon('trophy'),
     title: tr('competition.secondDivision', 'Tweede Klasse'),
     url: null,
-    action: () => openCompetitionDetail("74130109")
+    action: () => openCompetitionDetail("94859122")
 },
 
 'competition-third': {
     icon: favoriteIcon('trophy'),
     title: tr('competition.thirdDivision', 'Derde Klasse'),
     url: null,
-    action: () => openCompetitionDetail("74130127")
+    action: () => openCompetitionDetail("94859125")
 },
 
 'competition-cup': {
     icon: favoriteIcon('trophy'),
     title: tr('competition.cup', 'Beker'),
     url: null,
-    action: () => openCompetitionDetail("74130139")
+    action: () => openCompetitionDetail("94859131")
 },
 
 // START COMPETITIE NL FAVORIET - VERWIJDEREN IN APP
@@ -1604,10 +1604,10 @@ if (teamsTabOnLoad) {
 if (cueScoreLink) {
 
     const cueScoreUrls = {
-    "74130085": "https://cuescore.com/tournament/%2A%2A%2ACOMPETITIE+EERSTE+PROVINCIALE+BPBF+VLAANDEREN+SEIZOEN+2026%2A%2A%2A/74130085",
-    "74130109": "https://cuescore.com/tournament/%2A%2A%2ACOMPETITIE+TWEEDE+PROVINCIALE+BPBF+VLAANDEREN+SEIZOEN+2026%2A%2A%2A/74130109",
-    "74130127": "https://cuescore.com/tournament/%2A%2A%2ACOMPETITIE+DERDE+PROVINCIALE+BPBF+VLAANDEREN+SEIZOEN+2026%2A%2A%2A/74130127",
-    "74130139": "https://cuescore.com/tournament/%2A%2A%2ABEKER%252FCOUPE+BPBF+VLAANDEREN+2026%2A%2A%2A/74130139",
+    "94859095": "https://cuescore.com/tournament/%2A%2A%2ACOMPETITIE+EERSTE+PROVINCIALE+BPBF+VLAANDEREN+SEIZOEN+2027%2A%2A%2A/94859095",
+    "94859122": "https://cuescore.com/tournament/%2A%2A%2ACOMPETITIE+TWEEDE+PROVINCIALE+BPBF+VLAANDEREN+SEIZOEN+2027%2A%2A%2A/94859122",
+    "94859125": "https://cuescore.com/tournament/%2A%2A%2ACOMPETITIE+DERDE+PROVINCIALE+BPBF+VLAANDEREN+SEIZOEN+2027%2A%2A%2A/94859125",
+    "94859131": "https://cuescore.com/tournament/%2A%2A%2ABEKER%252FCOUPE+BPBF+VLAANDEREN+2027%2A%2A%2A/94859131",
     "83574874": "https://cuescore.com/tournament/Pool+Eredivisie+2026%252F2027/83574874",
     "83574892": "https://cuescore.com/tournament/Pool+Tweede+Divisie+Zuid+2026%252F2027/83574892",
 
@@ -1658,9 +1658,9 @@ const mvpPanel =
     document.getElementById("competitionTabMvp");
 
 const hasMvp = [
-    "74130085",
-    "74130109",
-    "74130127",
+    "94859095",
+    "94859122",
+    "94859125",
     "83574874",
     "83574892"
 ].includes(String(tournamentId));
@@ -1673,7 +1673,7 @@ if (mvpTab && mvpPanel) {
 const standingsPanel =
     document.getElementById("competitionTabStandings");
 
-if (String(tournamentId) === "74130139") {
+if (String(tournamentId) === "94859131") {
 
     standingsTab.style.display = "none";
     standingsPanel.style.display = "none";
@@ -1684,10 +1684,10 @@ if (String(tournamentId) === "74130139") {
 }
 
         const competitionTitles = {
-    "74130085": tr("competition.firstDivision", "Eerste Klasse"),
-    "74130109": tr("competition.secondDivision", "Tweede Klasse"),
-    "74130127": tr("competition.thirdDivision", "Derde Klasse"),
-    "74130139": tr("competition.cup", "Beker"),
+    "94859095": tr("competition.firstDivision", "Eerste Klasse"),
+    "94859122": tr("competition.secondDivision", "Tweede Klasse"),
+    "94859125": tr("competition.thirdDivision", "Derde Klasse"),
+    "94859131": tr("competition.cup", "Beker"),
     "83574892": "Competitie NL",
 
     "85928236": tr("competition.breakPlay1", "Break & Play Reeks 1"),
@@ -2685,7 +2685,7 @@ const renderMatches = () => {
  // Wedstrijden sorteren op speelronde
 let sortedMatches;
 
-if (String(tournamentId) === "74130139") {
+if (String(tournamentId) === "94859131") {
 
     function getCupRoundOrder(roundName) {
 
@@ -5869,37 +5869,7 @@ function restartTableReservation() {
   });
 }
 
-/* ===========================
-   ONZE CLUB
-=========================== */
-
-function openOurClub() {
-
-  document.querySelectorAll(".screen")
-    .forEach(screen => screen.classList.remove("active"));
-
-  const screen =
-    document.getElementById("ourClubScreen");
-
-  if (screen) {
-    screen.classList.add("active");
-  }
-
-}
-
-function closeOurClub() {
-
-  document.querySelectorAll(".screen")
-    .forEach(screen => screen.classList.remove("active"));
-
-  const home =
-    document.getElementById("homeScreen");
-
-  if (home) {
-    home.classList.add("active");
-  }
-
-}
+/* De afzonderlijke Onze Club-pagina is samengevoegd met de onderste Club-tab. */
 
 async function openMyProfile() {
   const profileUrl = localStorage.getItem("myProfileUrl");
