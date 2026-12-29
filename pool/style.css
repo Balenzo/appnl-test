@@ -7664,3 +7664,85 @@ filter:
   }
 }
 
+/* Accountinstellingen staan centraal onder Profiel. */
+#profileScreen .profile-account-toggle {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+#profileScreen .profile-account-toggle[aria-expanded="true"] {
+  border-color: var(--be-orange) !important;
+}
+
+#profileScreen .profile-account-toggle[aria-expanded="true"] .profile-account-chevron {
+  transform: rotate(90deg);
+  color: var(--be-orange);
+}
+
+#profileScreen .profile-account-chevron {
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+#profileScreen .profile-account-panel {
+  margin: -2px 0 14px;
+  padding: 16px;
+  background: linear-gradient(145deg, rgba(15, 33, 54, 0.97), rgba(8, 21, 36, 0.97));
+  border: 1px solid var(--be-border);
+  border-radius: 17px;
+  color: #f7f9fc;
+}
+
+#profileScreen .profile-account-panel label {
+  color: var(--be-muted);
+}
+
+#profileScreen .profile-account-panel input {
+  background: rgba(14, 30, 49, 0.92);
+  border-color: var(--be-border);
+  color: #f7f9fc;
+}
+
+#profileScreen .profile-account-panel input:focus {
+  border-color: var(--be-orange);
+}
+
+#profileScreen .profile-account-panel .moneygames-primary-btn,
+#profileScreen .profile-account-panel .moneygames-secondary-btn {
+  background: rgba(255, 157, 66, 0.08);
+  border: 1px solid rgba(255, 157, 66, 0.55);
+  color: #ffb568;
+  box-shadow: none;
+}
+
+#profileScreen .profile-account-panel .moneygames-primary-btn:hover,
+#profileScreen .profile-account-panel .moneygames-secondary-btn:hover {
+  background: rgba(255, 157, 66, 0.14);
+  border-color: rgba(255, 157, 66, 0.75);
+  color: #ffb568;
+}
+
+#profileScreen .profile-account-panel .moneygames-account-row {
+  color: var(--be-muted);
+}
+
+#profileScreen .profile-account-panel .moneygames-account-divider {
+  background: var(--be-border);
+}
+
+#profileScreen .profile-account-panel .moneygames-password-reset-panel {
+  background: rgba(14, 30, 49, 0.78);
+}
+
+#profileScreen .profile-logout-card {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+#profileScreen .profile-logout-card .competition-icon,
+#profileScreen .profile-logout-card .profile-card-icon {
+  color: var(--be-orange);
+  stroke: var(--be-orange);
+}
+

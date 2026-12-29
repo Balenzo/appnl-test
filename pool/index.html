@@ -8,7 +8,7 @@
       name="viewport"
     />
     <title>Bal Enzo Club App</title>
-    <link href="style.css?v=67" rel="stylesheet" />
+    <link href="style.css?v=68" rel="stylesheet" />
     <link href="switcher.css?v=3" rel="stylesheet" />
     <meta content="#000000" name="theme-color" />
     <link href="icon.png" rel="apple-touch-icon" />
@@ -1055,164 +1055,6 @@
                     Nog geen Sparring Matches gespeeld.
                   </div>
                 </div>
-              </div>
-            </div>
-            <div class="moneygames-account-section">
-              <button
-                class="moneygames-account-btn"
-                data-i18n="ui.account"
-                onclick="toggleMoneygamesAccount()"
-                type="button"
-              >
-                ⚙️ Account
-              </button>
-              <div
-                class="moneygames-account-panel"
-                id="moneygamesAccountPanel"
-                style="display: none"
-              >
-                <div class="moneygames-account-row">
-                  <strong data-i18n="ui.accountgegevens"
-                    >Accountgegevens</strong
-                  >
-                </div>
-                <div class="moneygames-account-row">
-                  <span id="moneygamesAccountEmail"></span>
-                </div>
-                <label data-i18n="ui.voornaam" for="moneygamesAccountFirstName">
-                  Voornaam
-                </label>
-                <input
-                  data-i18n-placeholder="ui.voornaam"
-                  id="moneygamesAccountFirstName"
-                  placeholder="Voornaam"
-                  type="text"
-                />
-                <label
-                  data-i18n="ui.achternaam"
-                  for="moneygamesAccountLastName"
-                >
-                  Achternaam
-                </label>
-                <input
-                  data-i18n-placeholder="ui.achternaam"
-                  id="moneygamesAccountLastName"
-                  placeholder="Achternaam"
-                  type="text"
-                />
-                <label
-                  data-i18n="ui.e.mailadres"
-                  for="moneygamesAccountNewEmail"
-                >
-                  E-mailadres
-                </label>
-                <input
-                  data-i18n-placeholder="ui.e.mailadres"
-                  id="moneygamesAccountEmailInput"
-                  placeholder="E-mailadres"
-                  type="email"
-                  readonly
-                />
-                <button
-                  class="moneygames-primary-btn"
-                  data-i18n="ui.gegevens.opslaan"
-                  onclick="updateMoneygamesAccount()"
-                  type="button"
-                >
-                  Gegevens opslaan
-                </button>
-                <div class="moneygames-account-divider"></div>
-                <div class="moneygames-account-row">
-                  <strong data-i18n="ui.wachtwoord.wijzigen"
-                    >Wachtwoord wijzigen</strong
-                  >
-                </div>
-                <input
-                  autocomplete="new-password"
-                  data-i18n-placeholder="ui.nieuw.wachtwoord"
-                  id="moneygamesNewPassword"
-                  placeholder="Nieuw wachtwoord"
-                  type="password"
-                />
-                <button
-                  class="moneygames-primary-btn"
-                  data-i18n="ui.wachtwoord.wijzigen"
-                  onclick="changeMoneygamesPassword()"
-                  type="button"
-                >
-                  Wachtwoord wijzigen
-                </button>
-                <div class="moneygames-account-divider"></div>
-                <div class="moneygames-account-row">
-                  <strong data-i18n="ui.wachtwoord.vergeten"
-                    >Wachtwoord vergeten?</strong
-                  >
-                </div>
-                <button
-                  class="moneygames-secondary-btn"
-                  data-i18n="ui.resetlink.aanvragen"
-                  onclick="handleMoneygamesForgotPassword()"
-                  type="button"
-                >
-                  Resetlink aanvragen
-                </button>
-                <div
-                  class="moneygames-password-reset-panel"
-                  id="moneygamesPasswordResetPanel"
-                  style="display: none"
-                >
-                  <div
-                    class="moneygames-account-row"
-                    data-i18n="ui.stel.hier.later.een.nieuw.wachtwoord.in"
-                  >
-                    Stel hier later een nieuw wachtwoord in.
-                  </div>
-                </div>
-                <div class="moneygames-account-divider"></div>
-
-<div class="moneygames-account-row">
-  <strong>Pushmeldingen</strong>
-</div>
-
-<div class="moneygames-account-row">
-  Ontvang meldingen over je Sparring Matches.
-</div>
-
-<button
-  class="moneygames-primary-btn"
-  id="moneygamesPushButton"
-  onclick="handleEnableMoneygamesPushNotifications()"
-  type="button"
->
-  🔔 Pushmeldingen inschakelen
-</button>
-
-<button
-  class="moneygames-secondary-btn"
-  id="moneygamesTestPushButton"
-  onclick="sendMoneygamesTestPush()"
-  style="display: none"
-  type="button"
->
-  Testmelding versturen
-</button>
-
-<div
-  class="moneygames-auth-message"
-  id="moneygamesPushMessage"
-  aria-live="polite"
-></div>
-
-<div class="moneygames-account-divider"></div>
-
-<button
-  class="moneygames-logout-btn"
-  data-i18n="ui.uitloggen"
-  onclick="handleMoneygamesLogout()"
-  type="button"
->
-  Uitloggen
-</button>
               </div>
             </div>
           </div>
@@ -3029,6 +2871,164 @@
             <option value="fr">Fra</option>
           </select>
         </div>
+        <button
+          class="competition-card profile-account-toggle"
+          id="profileAccountToggle"
+          aria-controls="moneygamesAccountPanel"
+          aria-expanded="false"
+          onclick="toggleMoneygamesAccount()"
+          type="button"
+        >
+          <div class="competition-icon">
+            <svg class="profile-card-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21h-4v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H3v-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6V3h4v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.1v4H21a1.7 1.7 0 0 0-1.6 1z"></path>
+            </svg>
+          </div>
+          <div class="competition-info">
+            <div class="competition-title" data-i18n="ui.accountinstellingen">Account</div>
+            <div class="competition-subtitle" data-i18n="ui.account.profiel.beschrijving">
+              Beheer je accountgegevens, wachtwoord en meldingen
+            </div>
+          </div>
+          <div class="competition-arrow profile-account-chevron">›</div>
+        </button>
+
+        <div
+          class="moneygames-account-panel profile-account-panel"
+          id="moneygamesAccountPanel"
+          style="display: none"
+        >
+          <div class="moneygames-account-row">
+            <strong data-i18n="ui.accountgegevens">Accountgegevens</strong>
+          </div>
+          <div class="moneygames-account-row">
+            <span id="moneygamesAccountEmail"></span>
+          </div>
+          <label data-i18n="ui.voornaam" for="moneygamesAccountFirstName">Voornaam</label>
+          <input
+            data-i18n-placeholder="ui.voornaam"
+            id="moneygamesAccountFirstName"
+            placeholder="Voornaam"
+            type="text"
+          />
+          <label data-i18n="ui.achternaam" for="moneygamesAccountLastName">Achternaam</label>
+          <input
+            data-i18n-placeholder="ui.achternaam"
+            id="moneygamesAccountLastName"
+            placeholder="Achternaam"
+            type="text"
+          />
+          <label data-i18n="ui.e.mailadres" for="moneygamesAccountEmailInput">E-mailadres</label>
+          <input
+            data-i18n-placeholder="ui.e.mailadres"
+            id="moneygamesAccountEmailInput"
+            placeholder="E-mailadres"
+            type="email"
+            readonly
+          />
+          <button
+            class="moneygames-primary-btn"
+            data-i18n="ui.gegevens.opslaan"
+            onclick="updateMoneygamesAccount()"
+            type="button"
+          >
+            Gegevens opslaan
+          </button>
+
+          <div class="moneygames-account-divider"></div>
+          <div class="moneygames-account-row">
+            <strong data-i18n="ui.wachtwoord.wijzigen">Wachtwoord wijzigen</strong>
+          </div>
+          <input
+            autocomplete="new-password"
+            data-i18n-placeholder="ui.nieuw.wachtwoord"
+            id="moneygamesNewPassword"
+            placeholder="Nieuw wachtwoord"
+            type="password"
+          />
+          <button
+            class="moneygames-primary-btn"
+            data-i18n="ui.wachtwoord.wijzigen"
+            onclick="changeMoneygamesPassword()"
+            type="button"
+          >
+            Wachtwoord wijzigen
+          </button>
+
+          <div class="moneygames-account-divider"></div>
+          <div class="moneygames-account-row">
+            <strong data-i18n="ui.wachtwoord.vergeten">Wachtwoord vergeten?</strong>
+          </div>
+          <button
+            class="moneygames-secondary-btn"
+            data-i18n="ui.resetlink.aanvragen"
+            onclick="handleMoneygamesForgotPassword()"
+            type="button"
+          >
+            Resetlink aanvragen
+          </button>
+          <div
+            class="moneygames-password-reset-panel"
+            id="moneygamesPasswordResetPanel"
+            style="display: none"
+          >
+            <div class="moneygames-account-row" data-i18n="ui.stel.hier.later.een.nieuw.wachtwoord.in">
+              Stel hier later een nieuw wachtwoord in.
+            </div>
+          </div>
+
+          <div class="moneygames-account-divider"></div>
+          <div class="moneygames-account-row">
+            <strong>Pushmeldingen</strong>
+          </div>
+          <div class="moneygames-account-row">
+            Ontvang meldingen over je Sparring Matches.
+          </div>
+          <button
+            class="moneygames-primary-btn"
+            id="moneygamesPushButton"
+            onclick="handleEnableMoneygamesPushNotifications()"
+            type="button"
+          >
+            🔔 Pushmeldingen inschakelen
+          </button>
+          <button
+            class="moneygames-secondary-btn"
+            id="moneygamesTestPushButton"
+            onclick="sendMoneygamesTestPush()"
+            style="display: none"
+            type="button"
+          >
+            Testmelding versturen
+          </button>
+          <div
+            class="moneygames-auth-message"
+            id="moneygamesPushMessage"
+            aria-live="polite"
+          ></div>
+        </div>
+
+        <button
+          class="competition-card profile-logout-card"
+          onclick="handleMoneygamesLogout()"
+          type="button"
+        >
+          <div class="competition-icon">
+            <svg class="profile-card-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 17l5-5-5-5"></path>
+              <path d="M15 12H3"></path>
+              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+            </svg>
+          </div>
+          <div class="competition-info">
+            <div class="competition-title" data-i18n="ui.uitloggen">Uitloggen</div>
+            <div class="competition-subtitle" data-i18n="ui.uitloggen.profiel.beschrijving">
+              Afmelden bij Bal Enzo Club App
+            </div>
+          </div>
+          <div class="competition-arrow">›</div>
+        </button>
       </main>
     </section>
     <!-- =========================
@@ -3116,8 +3116,8 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js?v=2"></script>
-    <script src="translations.js"></script>
-    <script src="auth.js?v=6"></script>
+    <script src="translations.js?v=2"></script>
+    <script src="auth.js?v=7"></script>
     <script src="../gateway-config.js?v=1"></script>
     <script src="module-guard.js?v=6"></script>
     <script src="app.js"></script>

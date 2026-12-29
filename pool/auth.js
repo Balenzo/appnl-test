@@ -4448,16 +4448,23 @@ async function withdrawDoublesReaction(reactionId) {
 
 function toggleMoneygamesAccount() {
   const panel = moneygameEl("moneygamesAccountPanel");
+  const toggle = moneygameEl("profileAccountToggle");
 
   if (!panel) return;
 
-  panel.style.display =
+  const isOpening =
     panel.style.display === "none" ||
-    !panel.style.display
-      ? "block"
-      : "none";
+    !panel.style.display;
 
-  populateMoneygameAccountFields();
+  panel.style.display = isOpening ? "block" : "none";
+
+  if (toggle) {
+    toggle.setAttribute("aria-expanded", String(isOpening));
+  }
+
+  if (isOpening) {
+    populateMoneygameAccountFields();
+  }
 }
 
 

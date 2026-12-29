@@ -1,13 +1,13 @@
 const SCOPE_SEGMENT = new URL(self.registration.scope).pathname.split('/').filter(Boolean)[0] || 'root';
 const CACHE_PREFIX = `bal-enzo-pool-${SCOPE_SEGMENT}-`;
-const CACHE_NAME = CACHE_PREFIX + 'v79';
+const CACHE_NAME = CACHE_PREFIX + 'v80';
 
 const FILES_TO_CACHE = [
   './',
   './index.html',
-  './style.css?v=67',
+  './style.css?v=68',
   './app.js',
-  './translations.js',
+  './translations.js?v=2',
   './manifest.json',
   './icon.png',
   './logo.png',
@@ -15,7 +15,7 @@ const FILES_TO_CACHE = [
   './switcher.css?v=3',
   './switcher.js?v=5',
   './module-guard.js?v=6',
-  './auth.js?v=6',
+  './auth.js?v=7',
   './supabase-config.js?v=2',
   '../gateway-config.js?v=2',
   './berichten.jpg'
