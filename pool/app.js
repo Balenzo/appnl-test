@@ -1,4 +1,4 @@
-const APP_CHANGELOG_VERSION = "2.3";
+const APP_CHANGELOG_VERSION = "2.4";
 
 let currentCompetitionData = null;
 let currentCompetitionTournamentId = null;
@@ -652,34 +652,38 @@ function openProfile() {
 }
 
 function showChangelogIfNeeded() {
-  const lastSeenVersion =
-    localStorage.getItem(
-      "appChangelogVersion"
-    );
-
-  if (
-    lastSeenVersion ===
-    APP_CHANGELOG_VERSION
-  ) {
+  const ready = window.BALENZO_MODULE_ACCESS_READY;
+  if (ready && typeof ready.then === "function") {
+    ready.then(() => {
+      if (window.BALENZO_MODULE_ACCESS && window.showBalEnzoClubUpdate) {
+        window.showBalEnzoClubUpdate();
+      }
+    }).catch(() => {});
     return;
   }
-
-alert(
-    "🎉 Wat is er nieuw?\n\n" +
-    "• 🇳🇱 Eredivisie NL toegevoegd\n" +
-    "• 🏆 MVP-klassement toegevoegd voor Nederlandse competities"
-);
-
-  localStorage.setItem(
-    "appChangelogVersion",
-    APP_CHANGELOG_VERSION
-  );
+  window.showBalEnzoClubUpdate?.();
 }
 
 document.addEventListener('DOMContentLoaded', function () {
   // Favorieten tonen
   renderFavorites();
-  showChangelogIfNeeded();  
+  showChangelogIfNeeded();
+
+  const pushDialog = document.getElementById("poolPushSettingsDialog");
+  const pushOpen = document.getElementById("poolPushOpenButton");
+  const pushClose = document.getElementById("poolPushCloseButton");
+  const pushRoot = document.getElementById("poolPushSettingsRoot");
+  pushOpen?.addEventListener("click", () => {
+    if (!pushDialog || !pushRoot) return;
+    if (typeof pushDialog.showModal === "function" && !pushDialog.open) pushDialog.showModal();
+    if (!pushRoot.dataset.initialized) {
+      pushRoot.dataset.initialized = "true";
+      if (window.renderDartsPushSettings) window.renderDartsPushSettings(pushRoot);
+      else pushRoot.textContent = "Pushinstellingen konden niet worden geladen. Vernieuw de app en probeer opnieuw.";
+    }
+  });
+  pushClose?.addEventListener("click", () => pushDialog?.close());
+  pushDialog?.addEventListener("click", event => { if (event.target === pushDialog) pushDialog.close(); });
 
   // Bottom navigation
   const screens = document.querySelectorAll('.screen');

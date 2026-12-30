@@ -7940,3 +7940,28 @@ filter:
     font-size: 11px;
   }
 }
+
+
+/* v0.10.21 – pushmeldingen zichtbaar op het Pool-startscherm */
+.pool-push-home-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:11px 13px;border:1px solid #293849;border-radius:12px;background:#0d1b29;min-width:0}
+.pool-push-home-copy{display:grid;gap:3px;min-width:0}
+.pool-push-home-copy strong{font-size:14px;color:#fff}
+.pool-push-home-copy span{font-size:11px;line-height:1.35;color:#a8bacd}
+.pool-push-home-strip button{flex:0 0 auto;padding:9px 11px;border:1px solid #354354;border-radius:8px;background:transparent;color:#efa15c;font-size:12px;white-space:nowrap;cursor:pointer}
+.pool-push-dialog{width:min(480px,calc(100% - 24px));max-width:480px;max-height:88dvh;overflow-y:auto;padding:0;border:1px solid #40556c;border-radius:16px;background:#0d1b2a;color:#fff;box-shadow:0 24px 80px #000b}
+.pool-push-dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+.pool-push-dialog-card{padding:16px}
+.pool-push-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.pool-push-dialog-head h2{margin:0;color:#ffb36b;font-size:18px}
+.pool-push-dialog-head button{padding:3px 8px;background:transparent;color:#a8bacd;font-size:26px;cursor:pointer}
+.pool-push-dialog .push-settings-card{margin:0;padding:0;border:0;background:transparent}
+@media(max-width:420px){.pool-push-home-strip{gap:7px;padding:10px}.pool-push-home-copy span{max-width:210px}.pool-push-home-strip button{padding:8px 9px}}
+
+/* v0.10.21 – vormgeving van de gedeelde pushinstellingen binnen Pool */
+.pool-push-dialog .push-settings-card h2{margin:0 0 7px;color:#ffb36b;font-size:16px}
+.pool-push-dialog .push-settings-card p{margin:7px 0;color:#b8c6d5;font-size:12px;line-height:1.5}
+.pool-push-dialog .push-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.pool-push-dialog .push-actions button{width:100%;min-height:42px;padding:10px 12px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
+.pool-push-dialog .push-actions .auth-secondary{border:1px solid #53677d;background:#13263a;color:#f1f5f9}
+.pool-push-dialog .push-actions .auth-primary{border:1px solid #e9a363;background:#e9a363;color:#111a23}
+.pool-push-dialog .push-actions button:disabled{opacity:.55;cursor:not-allowed}

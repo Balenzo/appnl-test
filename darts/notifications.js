@@ -1,4 +1,4 @@
-// Pushinstellingen voor Bal Enzo Darts. Private VAPID-gegevens worden nooit naar de browser gestuurd.
+// Pushinstellingen voor Bal Enzo Club App. Private VAPID-gegevens worden nooit naar de browser gestuurd.
 (function () {
   const SUPABASE_URL = 'https://yqrmubeihisuasgnvahn.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_vxx5T3477wTrysXB2P7Srg_AAgsCASD';
@@ -40,12 +40,12 @@
       return;
     }
     if (!window.isSecureContext || !('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
-      say('Deze browser ondersteunt geen pushmeldingen op deze pagina. Gebruik de beveiligde, geïnstalleerde Bal Enzo Darts-app.');
+      say('Deze browser ondersteunt geen pushmeldingen op deze pagina. Gebruik de beveiligde, geïnstalleerde Bal Enzo Club App.');
       setButtons(false, false, false);
       return;
     }
     if (isIOS() && !isStandalone()) {
-      say('Open Bal Enzo Darts via het beginschermicoon. Pushmeldingen werken op iPhone/iPad niet in een gewone Safari-tab.');
+      say('Open Bal Enzo Club App via het beginschermicoon. Pushmeldingen werken op iPhone/iPad niet in een gewone Safari-tab.');
       setButtons(false, false, false);
       return;
     }
@@ -73,7 +73,7 @@
       if (!root.isConnected) return;
       const permissionBlocked = Notification.permission === 'denied';
       if (permissionBlocked) {
-        say('Meldingen zijn geblokkeerd in de iPhone-/browserinstellingen. Zet meldingen voor Bal Enzo Darts daar eerst weer aan.');
+        say('Meldingen zijn geblokkeerd in de iPhone-/browserinstellingen. Zet meldingen voor Bal Enzo Club App daar eerst weer aan.');
       } else {
         say(enabled ? 'Pushmeldingen staan aan op dit toestel.' : 'Pushconfiguratie geladen. Schakel meldingen in op dit toestel.');
       }
@@ -91,7 +91,7 @@
             say('Pushmeldingen zijn uitgeschakeld op dit toestel.');
           } else {
             const permission = await Notification.requestPermission();
-            if (permission !== 'granted') throw Error('Geen toestemming. Schakel meldingen voor Bal Enzo Darts in via de iPhone-instellingen.');
+            if (permission !== 'granted') throw Error('Geen toestemming. Schakel meldingen voor Bal Enzo Club App in via de iPhone-instellingen.');
             if (!subscription) {
               subscription = await registration.pushManager.subscribe({
                 userVisibleOnly: true,

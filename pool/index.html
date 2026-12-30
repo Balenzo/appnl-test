@@ -8,7 +8,7 @@
       name="viewport"
     />
     <title>Bal Enzo Club App</title>
-    <link href="style.css?v=70" rel="stylesheet" />
+    <link href="style.css?v=71" rel="stylesheet" />
     <link href="switcher.css?v=3" rel="stylesheet" />
     <meta content="#000000" name="theme-color" />
     <link href="icon.png" rel="apple-touch-icon" />
@@ -135,6 +135,13 @@
       <section class="section-block">
         <div class="section-header">
           <h2 data-i18n="ui.snelle.acties">⚡ Snelle Acties</h2>
+        </div>
+        <div class="pool-push-home-strip">
+          <div class="pool-push-home-copy">
+            <strong>Pushmeldingen</strong>
+            <span>Ontvang privéberichten en wedstrijdupdates op dit toestel.</span>
+          </div>
+          <button type="button" id="poolPushOpenButton">Instellen ›</button>
         </div>
         <div class="quick-grid">
           <button
@@ -3150,14 +3157,27 @@
     <script src="supabase-config.js?v=2"></script>
     <script src="translations.js?v=3"></script>
     <script src="auth.js?v=8"></script>
-    <script src="../gateway-config.js?v=1"></script>
+    <script src="../darts/push-config.js?v=7.10.29"></script>
+    <script src="../darts/notifications.js?v=7.10.30"></script>
+    <script src="../club-update.js?v=1"></script>
+    <script src="../gateway-config.js?v=2"></script>
     <script src="module-guard.js?v=6"></script>
-    <script src="app.js?v=2.4"></script>
+    <script src="app.js?v=2.5"></script>
     <script src="switcher.js?v=5"></script>
 
 <!-- =========================
      SPARRING MATCHES ACTIEPOP-UP
 ========================== -->
+<dialog id="poolPushSettingsDialog" class="pool-push-dialog" aria-labelledby="poolPushSettingsTitle">
+  <div class="pool-push-dialog-card">
+    <div class="pool-push-dialog-head">
+      <h2 id="poolPushSettingsTitle">Pushmeldingen instellen</h2>
+      <button type="button" id="poolPushCloseButton" aria-label="Sluiten">×</button>
+    </div>
+    <div id="poolPushSettingsRoot" class="push-settings-card"></div>
+  </div>
+</dialog>
+
 <div
   id="moneygamesActionPopup"
   class="moneygames-action-popup"

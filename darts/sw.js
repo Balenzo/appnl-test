@@ -1,15 +1,15 @@
-const APP_VERSION = '7.10.52-mailblue-pool-sync';
+const APP_VERSION = '7.10.53-pool-push-release-notes-message-zoom';
 const SCOPE_SEGMENT = new URL(self.registration.scope).pathname.split('/').filter(Boolean)[0] || 'root';
 const CACHE_PREFIX = `balenzo-darts-${SCOPE_SEGMENT}-`;
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
 const PRECACHE = [
   './',
   './index.html',
-  './style.css?v=7.10.50',
-  './app.js?v=7.10.51',
-  './auth.js?v=7.10.31',
+  './style.css?v=7.10.51',
+  './app.js?v=7.10.52',
+  './auth.js?v=7.10.32',
   './push-config.js?v=7.10.29',
-  './notifications.js?v=7.10.29',
+  './notifications.js?v=7.10.30',
   './manifest.json',
   './tablet.html',
   './tablet.css?v=7.10.35',
@@ -26,7 +26,8 @@ const PRECACHE = [
   './switcher.css?v=3',
   './switcher.js?v=5',
   './module-guard.js?v=2',
-  '../gateway-config.js?v=2'
+  '../gateway-config.js?v=2',
+  '../club-update.js?v=1'
 ];
 
 self.addEventListener('install', event => {

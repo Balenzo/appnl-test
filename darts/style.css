@@ -344,3 +344,11 @@ html{touch-action:manipulation}
 .message-custom-group-list small{color:#9eafc1;font-size:9px}
 .messages-group-members label small{margin-left:auto;color:#efa15c;font-size:9px}
 @media(max-width:520px){.messages-dialog-card{padding:14px}.messages-group-members{grid-template-columns:1fr}.messages-group-members label small{margin-left:auto}}
+
+
+/* v7.10.52 – voorkom automatische iOS-zoom in privéberichten */
+@media(max-width:680px){
+  .messages-v2 input,.messages-v2 select,.messages-v2 textarea,
+  .message-compose-dialog input,.message-compose-dialog select,.message-compose-dialog textarea,
+  .messages-dialog input,.messages-dialog select,.messages-dialog textarea{font-size:16px !important;}
+}
