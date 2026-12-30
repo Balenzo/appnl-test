@@ -1,4 +1,4 @@
-const APP_CHANGELOG_VERSION = "2.2";
+const APP_CHANGELOG_VERSION = "2.3";
 
 let currentCompetitionData = null;
 let currentCompetitionTournamentId = null;
@@ -1457,7 +1457,7 @@ function isTournamentDetailSource(detailSource) {
 }
 
 function openCueScoreInBrowser(event) {
-  const link = event?.currentTarget || document.getElementById("competitionCueScoreLink");
+  const link = event?.currentTarget;
   const href = link?.href || "";
   if (!href) return true;
 
@@ -1472,15 +1472,38 @@ function openCueScoreInBrowser(event) {
     return true;
   }
 
-  event?.preventDefault();
-  const opened = window.open(url.href, "_blank");
-  if (opened) {
-    try { opened.opener = null; } catch (_) {}
-  } else {
-    // Fallback for browsers that block a new tab in an installed PWA.
-    window.location.assign(url.href);
+  // In an iOS/iPadOS installed PWA, window.open() returns null rather than
+  // opening Safari. The previous fallback navigated the PWA itself to CueScore.
+  // Use iOS's Safari URL handler in standalone mode; in every other context,
+  // leave the normal <a target="_blank"> behaviour to the browser.
+  const userAgent = navigator.userAgent || "";
+  const isIOS = /iPhone|iPad|iPod/i.test(userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(userAgent);
+  const isStandalone = navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+
+  if (isIOS && isStandalone) {
+    event.preventDefault();
+    // iOS/iPadOS 17+ recognises this URL scheme and hands the URL to Safari.
+    window.location.href = `x-safari-${url.href}`;
+    return false;
   }
-  return false;
+
+  if (isAndroid && isStandalone) {
+    event.preventDefault();
+    // Ask Android to open the HTTPS URL with the device's external VIEW handler
+    // (normally the user's default browser), instead of the current WebAPK.
+    const intentUrl = `intent://${url.host}${url.pathname}${url.search}${url.hash}` +
+      `#Intent;scheme=${url.protocol.slice(0, -1)};action=android.intent.action.VIEW;` +
+      `category=android.intent.category.BROWSABLE;end`;
+    window.location.href = intentUrl;
+    return false;
+  }
+
+  // Let the browser handle target="_blank" natively. Never redirect the
+  // current Club App window to CueScore as a popup-blocker fallback.
+  return true;
 }
 
 async function openCompetitionDetail(tournamentId, detailSourceOverride = null) {
