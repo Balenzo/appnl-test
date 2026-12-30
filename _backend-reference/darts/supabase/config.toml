@@ -1,4 +1,0 @@
-project_id = "yqrmubeihisuasgnvahn"
-
-[functions.darts-push]
-verify_jwt = false
