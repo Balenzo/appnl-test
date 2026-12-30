@@ -8,7 +8,7 @@
       name="viewport"
     />
     <title>Bal Enzo Club App</title>
-    <link href="style.css?v=68" rel="stylesheet" />
+    <link href="style.css?v=69" rel="stylesheet" />
     <link href="switcher.css?v=3" rel="stylesheet" />
     <meta content="#000000" name="theme-color" />
     <link href="icon.png" rel="apple-touch-icon" />
@@ -47,6 +47,20 @@
             <button type="button" onclick="openCompetitionDetail(94859122)">Tweede Klasse</button>
             <button type="button" onclick="openCompetitionDetail(94859125)">Derde Klasse</button>
             <button type="button" onclick="openCompetitionDetail(94859131)">Beker</button>
+          </details>
+
+          <details class="desktop-menu-subgroup">
+            <summary>Nederland</summary>
+            <button type="button" onclick="openCompetitionDetail(83574874)">Eredivisie</button>
+            <button type="button" onclick="openCompetitionDetail(83574886)">Eerste Divisie</button>
+            <button type="button" onclick="openCompetitionDetail(83574889)">Tweede Divisie Noord</button>
+            <button type="button" onclick="openCompetitionDetail(83574892)">Tweede Divisie Zuid</button>
+            <button type="button" onclick="openCompetitionDetail(83574898)">Derde Divisie Noord-West</button>
+            <button type="button" onclick="openCompetitionDetail(88478686)">Derde Divisie Noord-Oost A</button>
+            <button type="button" onclick="openCompetitionDetail(83574901)">Derde Divisie Noord-Oost B</button>
+            <button type="button" onclick="openCompetitionDetail(83574904)">Derde Divisie Zuid A</button>
+            <button type="button" onclick="openCompetitionDetail(83574910)">Derde Divisie Zuid B</button>
+            <button type="button" onclick="openCompetitionDetail(83574907)">Derde Divisie Zuid C</button>
           </details>
 
           <details class="desktop-menu-subgroup">
@@ -1513,48 +1527,65 @@
 
         <!-- COMPETITIE NEDERLAND -->
 <div class="tab-content" id="tab-netherlands">
-
-  <!-- EREDIVISIE -->
-<div
-  class="competition-card competition-card-photo"
-  onclick="openCompetitionDetail(83574874)"
-  style="cursor: pointer; --competition-bg: url('style/competitienl.webp');"
->
-  <div class="competition-icon">🇳🇱</div>
-
-  <div class="competition-info">
-    <div class="competition-title">
-      Eredivisie
-    </div>
-
-    <div class="competition-subtitle">
-      Standen en uitslagen
-    </div>
+  <div class="competition-card competition-card-photo" onclick="openCompetitionDetail(83574874)" style="cursor:pointer; --competition-bg: url('style/competitienl.webp');">
+    <div class="competition-icon">🇳🇱</div>
+    <div class="competition-info"><div class="competition-title">Eredivisie</div><div class="competition-subtitle">Standen en uitslagen</div></div>
+    <div class="competition-arrow">›</div>
   </div>
 
-  <div class="competition-arrow">›</div>
-</div>
-
-<!-- TWEEDE KLASSE -->
-<div
-  class="competition-card competition-card-photo"
-  onclick="openCompetitionDetail(83574892)"
-  style="cursor: pointer; --competition-bg: url('style/competitienl.webp');"
->
-  <div class="competition-icon">🇳🇱</div>
-
-  <div class="competition-info">
-    <div class="competition-title">
-      Tweede Klasse
-    </div>
-
-    <div class="competition-subtitle">
-      Standen en uitslagen
-    </div>
+  <div class="competition-card competition-card-photo" onclick="openCompetitionDetail(83574886)" style="cursor:pointer; --competition-bg: url('style/competitienl.webp');">
+    <div class="competition-icon">🇳🇱</div>
+    <div class="competition-info"><div class="competition-title">Eerste Divisie</div><div class="competition-subtitle">Standen en uitslagen</div></div>
+    <div class="competition-arrow">›</div>
   </div>
 
-  <div class="competition-arrow">›</div>
-</div>
+  <div class="competition-card competition-card-photo" onclick="openCompetitionDetail(83574889)" style="cursor:pointer; --competition-bg: url('style/competitienl.webp');">
+    <div class="competition-icon">🇳🇱</div>
+    <div class="competition-info"><div class="competition-title">Tweede Divisie Noord</div><div class="competition-subtitle">Standen en uitslagen</div></div>
+    <div class="competition-arrow">›</div>
+  </div>
+
+  <div class="competition-card competition-card-photo" onclick="openCompetitionDetail(83574892)" style="cursor:pointer; --competition-bg: url('style/competitienl.webp');">
+    <div class="competition-icon">🇳🇱</div>
+    <div class="competition-info"><div class="competition-title">Tweede Divisie Zuid</div><div class="competition-subtitle">Standen en uitslagen</div></div>
+    <div class="competition-arrow">›</div>
+  </div>
+
+  <div class="competition-card competition-card-photo" onclick="openCompetitionDetail(83574898)" style="cursor:pointer; --competition-bg: url('style/competitienl.webp');">
+    <div class="competition-icon">🇳🇱</div>
+    <div class="competition-info"><div class="competition-title">Derde Divisie Noord-West</div><div class="competition-subtitle">Standen en uitslagen</div></div>
+    <div class="competition-arrow">›</div>
+  </div>
+
+  <div class="competition-card competition-card-photo" onclick="openCompetitionDetail(88478686)" style="cursor:pointer; --competition-bg: url('style/competitienl.webp');">
+    <div class="competition-icon">🇳🇱</div>
+    <div class="competition-info"><div class="competition-title">Derde Divisie Noord-Oost A</div><div class="competition-subtitle">Standen en uitslagen</div></div>
+    <div class="competition-arrow">›</div>
+  </div>
+
+  <div class="competition-card competition-card-photo" onclick="openCompetitionDetail(83574901)" style="cursor:pointer; --competition-bg: url('style/competitienl.webp');">
+    <div class="competition-icon">🇳🇱</div>
+    <div class="competition-info"><div class="competition-title">Derde Divisie Noord-Oost B</div><div class="competition-subtitle">Standen en uitslagen</div></div>
+    <div class="competition-arrow">›</div>
+  </div>
+
+  <div class="competition-card competition-card-photo" onclick="openCompetitionDetail(83574904)" style="cursor:pointer; --competition-bg: url('style/competitienl.webp');">
+    <div class="competition-icon">🇳🇱</div>
+    <div class="competition-info"><div class="competition-title">Derde Divisie Zuid A</div><div class="competition-subtitle">Standen en uitslagen</div></div>
+    <div class="competition-arrow">›</div>
+  </div>
+
+  <div class="competition-card competition-card-photo" onclick="openCompetitionDetail(83574910)" style="cursor:pointer; --competition-bg: url('style/competitienl.webp');">
+    <div class="competition-icon">🇳🇱</div>
+    <div class="competition-info"><div class="competition-title">Derde Divisie Zuid B</div><div class="competition-subtitle">Standen en uitslagen</div></div>
+    <div class="competition-arrow">›</div>
+  </div>
+
+  <div class="competition-card competition-card-photo" onclick="openCompetitionDetail(83574907)" style="cursor:pointer; --competition-bg: url('style/competitienl.webp');">
+    <div class="competition-icon">🇳🇱</div>
+    <div class="competition-info"><div class="competition-title">Derde Divisie Zuid C</div><div class="competition-subtitle">Standen en uitslagen</div></div>
+    <div class="competition-arrow">›</div>
+  </div>
 
   <!-- SPELER ZOEKEN -->
   <button
@@ -1882,6 +1913,7 @@
   id="competitionCueScoreLink"
   rel="noopener noreferrer"
   target="_blank"
+  onclick="return openCueScoreInBrowser(event)"
 >
   <span class="competition-cuescore-main">
     <img
@@ -3116,11 +3148,11 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js?v=2"></script>
-    <script src="translations.js?v=2"></script>
+    <script src="translations.js?v=3"></script>
     <script src="auth.js?v=7"></script>
     <script src="../gateway-config.js?v=1"></script>
     <script src="module-guard.js?v=6"></script>
-    <script src="app.js"></script>
+    <script src="app.js?v=2.2"></script>
     <script src="switcher.js?v=5"></script>
 
 <!-- =========================

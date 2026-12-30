@@ -1,4 +1,4 @@
-const APP_VERSION = '7.10.51-return-to-origin';
+const APP_VERSION = '7.10.52-alternating-leg-starter';
 const SCOPE_SEGMENT = new URL(self.registration.scope).pathname.split('/').filter(Boolean)[0] || 'root';
 const CACHE_PREFIX = `balenzo-darts-${SCOPE_SEGMENT}-`;
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
@@ -13,7 +13,7 @@ const PRECACHE = [
   './manifest.json',
   './tablet.html',
   './tablet.css?v=7.10.35',
-  './tablet.js?v=7.10.29',
+  './tablet.js?v=7.10.52',
   './tablet-manifest.json',
   './hero.jpg',
   './logo.png',
