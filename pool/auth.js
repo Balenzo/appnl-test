@@ -810,6 +810,7 @@ async function registerUser(email, password, firstName, lastName) {
     data: {
       first_name: cleanFirstName,
       last_name: cleanLastName,
+      display_name: `${cleanFirstName} ${cleanLastName}`.trim(),
       preferred_sport: "pool"
     }
   }
@@ -824,12 +825,11 @@ async function registerUser(email, password, firstName, lastName) {
     };
   }
 
-  console.log("Registratie geslaagd.");
-
-  // MailBlue-segmentatie volgt de Pool-registratieroute. Een MailBlue-fout
-  // mag het aanmaken van het Supabase-account niet ongedaan maken.
-  try {
-    const { error: syncError } = await supabaseClient.functions.invoke("mailblue_sync", {
+  // Een Pool-account hoort uitsluitend bij de Pool-lijst in MailBlue.
+  // Bij e-mailbevestiging zonder actieve sessie wordt dit later via de centrale
+  // registratieflow gesynchroniseerd.
+  if (data?.session?.user) {
+    const sync = await supabaseClient.functions.invoke("mailblue_sync", {
       body: {
         email: cleanEmail.toLowerCase(),
         firstName: cleanFirstName,
@@ -837,10 +837,10 @@ async function registerUser(email, password, firstName, lastName) {
         sport: "pool"
       }
     });
-    if (syncError) console.warn("MailBlue-synchronisatie voor Pool is niet voltooid:", syncError);
-  } catch (syncError) {
-    console.warn("MailBlue-synchronisatie voor Pool is niet voltooid:", syncError);
+    if (sync.error) console.warn("MailBlue Pool-synchronisatie niet voltooid:", sync.error);
   }
+
+  console.log("Registratie geslaagd.");
 
   return {
     success: true,

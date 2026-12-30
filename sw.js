@@ -1,7 +1,7 @@
 const SCOPE_SEGMENT = new URL(self.registration.scope).pathname.split('/').filter(Boolean)[0] || 'root';
 const PREFIX = `balenzo-shell-${SCOPE_SEGMENT}-`;
-const CACHE = PREFIX + 'v10';
-const ROOT_ASSETS = ['./', './index.html', './styles.css?v=7', './gateway-config.js?v=2', './gateway.js?v=6', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './club-login-logo.png', './darts-choice.png?v=5', './pool-choice.png?v=5'];
+const CACHE = PREFIX + 'v9';
+const ROOT_ASSETS = ['./', './index.html', './styles.css?v=7', './gateway-config.js?v=2', './gateway.js?v=6', './manifest.json', './balenzo-clubapps.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './club-login-logo.png', './darts-choice.png?v=5', './pool-choice.png?v=5'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
