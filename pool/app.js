@@ -1,4 +1,4 @@
-const APP_CHANGELOG_VERSION = "2.3";
+const APP_CHANGELOG_VERSION = "2.1";
 
 let currentCompetitionData = null;
 let currentCompetitionTournamentId = null;
@@ -6,19 +6,6 @@ let competitionLiveRefreshTimer = null;
 let playerDetailSource = "team";
 let currentMvpPercentage = null;
 let playerDetailLoadId = 0;
-
-const NETHERLANDS_DIVISION_IDS = new Set([
-  "83574874", // Eredivisie
-  "83574886", // Eerste Divisie
-  "83574889", // Tweede Divisie Noord
-  "83574892", // Tweede Divisie Zuid
-  "83574898", // Derde Divisie Noord-West
-  "88478686", // Derde Divisie Noord-Oost A
-  "83574901", // Derde Divisie Noord-Oost B
-  "83574904", // Derde Divisie Zuid A
-  "83574910", // Derde Divisie Zuid B
-  "83574907"  // Derde Divisie Zuid C
-]);
 
 function tr(key, fallback, params = {}) {
   if (typeof t !== "function") {
@@ -410,7 +397,7 @@ const favoriteOptions = {
 // START COMPETITIE NL FAVORIET - VERWIJDEREN IN APP
 'competition-nl': {
     icon: '<span class="favorite-country-label">NL</span>',
-    title: 'Tweede Divisie Zuid',
+    title: tr('competition.netherlands', 'Competitie NL'),
     url: null,
     action: () => openCompetitionDetail("83574892")
 },
@@ -420,35 +407,35 @@ const favoriteOptions = {
     icon: '<img src="breakplayicon.png" alt="" class="favorite-breakplay-logo">',
     title: tr('competition.breakPlay1', 'Break & Play Reeks 1'),
     url: null,
-    action: () => openCompetitionDetail("85928236")
+    action: () => openCompetitionDetail("94915399")
 },
 
 'breakplay-2': {
     icon: '<img src="breakplayicon.png" alt="" class="favorite-breakplay-logo">',
     title: tr('competition.breakPlay2', 'Break & Play Reeks 2'),
     url: null,
-    action: () => openCompetitionDetail("85928569")
+    action: () => openCompetitionDetail("94915405")
 },
 
 'breakplay-3': {
     icon: '<img src="breakplayicon.png" alt="" class="favorite-breakplay-logo">',
     title: tr('competition.breakPlay3', 'Break & Play Reeks 3'),
     url: null,
-    action: () => openCompetitionDetail("85928635")
+    action: () => openCompetitionDetail("94915411")
 },
 
 'breakplay-4': {
     icon: '<img src="breakplayicon.png" alt="" class="favorite-breakplay-logo">',
     title: tr('competition.breakPlay4', 'Break & Play Reeks 4'),
     url: null,
-    action: () => openCompetitionDetail("85928797")
+    action: () => openCompetitionDetail("94915417")
 },
 
 'breakplay-5': {
     icon: '<img src="breakplayicon.png" alt="" class="favorite-breakplay-logo">',
     title: tr('competition.breakPlay5', 'Break & Play Reeks 5'),
     url: null,
-    action: () => openCompetitionDetail("85929085")
+    action: () => openCompetitionDetail("94915420")
 },
   facebook: {
     icon: `
@@ -1248,99 +1235,156 @@ function renderCountryTournaments() {
       countryTournamentVisibleCount
     );
 
-  const countryLabel =
-    currentTournamentCountry === "netherlands" ? "Nederland" : "België";
-  const countryFlag =
-    currentTournamentCountry === "netherlands" ? "🇳🇱" : "🇧🇪";
-  const backgroundImage =
-    currentTournamentCountry === "netherlands"
-      ? "style/tornooinederland.webp"
-      : "style/tornooibelgie.webp";
+  const cards =
+    visibleTournaments
+      .map(tournament => {
 
-  const cards = visibleTournaments.map(tournament => {
-    const date = tournament.starttime ? new Date(tournament.starttime) : null;
-    let weekday = "";
-    let day = "--";
-    let monthYear = "Datum volgt";
+        let dateText = "";
 
-    if (date && !Number.isNaN(date.getTime())) {
-      const parts = new Intl.DateTimeFormat("nl-BE", {
-        weekday: "short",
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      }).formatToParts(date);
-      const part = type => parts.find(item => item.type === type)?.value || "";
-      weekday = part("weekday").replace(/\.$/, "");
-      day = part("day");
-      monthYear = `${part("month")} ${part("year")}`;
-    }
+        if (tournament.starttime) {
+          const date =
+            new Date(tournament.starttime);
 
-    const discipline = String(tournament.discipline || "Pool").trim();
-    const location = String(tournament.location || tournament.organizer || "").trim();
-    const participantCount =
-      tournament.numParticipants !== null && tournament.numParticipants !== undefined
-        ? Number(tournament.numParticipants)
-        : null;
+          if (!Number.isNaN(date.getTime())) {
+            dateText =
+              new Intl.DateTimeFormat(
+                "nl-BE",
+                {
+                  weekday: "short",
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric"
+                }
+              ).format(date);
+          }
+        }
 
-    return `
-      <button
-        type="button"
-        class="country-tournament-card"
-        style="--country-tournament-bg: url('${backgroundImage}')"
-        onclick="openCountryTournamentDetail(
-          '${escapeCountryTournamentHtml(tournament.tournamentId || "")}',
-          '${escapeCountryTournamentHtml(tournament.url || "")}'
-        )"
-        aria-label="${escapeCountryTournamentHtml(tournament.name || "Tornooi")}, ${escapeCountryTournamentHtml(`${weekday} ${day} ${monthYear}`)}"
-      >
-        <div class="country-tournament-date">
-          <span class="country-tournament-weekday">${escapeCountryTournamentHtml(weekday || "—")}</span>
-          <strong>${escapeCountryTournamentHtml(day)}</strong>
-          <span class="country-tournament-month">${escapeCountryTournamentHtml(monthYear)}</span>
-        </div>
+        const details = [];
 
-        <div class="country-tournament-info">
-          <div class="country-tournament-country">
-            <span>${countryFlag}</span>
-            <span>${countryLabel}</span>
-          </div>
-          <div class="country-tournament-title">
-            ${escapeCountryTournamentHtml(tournament.name || "Tornooi")}
-          </div>
-          <div class="country-tournament-meta">
-            <span class="country-tournament-discipline">${escapeCountryTournamentHtml(discipline)}</span>
-            ${location ? `<span class="country-tournament-location">${escapeCountryTournamentHtml(location)}</span>` : ""}
-          </div>
-          ${participantCount !== null && Number.isFinite(participantCount) ? `
-            <div class="country-tournament-participants">
-              <span aria-hidden="true">♙</span>
-              <span>${participantCount} ${participantCount === 1 ? "deelnemer" : "deelnemers"}</span>
+        if (tournament.discipline) {
+          details.push(
+            tournament.discipline
+          );
+        }
+
+        if (tournament.location) {
+          details.push(
+            tournament.location
+          );
+        } else if (tournament.organizer) {
+          details.push(
+            tournament.organizer
+          );
+        }
+
+        if (
+          tournament.numParticipants !== null &&
+          tournament.numParticipants !== undefined
+        ) {
+          details.push(
+            `${tournament.numParticipants} deelnemers`
+          );
+        }
+
+        return `
+          <button
+  type="button"
+  class="competition-card"
+  onclick="openCountryTournamentDetail(
+    '${escapeCountryTournamentHtml(
+      tournament.tournamentId || ""
+    )}',
+    '${escapeCountryTournamentHtml(
+      tournament.url || ""
+    )}'
+  )"
+  style="
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+  "
+>
+            <div class="competition-icon">
+  <span class="competition-country-label">
+    ${currentTournamentCountry === "netherlands" ? "NL" : "BE"}
+  </span>
+</div>
+
+            <div class="competition-info">
+
+              ${
+                dateText
+                  ? `
+                    <div class="competition-subtitle">
+                      ${escapeCountryTournamentHtml(
+                        dateText
+                      )}
+                    </div>
+                  `
+                  : ""
+              }
+
+              <div class="competition-title">
+                ${escapeCountryTournamentHtml(
+                  tournament.name || "Tornooi"
+                )}
+              </div>
+
+              ${
+                details.length
+                  ? `
+                    <div class="competition-subtitle">
+                      ${escapeCountryTournamentHtml(
+                        details.join(" • ")
+                      )}
+                    </div>
+                  `
+                  : ""
+              }
+
             </div>
-          ` : ""}
-        </div>
 
-        <span class="country-tournament-arrow" aria-hidden="true">›</span>
-      </button>
-    `;
-  }).join("");
+            <div class="competition-arrow">
+              ›
+            </div>
+          </button>
+        `;
+      })
+      .join("");
 
   const moreButton = `
-    <button
-      type="button"
-      class="competition-card country-tournament-load-more"
-      onclick="loadMoreCountryTournaments()"
+  <button
+    type="button"
+    class="competition-card country-tournament-load-more"
+    onclick="loadMoreCountryTournaments()"
+    style="
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      justify-content: center;
+    "
+  >
+    <div
+      class="competition-title"
+      style="text-align: center;"
     >
-      <div class="competition-title">Meer tornooien laden</div>
-    </button>
-  `;
+      Meer tornooien laden
+    </div>
+  </button>
+`;
 
-  list.innerHTML = cards + (
-    countryTournamentVisibleCount < countryTournamentItems.length ||
-    countryTournamentItems.length >= 50
-      ? moreButton
-      : ""
-  );
+  list.innerHTML =
+    cards +
+    (
+      countryTournamentVisibleCount <
+      countryTournamentItems.length
+        ? moreButton
+        : countryTournamentItems.length === 50 ||
+          countryTournamentItems.length > 50
+          ? moreButton
+          : ""
+    );
 }
 
 
@@ -1456,56 +1500,6 @@ function isTournamentDetailSource(detailSource) {
     );
 }
 
-function openCueScoreInBrowser(event) {
-  const link = event?.currentTarget;
-  const href = link?.href || "";
-  if (!href) return true;
-
-  let url;
-  try {
-    url = new URL(href, window.location.href);
-  } catch (_) {
-    return true;
-  }
-
-  if (url.hostname !== "cuescore.com" && !url.hostname.endsWith(".cuescore.com")) {
-    return true;
-  }
-
-  // In an iOS/iPadOS installed PWA, window.open() returns null rather than
-  // opening Safari. The previous fallback navigated the PWA itself to CueScore.
-  // Use iOS's Safari URL handler in standalone mode; in every other context,
-  // leave the normal <a target="_blank"> behaviour to the browser.
-  const userAgent = navigator.userAgent || "";
-  const isIOS = /iPhone|iPad|iPod/i.test(userAgent) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const isAndroid = /Android/i.test(userAgent);
-  const isStandalone = navigator.standalone === true ||
-    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
-
-  if (isIOS && isStandalone) {
-    event.preventDefault();
-    // iOS/iPadOS 17+ recognises this URL scheme and hands the URL to Safari.
-    window.location.href = `x-safari-${url.href}`;
-    return false;
-  }
-
-  if (isAndroid && isStandalone) {
-    event.preventDefault();
-    // Ask Android to open the HTTPS URL with the device's external VIEW handler
-    // (normally the user's default browser), instead of the current WebAPK.
-    const intentUrl = `intent://${url.host}${url.pathname}${url.search}${url.hash}` +
-      `#Intent;scheme=${url.protocol.slice(0, -1)};action=android.intent.action.VIEW;` +
-      `category=android.intent.category.BROWSABLE;end`;
-    window.location.href = intentUrl;
-    return false;
-  }
-
-  // Let the browser handle target="_blank" natively. Never redirect the
-  // current Club App window to CueScore as a popup-blocker fallback.
-  return true;
-}
-
 async function openCompetitionDetail(tournamentId, detailSourceOverride = null) {
 
 if (detailSourceOverride) {
@@ -1615,21 +1609,13 @@ if (cueScoreLink) {
     "94859125": "https://cuescore.com/tournament/%2A%2A%2ACOMPETITIE+DERDE+PROVINCIALE+BPBF+VLAANDEREN+SEIZOEN+2027%2A%2A%2A/94859125",
     "94859131": "https://cuescore.com/tournament/%2A%2A%2ABEKER%252FCOUPE+BPBF+VLAANDEREN+2027%2A%2A%2A/94859131",
     "83574874": "https://cuescore.com/tournament/Pool+Eredivisie+2026%252F2027/83574874",
-    "83574886": "https://cuescore.com/tournament/Pool+Eerste+Divisie+2026%252F2027/83574886",
-    "83574889": "https://cuescore.com/tournament/Pool+Tweede+Divisie+Noord+2026%252F2027/83574889",
     "83574892": "https://cuescore.com/tournament/Pool+Tweede+Divisie+Zuid+2026%252F2027/83574892",
-    "83574898": "https://cuescore.com/tournament/Pool+Derde+Divisie+Noord-West+2026%252F2027/83574898",
-    "88478686": "https://cuescore.com/tournament/Pool+Derde+Divisie+Noord-Oost+A+2026%252F2027/88478686",
-    "83574901": "https://cuescore.com/tournament/Pool+Derde+Divisie+Noord-Oost+B+2026%252F2027/83574901",
-    "83574904": "https://cuescore.com/tournament/Pool+Derde+Divisie+Zuid+A+2026%252F2027/83574904",
-    "83574910": "https://cuescore.com/tournament/Pool+Derde+Divisie+Zuid+B+2026%252F2027/83574910",
-    "83574907": "https://cuescore.com/tournament/Pool+Derde+Divisie+Zuid+C+2026%252F2027/83574907",
 
-    "85928236": "https://cuescore.com/tournament/POULE+1+BREAK+%2526+PLAY+%252F+HERFST+2026+%2AClubcompetitie%2A/85928236",
-    "85928569": "https://cuescore.com/tournament/POULE+2+BREAK+%2526+PLAY+%252F+HERFST+2026+%2AClubcompetitie%2A/85928569",
-    "85928635": "https://cuescore.com/tournament/POULE+3+BREAK+%2526+PLAY+%252F+HERFST+2026+%2AClubcompetitie%2A/85928635",
-    "85928797": "https://cuescore.com/tournament/POULE+4+BREAK+%2526+PLAY+%252F+HERFST+2026+%2AClubcompetitie%2A/85928797",
-    "85929085": "https://cuescore.com/tournament/POULE+5+BREAK+%2526+PLAY+%252F+HERFST+2026+%2AClubcompetitie%2A/85929085"
+    "94915399": "https://cuescore.com/tournament/POULE+1+BREAK+%2526+PLAY+%252F+VOORJAAR+2027+%2AClubcompetitie%2A/94915399",
+    "94915405": "https://cuescore.com/tournament/POULE+2+BREAK+%2526+PLAY+%252F+VOORJAAR+2027+%2AClubcompetitie%2A/94915405",
+    "94915411": "https://cuescore.com/tournament/POULE+3+BREAK+%2526+PLAY+%252F+VOORJAAR+2027+%2AClubcompetitie%2A/94915411",
+    "94915417": "https://cuescore.com/tournament/POULE+4+BREAK+%2526+PLAY+%252F+VOORJAAR+2027+%2AClubcompetitie%2A/94915417",
+    "94915420": "https://cuescore.com/tournament/POULE+5+BREAK+%2526+PLAY+%252F+VOORJAAR+2027+%2AClubcompetitie%2A/94915420"
 };
 
     const countryTournamentUrl =
@@ -1702,30 +1688,21 @@ if (String(tournamentId) === "94859131") {
     "94859122": tr("competition.secondDivision", "Tweede Klasse"),
     "94859125": tr("competition.thirdDivision", "Derde Klasse"),
     "94859131": tr("competition.cup", "Beker"),
-    "83574874": "Eredivisie",
-    "83574886": "Eerste Divisie",
-    "83574889": "Tweede Divisie Noord",
-    "83574892": "Tweede Divisie Zuid",
-    "83574898": "Derde Divisie Noord-West",
-    "88478686": "Derde Divisie Noord-Oost A",
-    "83574901": "Derde Divisie Noord-Oost B",
-    "83574904": "Derde Divisie Zuid A",
-    "83574910": "Derde Divisie Zuid B",
-    "83574907": "Derde Divisie Zuid C",
+    "83574892": "Competitie NL",
 
-    "85928236": tr("competition.breakPlay1", "Break & Play Reeks 1"),
-    "85928569": tr("competition.breakPlay2", "Break & Play Reeks 2"),
-    "85928635": tr("competition.breakPlay3", "Break & Play Reeks 3"),
-    "85928797": tr("competition.breakPlay4", "Break & Play Reeks 4"),
-    "85929085": tr("competition.breakPlay5", "Break & Play Reeks 5")
+    "94915399": tr("competition.breakPlay1", "Break & Play Reeks 1"),
+    "94915405": tr("competition.breakPlay2", "Break & Play Reeks 2"),
+    "94915411": tr("competition.breakPlay3", "Break & Play Reeks 3"),
+    "94915417": tr("competition.breakPlay4", "Break & Play Reeks 4"),
+    "94915420": tr("competition.breakPlay5", "Break & Play Reeks 5")
 };
 
 const breakAndPlayTournamentIds = [
-    "85928236",
-    "85928569",
-    "85928635",
-    "85928797",
-    "85929085"
+    "94915399",
+    "94915405",
+    "94915411",
+    "94915417",
+    "94915420"
 ];
 
 const isBreakAndPlayDetail =
@@ -1760,7 +1737,7 @@ if (competitionDetailTitle) {
 }
 
         document.getElementById("competitionName").textContent =
-            (competitionTitles[String(tournamentId)] || data.name).replace(/\*/g, "");
+            data.name.replace(/\*/g, "");
 
         document.getElementById("competitionStatus").textContent =
             `Status: ${data.status}`;
@@ -2068,11 +2045,11 @@ const standingsContainer =
     document.getElementById("competitionStandingsList");
 
 const isBreakAndPlay = [
-    "85928236",
-    "85928569",
-    "85928635",
-    "85928797",
-    "85929085"
+    "94915399",
+    "94915405",
+    "94915411",
+    "94915417",
+    "94915420"
 ].includes(String(tournamentId));
 
 const teamsTab =
@@ -4146,7 +4123,10 @@ try {
                     );
                 }
 
-                if (NETHERLANDS_DIVISION_IDS.has(String(currentCompetitionData.tournamentId))) {
+                if (
+                    String(currentCompetitionData.tournamentId) ===
+                    "83574892"
+                ) {
                     playerNames.add(player.name);
                 }
 

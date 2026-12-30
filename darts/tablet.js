@@ -1,4 +1,4 @@
-/* Bal Enzo Club App Darts tablet client · V7.10.52 */
+/* Bal Enzo Darts tablet client · V7.10.28 */
 (()=>{'use strict';
 const SUPABASE_URL='https://yqrmubeihisuasgnvahn.supabase.co',SUPABASE_KEY='sb_publishable_vxx5T3477wTrysXB2P7Srg_AAgsCASD';
 const APP_URL=new URL('./', location.href).href;const TEST_BOARD_MODE=new URLSearchParams(location.search).get('test')==='3';const TEST_PATH=/(^|\/)appnltest(\/|$)/i.test(location.pathname);const TOKEN_KEY='balenzo_dartboard_device_token_v1'+(TEST_PATH?'_appnltest':'')+(TEST_BOARD_MODE?'_test3':'');
@@ -295,21 +295,9 @@ function renderLocalMiniGame(){const g=localGame;if(!g)return;const side=g.side;
 }
 const LOCAL_FREE_STORAGE_KEY='balenzo_local_free_v1';
 function saveLocalFree(){try{if(localFree)localStorage.setItem(LOCAL_FREE_STORAGE_KEY,JSON.stringify({game:localFree,history:localFreeHistory}));else localStorage.removeItem(LOCAL_FREE_STORAGE_KEY);}catch(_){}}
-// Bewaar de starter van de volgende leg onafhankelijk van wie de vorige leg won.
-// Oude opgeslagen wedstrijden zonder legStarter worden veilig gemigreerd op basis
-// van het aantal reeds gewonnen legs.
-function normalizeLocalFreeTurnState(game){
- if(!game||!Array.isArray(game.names)||!game.names.length)return game;
- const completedLegs=(Array.isArray(game.legs)?game.legs:[]).reduce((sum,value)=>sum+Math.max(0,Number(value)||0),0);
- if(!Number.isInteger(game.legStarter)||game.legStarter<0||game.legStarter>=game.names.length){
-  game.legStarter=completedLegs%game.names.length;
- }
- return game;
-}
-function startLocalFree(names,starting,best,doubleOut){localFree={names:[...names],scores:names.map(()=>starting),legs:names.map(()=>0),starting,best,doubleOut,legStarter:0,side:0,darts:0,finished:false,winner:-1,legWinner:-1,summaryEvents:[],lastVisit:null};localFreeHistory=[];match=null;entry='';manualBust=false;dartsThrown=3;saveLocalFree();renderLocalFree();}
+function startLocalFree(names,starting,best,doubleOut){localFree={names:[...names],scores:names.map(()=>starting),legs:names.map(()=>0),starting,best,doubleOut,side:0,darts:0,finished:false,winner:-1,legWinner:-1,summaryEvents:[],lastVisit:null};localFreeHistory=[];match=null;entry='';manualBust=false;dartsThrown=3;saveLocalFree();renderLocalFree();}
 function renderLocalFree(){
  if(!localFree)return;
- normalizeLocalFreeTurnState(localFree);
  const g=localFree,n=g.names.length,gridCols=n<=4?2:3;
  const cards=g.names.map((name,i)=>`<div class="score-card local-free-card ${g.side===i?'active':''}" aria-label="${esc(name)}: ${g.scores[i]} punten resterend"><span class="local-free-score">${g.scores[i]}</span></div>`).join('');
  const playerHeaders=g.names.map((name,i)=>`<div class="player-head local-player-head ${g.side===i?'is-turn':''}"><div class="local-player-identity"><span class="local-player-name">${esc(name)}</span>${g.side===i?'<small class="local-player-turn">AAN BEURT</small>':''}</div><div class="local-player-legs"><small>LEGS</small><b>${Number(g.legs[i]||0)}</b></div></div>`).join('');
@@ -347,12 +335,12 @@ function submitLocalFree(dartsOverride=null){
  const dartsForVisit=dartsOverride??3;localFreeHistory.push(JSON.stringify(g));const bust=predictedBust;const checkout=!bust&&next===0;
  if(!bust)g.scores[i]=next;
  g.darts+=dartsForVisit;entry='';manualBust=false;checkoutAttempts='Auto';g.legWinner=-1;dartsThrown=3;
- if(g.scores[i]===0&&!bust){g.legs[i]++;g.legWinner=i;if(g.legs[i]>=Math.ceil(g.best/2)){g.finished=true;g.winner=i;}else{g.scores=g.names.map(()=>g.starting);g.legStarter=(g.legStarter+1)%g.names.length;g.side=g.legStarter;g.darts=0;}}
+ if(g.scores[i]===0&&!bust){g.legs[i]++;g.legWinner=i;if(g.legs[i]>=Math.ceil(g.best/2)){g.finished=true;g.winner=i;}else{g.scores=g.names.map(()=>g.starting);g.side=(i+1)%g.names.length;g.darts=0;}}
  else if(g.darts>=3){g.side=(i+1)%g.names.length;g.darts=0;}
  g.summaryEvents=g.summaryEvents||[];g.summaryEvents.push({side:i+1,score:bust?0:score,darts:dartsForVisit,bust,checkout,checkoutValue:checkout?remain:null,legWinner:g.legWinner>=0?g.legWinner+1:null,doubleOut:g.doubleOut});g.lastVisit={name:g.names[i],score:bust?0:score,darts:dartsForVisit,bust};saveLocalFree();
  renderLocalFree();if(bust)status('Bust – score blijft behouden.');else if(g.finished)showLocalFreeSummary(g);
 }
-function undoLocalFree(){if(!localFreeHistory.length)return;localFree=normalizeLocalFreeTurnState(JSON.parse(localFreeHistory.pop()));entry='';manualBust=false;saveLocalFree();renderLocalFree();}
+function undoLocalFree(){if(!localFreeHistory.length)return;localFree=JSON.parse(localFreeHistory.pop());entry='';manualBust=false;saveLocalFree();renderLocalFree();}
 function playerOptions(){return players.filter(p=>p.available!==false).map(p=>{const name=p.display_name||p.player_name||[p.first_name,p.last_name].filter(Boolean).join(' ');const missing=p.has_pin===false;return `<option value="${esc(p.player_id||p.id)}" data-has-pin="${missing?'false':'true'}">${esc(name)}${missing?' (PIN ontbreekt)':''}</option>`;}).join('');}
 async function loadHome(){
   try{
@@ -664,7 +652,7 @@ async function boot(){
   if(!sb){const cached=readCachedTabletHome();if(cached){board=cached.board;matches=cached.matches||[];players=cached.players||[];home();status('Offline modus: lokale spelletjes blijven beschikbaar.');}else shell(`${top('Offline modus')}<section class="match-panel"><h2>Geen opgeslagen scorebordgegevens</h2><p>Verbind één keer met internet om dit scorebord te laden. Daarna kun je Vrij spelen ook offline gebruiken.</p></section>`);return;}
   try{const b=await rpc('get_board_status',{p_device_token:token});if(!b||!b.board_id)throw Error('Tabletregistratie niet geldig.');if(TEST_BOARD_MODE&&Number(b.board_number)!==3){localStorage.removeItem(TOKEN_KEY);token=null;setup();const n=$('#setup-status');if(n)n.textContent='Deze laptoptestpagina moet gekoppeld zijn aan Testbord 3. Maak in Beheer een registratiecode voor Testbord 3.';return;}board=b;await loadHome();refreshTimer=setInterval(async()=>{if(canRefreshTabletHome())await loadHome();},30000);}catch(e){const msg=String(e?.message||e);if(/Ongeldige tabletregistratie|Tablet niet geregistreerd of gedeactiveerd|Dartbord niet beschikbaar/i.test(msg)){localStorage.removeItem(TOKEN_KEY);token=null;setup();return;}const cached=readCachedTabletHome();if(cached){board=cached.board;matches=cached.matches||[];players=cached.players||[];home();status('Offline modus: lokale spelletjes blijven beschikbaar.');}else{shell(`${top('Dartbord verbinden')}<section class="match-panel"><h2>Verbinding tijdelijk niet beschikbaar</h2><p>De permanente tabletregistratie is bewaard. Je hoeft geen nieuwe activatiecode aan te vragen.</p><p class="status">${esc(msg)}</p><button id="retry">Opnieuw proberen</button></section>`);$('#retry').onclick=boot;}}
 }
-function restoreLocalGames(){try{const f=JSON.parse(localStorage.getItem(LOCAL_FREE_STORAGE_KEY)||'null');if(f?.game){localFree=normalizeLocalFreeTurnState(f.game);localFreeHistory=Array.isArray(f.history)?f.history:[];}}catch(_){}try{const g=JSON.parse(localStorage.getItem(MINI_GAME_STORAGE_KEY)||'null');if(g?.game){localGame=g.game;localGameHistory=Array.isArray(g.history)?g.history:[];}}catch(_){}try{const c=JSON.parse(localStorage.getItem(CRICKET_STORAGE_KEY)||'null');if(c?.cricket){cricket=c.cricket;cricketHistory=Array.isArray(c.history)?c.history:[];}}catch(_){}}
+function restoreLocalGames(){try{const f=JSON.parse(localStorage.getItem(LOCAL_FREE_STORAGE_KEY)||'null');if(f?.game){localFree=f.game;localFreeHistory=Array.isArray(f.history)?f.history:[];}}catch(_){}try{const g=JSON.parse(localStorage.getItem(MINI_GAME_STORAGE_KEY)||'null');if(g?.game){localGame=g.game;localGameHistory=Array.isArray(g.history)?g.history:[];}}catch(_){}try{const c=JSON.parse(localStorage.getItem(CRICKET_STORAGE_KEY)||'null');if(c?.cricket){cricket=c.cricket;cricketHistory=Array.isArray(c.history)?c.history:[];}}catch(_){}}
 window.addEventListener('online',()=>{if(token&&sb)loadHome();});
 window.addEventListener('beforeunload',()=>clearInterval(refreshTimer));boot();
 })();
