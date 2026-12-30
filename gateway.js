@@ -155,7 +155,10 @@
       });
       if (error) throw error;
       try {
-        await client.functions.invoke('mailblue_sync', { body: { email: email.toLowerCase(), firstName, lastName } });
+        const { error: syncError } = await client.functions.invoke('mailblue_sync', {
+          body: { email: email.toLowerCase(), firstName, lastName, sport: preferredSport }
+        });
+        if (syncError) console.warn('MailBlue-synchronisatie niet voltooid:', syncError);
       } catch (syncError) {
         console.warn('MailBlue-synchronisatie niet voltooid:', syncError);
       }

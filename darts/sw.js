@@ -1,4 +1,4 @@
-const APP_VERSION = '7.10.52-darts-account-scope';
+const APP_VERSION = '7.10.53-mailblue-routing';
 const SCOPE_SEGMENT = new URL(self.registration.scope).pathname.split('/').filter(Boolean)[0] || 'root';
 const CACHE_PREFIX = `balenzo-darts-${SCOPE_SEGMENT}-`;
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
@@ -7,7 +7,7 @@ const PRECACHE = [
   './index.html',
   './style.css?v=7.10.50',
   './app.js?v=7.10.51',
-  './auth.js?v=7.10.30',
+  './auth.js?v=7.10.31',
   './push-config.js?v=7.10.29',
   './notifications.js?v=7.10.29',
   './manifest.json',
@@ -21,7 +21,7 @@ const PRECACHE = [
   './icon-512.png',
   './apple-touch-icon.png',
   './admin.html',
-  './admin.js?v=7.10.52',
+  './admin.js?v=7.10.53',
   './admin.css?v=7.10.29',
   './switcher.css?v=3',
   './switcher.js?v=5',

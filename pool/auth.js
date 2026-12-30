@@ -809,7 +809,8 @@ async function registerUser(email, password, firstName, lastName) {
     emailRedirectTo: new URL("confirm/", window.location.href).href,
     data: {
       first_name: cleanFirstName,
-      last_name: cleanLastName
+      last_name: cleanLastName,
+      preferred_sport: "pool"
     }
   }
 });
@@ -824,6 +825,22 @@ async function registerUser(email, password, firstName, lastName) {
   }
 
   console.log("Registratie geslaagd.");
+
+  // MailBlue-segmentatie volgt de Pool-registratieroute. Een MailBlue-fout
+  // mag het aanmaken van het Supabase-account niet ongedaan maken.
+  try {
+    const { error: syncError } = await supabaseClient.functions.invoke("mailblue_sync", {
+      body: {
+        email: cleanEmail.toLowerCase(),
+        firstName: cleanFirstName,
+        lastName: cleanLastName,
+        sport: "pool"
+      }
+    });
+    if (syncError) console.warn("MailBlue-synchronisatie voor Pool is niet voltooid:", syncError);
+  } catch (syncError) {
+    console.warn("MailBlue-synchronisatie voor Pool is niet voltooid:", syncError);
+  }
 
   return {
     success: true,
