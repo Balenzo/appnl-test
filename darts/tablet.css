@@ -1013,3 +1013,34 @@ body{background:var(--be-black);color:var(--be-white)}
 .dialog .match-search-field input{min-height:44px;border-radius:8px}
 .dialog .match-search-field input:focus,.dialog #starting-side:focus,.dialog #free-starting-player:focus{outline:2px solid #ffb347;outline-offset:1px}
 .dialog #starting-side,.dialog #free-starting-player{min-height:46px;background:#24272a;border:1px solid #a95813;color:#fff;border-radius:8px;padding:9px 10px}
+
+
+/* V7.10.58 – selecteer een League-speler via een namenlijst of live zoekvoorstellen. */
+.dialog .league-player-suggestions{
+  display:flex;flex-direction:column;gap:5px;margin-top:6px;padding:6px;
+  max-height:190px;overflow-y:auto;background:#171a1d;border:1px solid #75400f;border-radius:8px;
+}
+.dialog .league-player-suggestions[hidden]{display:none!important;}
+.dialog .league-player-suggestion{
+  flex:0 0 auto;width:100%;min-height:42px;padding:9px 12px;text-align:left;
+  background:#292d31;border:1px solid #62401f;border-radius:7px;color:#fff;font-weight:700;
+}
+.dialog .league-player-suggestion:focus,.dialog .league-player-suggestion:active{
+  outline:2px solid #ffb347;outline-offset:1px;background:#3a3025;
+}
+.dialog .league-suggestions-empty{margin:5px 7px;color:#c5c5c5;font-size:13px;}
+.dialog .league-selected-player{margin:7px 0 0;color:#ffbd75;font-size:13px;font-weight:700;}
+.dialog .league-clear-filter{
+  width:100%;min-height:38px;margin-top:7px;padding:8px 10px;
+  background:#33383d;border:1px solid #a95813;color:#fff;font-size:13px;
+}
+.dialog .league-clear-filter[hidden]{display:none!important;}
+
+/* V7.10.59: choose the opening player after the match setup is submitted. */
+.starting-player-prompt{text-align:center}
+.starting-player-prompt>p:not(.summary-kicker){color:#d8d8d8;line-height:1.45;margin:8px 0}
+.starting-player-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 12px}
+.dialog .starting-player-choice{min-height:68px;padding:14px 10px;font-size:clamp(17px,2.4vh,24px);font-weight:900;overflow-wrap:anywhere}
+.dialog .starting-player-choice:active{background:#ff941f;color:#111}
+.dialog .starting-player-back{display:block;width:100%;min-height:48px;padding:12px 18px;background:linear-gradient(180deg,#33383d,#202326)!important;border:1px solid #a95813!important;color:#fff!important}
+@media(max-width:360px){.starting-player-choices{grid-template-columns:1fr}}

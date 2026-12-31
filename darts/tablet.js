@@ -1,4 +1,4 @@
-/* Bal Enzo Club App Darts tablet client · V7.10.55 */
+/* Bal Enzo Club App Darts tablet client · V7.10.59 */
 (()=>{'use strict';
 const SUPABASE_URL='https://yqrmubeihisuasgnvahn.supabase.co',SUPABASE_KEY='sb_publishable_vxx5T3477wTrysXB2P7Srg_AAgsCASD';
 const APP_URL=new URL('./', location.href).href;const TEST_BOARD_MODE=new URLSearchParams(location.search).get('test')==='3';const TEST_PATH=/(^|\/)appnltest(\/|$)/i.test(location.pathname);const TOKEN_KEY='balenzo_dartboard_device_token_v1'+(TEST_PATH?'_appnltest':'')+(TEST_BOARD_MODE?'_test3':'');
@@ -108,19 +108,55 @@ function showCompetitionMatches(kind){
  const label=kind==='ladder'?'Ladder':kind==='challenge'?'Challenge match':'Bal Enzo League';
  const allowed=kind==='challenge'?['scheduled','pending','paused','in_progress']:['scheduled','pending'];
  const rows=matches.filter(m=>m.competition===kind&&allowed.includes(m.status));
- const search=kind==='league'?'<div class="field match-search-field"><label for="league-match-search">Zoek wedstrijd op spelersnaam</label><input id="league-match-search" type="search" placeholder="Typ een naam…" autocomplete="off"></div>':'';
+ const leagueNames=kind==='league'?[...new Map(rows.flatMap(m=>[m.player1_name||'Speler 1',m.player2_name||'Speler 2']).filter(Boolean).map(name=>[String(name).toLocaleLowerCase('nl-BE'),String(name)])).values()].sort((a,b)=>a.localeCompare(b,'nl-BE')):[];
+ const search=kind==='league'?'<div class="field match-search-field"><label for="league-match-search">Zoek of selecteer een speler</label><input id="league-match-search" type="search" placeholder="Typ enkele letters of kies een naam…" autocomplete="off" autocapitalize="none" aria-autocomplete="list" aria-controls="league-player-suggestions" aria-expanded="false"><div class="league-player-suggestions" id="league-player-suggestions" role="listbox" aria-label="Overeenkomstige spelers" hidden></div><p class="league-selected-player" id="league-selected-player" hidden></p><button type="button" class="league-clear-filter" id="league-clear-filter" hidden>Toon alle wedstrijden</button></div>':'';
  const list=rows.length?rows.map(m=>{
-  const searchable=[m.player1_name||'Speler 1',m.player2_name||'Speler 2'].join(' ').toLocaleLowerCase('nl-BE');
-  return `<button class="match-row" data-match="${esc(m.match_id||m.id)}" data-search="${esc(searchable)}"><span><b>${esc(m.player1_name||'Speler 1')} – ${esc(m.player2_name||'Speler 2')}</b><small>${esc(m.season_name||label)}${m.division_name?' · '+esc(m.division_name):''}${m.round_number?' · Ronde '+esc(m.round_number):''} · ${esc(m.starting_score||501)} · Best of ${esc(m.best_of||1)}${m.status==='paused'?' · Onderbroken':''}</small></span><b>›</b></button>`;
+  const player1=m.player1_name||'Speler 1',player2=m.player2_name||'Speler 2';
+  return `<button class="match-row" data-match="${esc(m.match_id||m.id)}" data-player1="${esc(player1)}" data-player2="${esc(player2)}"><span><b>${esc(player1)} – ${esc(player2)}</b><small>${esc(m.season_name||label)}${m.division_name?' · '+esc(m.division_name):''}${m.round_number?' · Ronde '+esc(m.round_number):''} · ${esc(m.starting_score||501)} · Best of ${esc(m.best_of||1)}${m.status==='paused'?' · Onderbroken':''}</small></span><b>›</b></button>`;
  }).join(''):'<p class="empty">Geen beschikbare '+label.toLowerCase()+'wedstrijden op dit moment.</p>';
  const d=modal(`<h2>${label} – geplande wedstrijden</h2>${search}<div class="match-list" id="competition-match-list">${list}</div><p class="empty" id="match-search-empty" hidden>Geen wedstrijden gevonden voor deze naam.</p><div class="actions"><button id="close">Terug</button></div>`);
  d.querySelector('#close').onclick=()=>d.remove();
  const searchInput=d.querySelector('#league-match-search');
- if(searchInput)searchInput.oninput=()=>{
-  const q=searchInput.value.trim().toLocaleLowerCase('nl-BE');let visible=0;
-  d.querySelectorAll('[data-match]').forEach(b=>{const show=!q||String(b.dataset.search||'').includes(q);b.hidden=!show;if(show)visible++;});
-  const empty=d.querySelector('#match-search-empty');if(empty)empty.hidden=visible>0;
- };
+ if(searchInput){
+  const suggestionBox=d.querySelector('#league-player-suggestions');
+  const selectedNote=d.querySelector('#league-selected-player');
+  const clearButton=d.querySelector('#league-clear-filter');
+  const matchButtons=[...d.querySelectorAll('[data-match]')];
+  let selectedPlayer='';
+  const lower=value=>String(value||'').trim().toLocaleLowerCase('nl-BE');
+  const updateMatches=(query='',exactPlayer='')=>{
+   let visible=0;
+   matchButtons.forEach(button=>{
+    const p1=lower(button.dataset.player1),p2=lower(button.dataset.player2);
+    const show=exactPlayer?(p1===lower(exactPlayer)||p2===lower(exactPlayer)):(!query||p1.includes(query)||p2.includes(query));
+    button.hidden=!show;if(show)visible++;
+   });
+   const empty=d.querySelector('#match-search-empty');if(empty)empty.hidden=visible>0;
+  };
+  const renderSuggestions=query=>{
+   const found=leagueNames.filter(name=>!query||lower(name).includes(query));
+   suggestionBox.innerHTML=found.length?found.map(name=>`<button type="button" class="league-player-suggestion" role="option" aria-selected="false" data-player="${esc(name)}">${esc(name)}</button>`).join(''):'<p class="league-suggestions-empty">Geen overeenkomende spelers.</p>';
+   suggestionBox.hidden=false;searchInput.setAttribute('aria-expanded','true');
+  };
+  searchInput.onfocus=()=>{if(!selectedPlayer)renderSuggestions(lower(searchInput.value));};
+  searchInput.oninput=()=>{
+   selectedPlayer='';selectedNote.hidden=true;clearButton.hidden=true;
+   const query=lower(searchInput.value);updateMatches(query);renderSuggestions(query);
+  };
+  suggestionBox.addEventListener('click',event=>{
+   const option=event.target.closest('[data-player]');if(!option)return;
+   selectedPlayer=option.dataset.player||'';searchInput.value=selectedPlayer;
+   suggestionBox.hidden=true;searchInput.setAttribute('aria-expanded','false');
+   selectedNote.textContent='Wedstrijden van '+selectedPlayer;selectedNote.hidden=false;clearButton.hidden=false;
+   updateMatches('',selectedPlayer);
+  });
+  clearButton.onclick=()=>{
+   selectedPlayer='';searchInput.value='';selectedNote.hidden=true;clearButton.hidden=true;
+   suggestionBox.hidden=true;searchInput.setAttribute('aria-expanded','false');updateMatches();searchInput.focus();
+  };
+  searchInput.onkeydown=event=>{if(event.key==='Escape'){suggestionBox.hidden=true;searchInput.setAttribute('aria-expanded','false');}};
+  d.addEventListener('click',event=>{if(!event.target.closest('.match-search-field')){suggestionBox.hidden=true;searchInput.setAttribute('aria-expanded','false');}});
+ }
  d.querySelectorAll('[data-match]').forEach(b=>b.onclick=()=>{d.remove();reserveMatch(b.dataset.match);});
 }
 function createOnsiteChallenge(){
@@ -143,16 +179,20 @@ const FREE_GAME_RULES={
  'halveit':'Iedere speler start met 40 punten (aanpasbaar). De rondedoelen zijn 20, 16, D7, 14, T10, 17, Bull en Double Bull. Je score stijgt met de waarde van een geslaagde treffer. Raak je in een volledige beurt geen enkel doelwit, dan wordt je totaalscore gehalveerd. Hoogste score na de laatste ronde wint.'
 };
 function showFreeGameRules(type){const title=({'301':'301','501':'501','701':'701',cricket:'Cricket',tactics:'Tactics',around:'Around the Clock',killer:'Killer',shanghai:'Shanghai',halveit:'Halve It'})[type]||type;const d=modal(`<p class="summary-kicker">SPELREGELS</p><h2>${esc(title)}</h2><p>${esc(FREE_GAME_RULES[type]||'Spelregels niet beschikbaar.')}</p><div class="actions"><button id="rules-close" class="primary">Begrepen</button></div>`);d.querySelector('#rules-close').onclick=()=>d.remove();}
+function promptStartingPlayer(names,onChoose){
+ const d=modal(`<div class="starting-player-prompt"><p class="summary-kicker">BAL ENZO DARTS</p><h2>Wie start wedstrijd?</h2><p>Kies wie de eerste pijl gooit.</p><div class="starting-player-choices">${names.map((name,i)=>`<button type="button" class="starting-player-choice" data-start-player="${i}">${esc(name)}</button>`).join('')}</div><button type="button" class="starting-player-back" id="starting-player-back">Terug</button></div>`);
+ d.querySelectorAll('[data-start-player]').forEach(button=>button.onclick=()=>{const selected=Number(button.dataset.startPlayer);d.remove();onChoose(selected);});
+ d.querySelector('#starting-player-back').onclick=()=>d.remove();
+}
 function choosePlayers(training,mode='practice'){
  const isFree=!training;
- const freeForm=`<h2>Vrij spelen</h2><div class="field"><label>Aantal spelers</label><select id="player-count">${Array.from({length:7},(_,i)=>`<option value="${i+2}" ${i===0?'selected':''}>${i+2} spelers</option>`).join('')}</select></div><div id="free-player-fields"></div><div class="field"><label>Wie start deze wedstrijd?</label><select id="free-starting-player"></select></div><div class="field"><label>Speltype</label><div class="game-select-row"><select id="gametype"><option value="501">501</option><option value="301">301</option><option value="701">701</option><option value="cricket">Cricket</option><option value="tactics">Tactics</option><option value="around">Around the Clock</option><option value="killer">Killer</option><option value="shanghai">Shanghai</option><option value="halveit">Halve It</option></select><button type="button" id="game-rules">Uitleg</button></div></div><div id="x01-options"><div class="field"><label>Best of</label><select id="best"><option value="1">1 leg</option><option value="3">3 legs</option><option value="5" selected>5 legs</option><option value="7">7 legs</option><option value="9">9 legs</option><option value="11">11 legs</option><option value="13">13 legs</option><option value="15">15 legs</option><option value="17">17 legs</option></select></div><div class="field"><label><input type="checkbox" id="double" checked style="width:auto;min-height:auto"> Double out</label></div></div><div id="mini-game-options" class="hidden"></div><p class="notice">Vrij spelen werkt lokaal op dit scorebord. Je hebt geen account, PIN of internetverbinding nodig. Vrije wedstrijden worden niet aan persoonlijke statistieken gekoppeld.</p><div class="actions"><button id="cancel">Annuleren</button><button id="start-match" class="primary">Start wedstrijd</button></div>`;
+ const freeForm=`<h2>Vrij spelen</h2><div class="field"><label>Aantal spelers</label><select id="player-count">${Array.from({length:7},(_,i)=>`<option value="${i+2}" ${i===0?'selected':''}>${i+2} spelers</option>`).join('')}</select></div><div id="free-player-fields"></div><div class="field"><label>Speltype</label><div class="game-select-row"><select id="gametype"><option value="501">501</option><option value="301">301</option><option value="701">701</option><option value="cricket">Cricket</option><option value="tactics">Tactics</option><option value="around">Around the Clock</option><option value="killer">Killer</option><option value="shanghai">Shanghai</option><option value="halveit">Halve It</option></select><button type="button" id="game-rules">Uitleg</button></div></div><div id="x01-options"><div class="field"><label>Best of</label><select id="best"><option value="1">1 leg</option><option value="3">3 legs</option><option value="5" selected>5 legs</option><option value="7">7 legs</option><option value="9">9 legs</option><option value="11">11 legs</option><option value="13">13 legs</option><option value="15">15 legs</option><option value="17">17 legs</option></select></div><div class="field"><label><input type="checkbox" id="double" checked style="width:auto;min-height:auto"> Double out</label></div></div><div id="mini-game-options" class="hidden"></div><p class="notice">Vrij spelen werkt lokaal op dit scorebord. Je hebt geen account, PIN of internetverbinding nodig. Vrije wedstrijden worden niet aan persoonlijke statistieken gekoppeld.</p><div class="actions"><button id="cancel">Annuleren</button><button id="start-match" class="primary">Start wedstrijd</button></div>`;
  const trainingForm=`<h2>${mode==='challenge'?'Challenge match':'Training met statistieken'}</h2><div class="field"><label>Speler 1</label><select id="p1">${playerOptions()}</select></div><div class="field"><label>Speler 2</label><select id="p2">${playerOptions()}</select></div><div class="field"><label>Startscore</label><select id="start"><option>501</option><option>301</option><option>701</option></select></div><div class="field"><label>Best of</label><select id="best"><option value="1">1</option><option value="3">3</option><option value="5" selected>5</option><option value="7">7</option><option value="9">9</option><option value="11">11</option><option value="13">13</option><option value="15">15</option><option value="17">17</option></select></div><div class="field"><label><input type="checkbox" id="double" checked style="width:auto;min-height:auto"> Double out</label></div><p class="notice">Beide spelers loggen in met hun persoonlijke PIN-code. Zo worden de wedstrijd en jullie statistieken aan de juiste profielen gekoppeld.</p><div class="actions"><button id="cancel">Annuleren</button><button id="start-match">Start wedstrijd</button></div>`;
  const d=modal(isFree?freeForm:trainingForm);
  d.querySelector('#cancel').onclick=()=>d.remove();
  if(isFree){
-  const fields=d.querySelector('#free-player-fields'),count=d.querySelector('#player-count'),type=d.querySelector('#gametype'),x01=d.querySelector('#x01-options'),mini=d.querySelector('#mini-game-options'),startingPlayer=d.querySelector('#free-starting-player');
-  const updateStartingPlayerOptions=()=>{const previous=startingPlayer.value;const n=Number(count.value);startingPlayer.innerHTML=Array.from({length:n},(_,i)=>{const name=d.querySelector('#guest'+(i+1))?.value.trim()||'Speler '+(i+1);return `<option value="${i}">${esc(name)}</option>`;}).join('');startingPlayer.value=[...startingPlayer.options].some(o=>o.value===previous)?previous:'0';};
-  const drawNames=()=>{const n=Number(count.value);fields.innerHTML=Array.from({length:n},(_,i)=>`<div class="field"><label>Naam speler ${i+1}</label><input id="guest${i+1}" maxlength="100" placeholder="Naam speler ${i+1}" autocomplete="off"></div>`).join('');fields.querySelectorAll('input').forEach(input=>input.addEventListener('input',updateStartingPlayerOptions));updateStartingPlayerOptions();updateMiniOptions();};
+  const fields=d.querySelector('#free-player-fields'),count=d.querySelector('#player-count'),type=d.querySelector('#gametype'),x01=d.querySelector('#x01-options'),mini=d.querySelector('#mini-game-options');
+  const drawNames=()=>{const n=Number(count.value);fields.innerHTML=Array.from({length:n},(_,i)=>`<div class="field"><label>Naam speler ${i+1}</label><input id="guest${i+1}" maxlength="100" placeholder="Naam speler ${i+1}" autocomplete="off"></div>`).join('');fields.querySelectorAll('input').forEach(input=>input.addEventListener('input',()=>{if(type.value==='killer')updateMiniOptions();}));updateMiniOptions();};
   const updateMiniOptions=()=>{const game=type.value,isX01=['301','501','701'].includes(game);x01.classList.toggle('hidden',!isX01);mini.classList.toggle('hidden',isX01||game==='cricket');
    if(game==='around')mini.innerHTML=`<div class="field"><label>Variant</label><select id="around-mode"><option value="single">Gewoon (één treffer per nummer)</option><option value="all-rings">Single, double én triple per nummer</option><option value="doubles">Enkel dubbels</option><option value="triples">Enkel triples</option><option value="reverse">Omgekeerde volgorde (20 naar 1)</option></select></div>`;
    else if(game==='shanghai')mini.innerHTML=`<div class="field"><label>Aantal rondes</label><select id="shanghai-rounds"><option value="7">1–7 (kort)</option><option value="9">1–9</option><option value="10">1–10</option><option value="20">1–20</option></select></div>`;
@@ -166,17 +206,20 @@ function choosePlayers(training,mode='practice'){
   d.querySelector('#start-match').onclick=()=>{
    const names=Array.from({length:Number(count.value)},(_,i)=>d.querySelector(`#guest${i+1}`).value.trim());
    if(names.some(x=>!x)){alert('Vul de namen van alle spelers in.');return;}if(new Set(names.map(x=>x.toLowerCase())).size!==names.length){alert('Elke speler moet een verschillende naam hebben.');return;}
-   const game=type.value,best=Number(d.querySelector('#best')?.value||1),doubleOut=!!d.querySelector('#double')?.checked,firstPlayer=Number(startingPlayer.value||0);
-   if(game==='cricket'){d.remove();startCricket(names,firstPlayer);return;}
+   const game=type.value,best=Number(d.querySelector('#best')?.value||1),doubleOut=!!d.querySelector('#double')?.checked;
    if(game==='killer'&&names.length<3){alert('Killer speel je met minstens 3 spelers.');return;}
-   if(['301','501','701'].includes(game)){d.remove();startLocalFree(names,Number(game),best,doubleOut,firstPlayer);return;}
    const settings={};
    if(game==='around')settings.mode=d.querySelector('#around-mode').value;
    if(game==='shanghai')settings.rounds=Number(d.querySelector('#shanghai-rounds').value);
    if(game==='killer'){settings.lives=Number(d.querySelector('#killer-lives').value);settings.targets=[...d.querySelectorAll('[data-killer-number]')].map(x=>Number(x.value));if(settings.targets.some(n=>!Number.isInteger(n)||n<1||n>20)||new Set(settings.targets).size!==names.length){alert('Iedere speler moet een uniek thuisnummer tussen 1 en 20 hebben.');return;}}
    if(game==='halveit')settings.starting=Number(d.querySelector('#halve-start').value);
    if(game==='tactics'){settings.targets=[...d.querySelectorAll('[data-tactics-num]:checked')].map(x=>Number(x.dataset.tacticsNum));if(settings.targets.length!==6){alert('Selecteer exact zes nummers voor Tactics.');return;}}
-   d.remove();startLocalMiniGame(names,game,settings,firstPlayer);
+   promptStartingPlayer(names,firstPlayer=>{
+    d.remove();
+    if(game==='cricket'){startCricket(names,firstPlayer);return;}
+    if(['301','501','701'].includes(game)){startLocalFree(names,Number(game),best,doubleOut,firstPlayer);return;}
+    startLocalMiniGame(names,game,settings,firstPlayer);
+   });
   };
  } else {
   d.querySelector('#start-match').onclick=async()=>{const p1=d.querySelector('#p1').value,p2=d.querySelector('#p2').value;if(!p1||!p2||p1===p2){alert('Kies twee verschillende clubspelers.');return;}try{const result=await rpc('create_practice_match',{p_device_token:token,p_player1_id:p1,p_player2_id:p2,p_guest1_name:'Gast 1',p_guest2_name:'Gast 2',p_starting_score:Number(d.querySelector('#start').value),p_best_of:Number(d.querySelector('#best').value),p_double_out:d.querySelector('#double').checked,p_starting_side:1,p_count_statistics:true});d.remove();await openMatch(result.match_id||result.id,result);}catch(e){alert(e.message);}};
@@ -233,7 +276,7 @@ function renderCricket(){if(!cricket)return;const s=cricket.side-1;const marks=t
  shell(`${top('Cricket scorebord',`<button class="smallbtn stop-match-button" id="cricket-exit">Stop match</button><button class="smallbtn" id="cricket-home">Startscherm</button>`)}<section class="cricket-board"><div class="cricket-score-row" style="grid-template-columns:repeat(${cricket.names.length},minmax(0,1fr))">${cricket.names.map((name,i)=>`<div class="cricket-player ${s===i?'turn':''}"><b>${esc(name)}</b><strong>${cricket.points[i]}</strong><small>${s===i?'AAN DE BEURT':' '}</small></div>`).join('')}</div><div class="cricket-darts">Beurt ${Math.floor((cricket.darts)/3)+1} · ${cricket.finished?'Wedstrijd afgelopen':`Darts deze beurt: ${cricket.darts}/3`}</div>${cricket.lastVisit?`<div class="last-visit"><b>LAATSTE BEURT</b><span>${esc(cricket.lastVisit.name)} · ${esc(cricket.lastVisit.score)} punten</span></div>`:''}<div class="cricket-grid" style="grid-template-columns:.65fr repeat(${cricket.names.length},1fr)"><div class="cricket-grid-head">DOEL</div>${cricket.names.map(n=>`<div class="cricket-grid-head">${esc(n)}</div>`).join('')}${CRICKET_TARGETS.map(t=>`<div class="cricket-target">${t==='B'?'BULL':t}</div>${cricket.names.map((_,i)=>`<div class="cricket-mark ${cricketOpen(i+1,t)?'closed':''}">${Number(cricket.marks[i][t])===0?'—':Number(cricket.marks[i][t])===1?'／':Number(cricket.marks[i][t])===2?'／／':'✕'}</div>`).join('')}`).join('')}</div><div class="cricket-rule">Sluit 15–20 en Bull met 3 treffers. Na sluiten scoor je zolang je tegenstander dat doel nog open heeft. Alles dicht? Hoogste score wint.</div>${cricket.finished?`<div class="cricket-winner">🏆 ${esc(cricket.names[s])} wint!</div>`:`<div class="cricket-entry"><div class="cricket-mult"><button data-mult="1" class="${cricketMultiplier===1?'selected':''}">Single</button><button data-mult="2" class="${cricketMultiplier===2?'selected':''}">Double</button><button data-mult="3" class="${cricketMultiplier===3?'selected':''}">Triple</button></div><div class="cricket-target-buttons">${CRICKET_TARGETS.map(t=>`<button data-target="${t}">${t==='B'?'Bull':t}</button>`).join('')}</div><p>Kies het type worp en tik daarna het geraakte doel.</p></div>`}<div class="cricket-actions"><button id="cricket-undo" ${cricketHistory.length?'':'disabled'}>↶ Ongedaan</button><button id="cricket-next" ${cricket.finished||cricket.darts<3?'disabled':''}>Volgende speler</button><button id="cricket-new">Nieuw spel</button></div></section>`);
  $('.screen').classList.add('cricket-screen');
  $('#cricket-exit').onclick=()=>{if(confirm('Cricket definitief stoppen? De score wordt verwijderd.')){cricket=null;cricketHistory=[];localStorage.removeItem(CRICKET_STORAGE_KEY);home();}};$('#cricket-home').onclick=home;
- $('#cricket-undo').onclick=cricketUndo;$('#cricket-next').onclick=cricketNext;$('#cricket-new').onclick=()=>{if(confirm('Huidig spel wissen en opnieuw beginnen?'))startCricket([...cricket.names],cricket.startingPlayer??0);};
+ $('#cricket-undo').onclick=cricketUndo;$('#cricket-next').onclick=cricketNext;$('#cricket-new').onclick=()=>{if(confirm('Huidig spel wissen en opnieuw beginnen?'))promptStartingPlayer([...cricket.names],first=>startCricket([...cricket.names],first));};
  document.querySelectorAll('[data-mult]').forEach(b=>b.onclick=()=>{cricketMultiplier=Number(b.dataset.mult);renderCricket();});document.querySelectorAll('[data-target]').forEach(b=>b.onclick=()=>cricketHit(b.dataset.target,cricketMultiplier));
 }
 const MINI_GAME_STORAGE_KEY='balenzo_local_minigame_v1';
@@ -308,7 +351,7 @@ function renderLocalMiniGame(){const g=localGame;if(!g)return;const side=g.side;
  }
  const winner=g.finished&&g.winner>=0?`<div class="mini-winner">🏆 ${esc(g.names[g.winner])} wint!</div>`:'';
  shell(`${top(miniGameTitle(g.type),'<button class="smallbtn stop-match-button" id="mini-stop">Stop match</button><button class="smallbtn" id="mini-home">Startscherm</button>')}<section class="mini-board"><div class="mini-player-grid" style="grid-template-columns:repeat(${g.names.length},minmax(0,1fr))">${cards}</div><div class="mini-turn">${g.finished?'Wedstrijd afgelopen':`Beurt ${g.dartsInTurn}/3 · ${esc(g.names[side])} aan de beurt`}</div>${extra}${controls}${miniLastVisit()}${winner}<div class="mini-footer"><button id="mini-undo" ${localGameHistory.length?'':'disabled'}>↶ Ongedaan</button><button id="mini-skip" ${g.finished?'disabled':''}>Beurt beëindigen</button><button id="mini-new">Nieuw spel</button></div><p class="status">${g.finished?'Wedstrijd afgerond.': 'De wedstrijd wordt lokaal op dit scorebord bewaard.'}</p></section>`);
- $('#mini-stop').onclick=()=>{if(confirm('Deze wedstrijd definitief stoppen? De score en voortgang worden verwijderd.')){localGame=null;localGameHistory=[];saveMiniGame();home();}};$('#mini-home').onclick=home;$('#mini-undo').onclick=undoMiniGame;$('#mini-skip').onclick=skipMiniTurn;$('#mini-new').onclick=()=>{if(confirm('Een nieuw spel starten? De huidige lokale wedstrijd wordt vervangen.'))startLocalMiniGame([...g.names],g.type,g.settings,g.startingPlayer??0);};
+ $('#mini-stop').onclick=()=>{if(confirm('Deze wedstrijd definitief stoppen? De score en voortgang worden verwijderd.')){localGame=null;localGameHistory=[];saveMiniGame();home();}};$('#mini-home').onclick=home;$('#mini-undo').onclick=undoMiniGame;$('#mini-skip').onclick=skipMiniTurn;$('#mini-new').onclick=()=>{if(confirm('Een nieuw spel starten? De huidige lokale wedstrijd wordt vervangen.'))promptStartingPlayer([...g.names],first=>startLocalMiniGame([...g.names],g.type,g.settings,first));};
  document.querySelectorAll('[data-mini-dart]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();applyMiniDart(g.type==='tactics'||g.type==='killer'?($('#mini-target')?.value||0):null,Number(b.dataset.miniDart));},{passive:false}));
  document.querySelectorAll('[data-mini-around-hit]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const ring=b.dataset.miniAroundHit;const mult=ring==='double'?2:ring==='triple'?3:1;applyMiniDart(ring==='any'?null:ring,mult);},{passive:false}));
  if($('#mini-register'))$('#mini-register').onclick=()=>applyMiniDart($('#mini-target').value,Number($('#mini-mult').value));
@@ -335,7 +378,7 @@ function renderLocalFree(){
  const playerHeaders=g.names.map((name,i)=>`<div class="player-head local-player-head ${g.side===i?'is-turn':''}"><div class="local-player-identity"><span class="local-player-name">${esc(name)}</span>${g.side===i?'<small class="local-player-turn">AAN BEURT</small>':''}</div><div class="local-player-legs"><small>LEGS</small><b>${Number(g.legs[i]||0)}</b></div></div>`).join('');
  const last=g.lastVisit?`<div class="last-visit"><b>LAATSTE BEURT</b><span>${esc(g.lastVisit.name)} · ${esc(g.lastVisit.score)} punten${g.lastVisit.bust?' · Bust':''}</span></div>`:'';
  shell(`${top('Vrij spelen','<button class="smallbtn stop-match-button" id="local-exit">Stop match</button><button class="smallbtn" id="local-home">Startscherm</button>')}<div class="score-head local-free-head local-free-count-${n}" style="grid-template-columns:repeat(${gridCols},minmax(0,1fr))">${playerHeaders}</div><div class="scores local-free-scores local-free-count-${n}" style="grid-template-columns:repeat(${gridCols},minmax(0,1fr));gap:4px">${cards}</div>${n===2?checkoutPanelMarkup(g.scores[g.side],g.doubleOut):''}${last}<div class="entry"><div class="entry-value" id="entry">${entry||'Voer score in'}</div><button class="undo undo-labeled" id="local-undo" aria-label="Laatste beurt ongedaan maken" title="Laatste geregistreerde beurt ongedaan maken" ${localFreeHistory.length?'':'disabled'}><span aria-hidden="true">↶</span><span>Ongedaan</span></button></div><div class="key-area"><div class="keypad">${['1','2','3','4','5','6','7','8','9','C','0','OK'].map(x=>`<button class="${x==='C'?'clear':x==='OK'?'ok':''}" data-key="${x}">${x}</button>`).join('')}</div><div class="sidekeys local-free-sidekeys"><button id="local-bust">Bust: ${manualBust?'Ja':'Nee'}</button><button id="local-attempts">Dubbels<br>${checkoutAttempts}</button><button id="local-new">Nieuw spel</button></div></div><div class="status">${g.finished?`🏆 ${esc(g.names[g.winner])} wint de wedstrijd!`:g.legWinner>=0?`${esc(g.names[g.legWinner])} wint deze leg.`:`Beurt ${Math.floor(g.darts/3)+1} · ${g.darts}/3 darts`}</div>`);
- bindKeyButtons(localKey);$('#local-undo').onclick=undoLocalFree;$('#local-bust').onclick=()=>{manualBust=!manualBust;renderLocalFree();};$('#local-attempts').onclick=()=>{checkoutAttempts=checkoutAttempts==='Auto'?'0':String((Number(checkoutAttempts)+1)%4);renderLocalFree();};$('#local-new').onclick=()=>{if(confirm('Nieuwe wedstrijd starten?'))startLocalFree([...g.names],g.starting,g.best,g.doubleOut,g.startingPlayer??0);};$('#local-home').onclick=home;$('#local-exit').onclick=()=>{if(confirm('Deze vrije wedstrijd definitief stoppen? De score en legs worden verwijderd.')){localFree=null;localFreeHistory=[];saveLocalFree();home();}};
+ bindKeyButtons(localKey);$('#local-undo').onclick=undoLocalFree;$('#local-bust').onclick=()=>{manualBust=!manualBust;renderLocalFree();};$('#local-attempts').onclick=()=>{checkoutAttempts=checkoutAttempts==='Auto'?'0':String((Number(checkoutAttempts)+1)%4);renderLocalFree();};$('#local-new').onclick=()=>{if(confirm('Nieuwe wedstrijd starten?'))promptStartingPlayer([...g.names],first=>startLocalFree([...g.names],g.starting,g.best,g.doubleOut,first));};$('#local-home').onclick=home;$('#local-exit').onclick=()=>{if(confirm('Deze vrije wedstrijd definitief stoppen? De score en legs worden verwijderd.')){localFree=null;localFreeHistory=[];saveLocalFree();home();}};
 }
 function bindKeyButtons(handler){document.querySelectorAll('[data-key]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();handler(b.dataset.key);},{passive:false}));}
 function localKey(k){if(k==='C'){entry='';manualBust=false;}else if(k==='OK'){submitLocalFree();return;}else if(entry.length<3)entry+=k;const el=$('#entry');if(el)el.textContent=entry||'Voer score in';}

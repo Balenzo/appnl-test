@@ -1,47 +1,29 @@
-BAL ENZO CLUB APP – PATCH V7.10.57
+BAL ENZO CLUB APP – PATCH V7.10.59
 
-Deze patch bouwt voort op V7.10.55 en V7.10.56 en bevat:
-- League-zoekfunctie op spelersnaam op het scorebord.
-- Keuze van de startspeler bij Vrij spelen, Challenge en League.
-- Contactknop 'Vragen en/of opmerkingen?' in de Pool- en Darts-profielomgeving.
-- De contactknop opent het bestaande privégesprek met Nicolas Mintjens.
-- Nieuw profieltabblad 'League-historiek' met alle definitief verwerkte League-wedstrijden, tegenstander, uitslag, datum en reeks/ronde.
-- League-historiek werkt ook voor app-accounts zonder gekoppeld oud clubspelersprofiel.
-- De nieuwe profielhistoriek toont alleen de eigen wedstrijden van de aangemelde gebruiker.
+Deze patch past de keuze van de startspeler aan bij Vrij spelen.
+
+NIEUW
+- Bij het invoeren van de spelersnamen staat de keuze voor de starter niet langer in het formulier.
+- Na het indrukken van 'Start wedstrijd' verschijnt een aparte pop-up: 'Wie start wedstrijd?'.
+- Iedere speler krijgt een eigen keuzeknop. Door op een naam te tikken, start de wedstrijd met die speler.
+- Met 'Terug' sluit je de pop-up en kun je de namen of wedstrijdinstellingen nog aanpassen.
+- Ook wanneer je vanaf het scorebord een nieuw lokaal spel start, kun je opnieuw kiezen wie begint.
+- De startspeler van een volgende leg blijft onafhankelijk van de winnaar van de vorige leg: de starter schuift telkens door naar de volgende speler.
+
+DE ROTATIE
+Bij 301/501/701 wordt de eerste starter gekozen in de pop-up. Na iedere afgewerkte leg start de volgende speler, ongeacht wie de vorige leg won. Bij twee spelers wisselt de starter dus telkens tussen beide spelers.
 
 INSTALLATIE
-1. Maak eerst een back-up van de huidige lokale map appnl-test.
+1. Maak een back-up van de huidige appnl-test-map.
 2. Pak deze ZIP uit in de hoofdmap van appnl-test.
-3. Behoud de mappenstructuur.
-4. Overschrijf uitsluitend de bestanden die in deze ZIP staan.
-5. De bestaande .git-map blijft onaangeroerd.
-6. Push nog niet naar GitHub voordat de lokale tests zijn uitgevoerd.
+3. Behoud de mapstructuur en overschrijf alleen de vier bestanden in deze ZIP.
+4. Laat de bestaande .git-map ongemoeid.
+5. Push uitsluitend naar Balenzo/appnl-test nadat je lokaal hebt gecontroleerd.
+
+Er zijn geen Supabase-wijzigingen nodig. Test de pop-up en de startvolgorde eerst op het scorebord in appnl-test.
 
 GEWIJZIGDE BESTANDEN
-- darts/auth.js
-- darts/style.css
-- darts/index.html
-- darts/sw.js
-- darts/app.js
 - darts/tablet.js
 - darts/tablet.css
 - darts/tablet.html
-- pool/index.html
-- pool/sw.js
-- supabase/app_get_my_league_match_history.sql
-
-SUPABASE
-De functie app_get_my_league_match_history() is in het gekoppelde Supabase-project aangemaakt en getest.
-Het SQL-bestand is meegeleverd als documentatie/herstelkopie. Voer het niet opnieuw uit tenzij de functie ontbreekt.
-Er zijn geen tabellen aangemaakt of bestaande wedstrijdgegevens gewijzigd.
-De functie leest alleen definitief verwerkte League-resultaten van de ingelogde gebruiker.
-
-TESTCHECKLIST
-- Darts-profiel: tab 'League-historiek' toont de persoonlijke gespeelde League-wedstrijden.
-- Controleer winst/verlies, tegenstander, legs, datum, reeks en ronde.
-- Een gebruiker zonder club_players-koppeling moet de League-historiek eveneens kunnen zien.
-- Een nog niet definitief bevestigde wedstrijd mag niet in de historiek verschijnen.
-- De contactknop opent het privégesprek met Nicolas Mintjens; er wordt niet automatisch een bericht verzonden.
-- Test de Pool-contactknop en de Darts-contactknop.
-- Controleer de League-zoekfunctie en de startspelerkeuze bij de drie wedstrijdtypes.
-- Controleer dat bestaande profiel-, statistiek- en pushinstellingen blijven werken.
+- darts/sw.js
