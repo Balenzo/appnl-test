@@ -1,9 +1,10 @@
 const sb = window.supabase?.createClient('https://yqrmubeihisuasgnvahn.supabase.co','sb_publishable_vxx5T3477wTrysXB2P7Srg_AAgsCASD');
+const SUPPORT_ADMIN_PROFILE_ID = 'b1ab4737-e248-4c7f-9f7d-382d001853f1';
 let authMode='login', recovery=false;
 const returnUrl=()=>location.origin+location.pathname;
 function authRefresh(){if(location.hash==='#profiel')render();}
 if(sb)sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recovery=true;location.hash='profiel';}if(['SIGNED_IN','SIGNED_OUT','PASSWORD_RECOVERY'].includes(event))setTimeout(authRefresh,0);});
-async function renderAccount(){const section=main.querySelector('.content');const backLabel=new URLSearchParams(location.search).get('return')==='pool'?'‹ Terug naar Pool':'‹ Home';section.innerHTML=`<button class="back" data-go="home">${backLabel}</button><h1>Mijn profiel</h1><div id="account" class="notice">Account laden…</div>`;const out=section.querySelector('#account');if(!sb){out.textContent='Supabase kon niet laden. Controleer je internetverbinding en vernieuw.';return;}try{const {data:{session},error}=await sb.auth.getSession();if(error)throw error;if(!out.isConnected)return;const field=(name,label,type='text',value='',extra='')=>`<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${extra}></label>`;const msg='<p class="auth-message" role="status"></p>';let profile=null;if(session&&!recovery){const r=await sb.from('profiles').select('*').eq('id',session.user.id).single();if(r.error)throw r.error;profile=r.data;if(!out.isConnected)return;out.innerHTML=`<h2>${esc(profile.display_name||profile.first_name||'Mijn account')}</h2><p>${esc(session.user.email||'')} · ${profile.role==='admin'?'Beheerder':'Speler'}</p><form class="auth-form">${field('first_name','Voornaam','text',profile.first_name,'required maxlength="80"')}${field('last_name','Achternaam','text',profile.last_name,'required maxlength="80"')}${field('display_name','Weergavenaam','text',profile.display_name,'required maxlength="100"')}<div class="avatar-preview">${profile.avatar_url?`<img src="${esc(profile.avatar_url)}" alt="Profielfoto">`:icon('user')}</div><label>Profielfoto kiezen<input name="avatar_file" type="file" accept="image/*"></label><button class="auth-primary">Opslaan</button></form><section id="push-settings" class="notice push-settings-card"><h2>Pushmeldingen op dit toestel</h2><p>Schakel hier meldingen in voor wedstrijdvoorstellen en andere belangrijke updates.</p><p>Instellingen laden…</p></section><section id="scoreboard-pin-settings" class="notice">Persoonlijke scorebord-PIN laden…</section>${profile.role==='admin'?'':profile.ado_player_id?`<button class="item" data-go="player/${esc(profile.ado_player_id)}/26-27">Mijn ADO-profiel ›</button>`:'<div id="ado-link"></div>'}${profile.role==='admin'?'':'<section id="club-membership" class="notice">Clubprofiel controleren…</section><section class="player-statistics"><h2>Mijn dartsstatistieken</h2><div id="darts-stats" class="notice">Statistieken laden…</div></section>'}${profile.role==='admin'?'<a class="admin-link" href="admin.html">⚙ Beheerderspaneel ›</a>':''}<button id="reopen-onboarding" class="auth-secondary">Uitleg opnieuw bekijken</button><button id="logout" class="auth-secondary">Uitloggen</button>${msg}`;if(window.renderDartsPushSettings)window.renderDartsPushSettings(out.querySelector('#push-settings'));setupAccountPin(out);if(profile.role!=='admin'){setupClubMembership(out);if(!profile.ado_player_id)setupAdoLink(out,profile,session);loadDartsStats(out);}out.querySelector('#reopen-onboarding').onclick=()=>maybeShowOnboarding(true);out.querySelector('#logout').onclick=async()=>{const {error}=await sb.auth.signOut();if(error)out.querySelector('.auth-message').textContent=error.message;else location.replace(new URL('../', window.location.href).href);};}else{const mode=recovery?'recovery':authMode;out.innerHTML=`<h2>${({login:'Inloggen',signup:'Registreren',reset:'Wachtwoord vergeten',recovery:'Nieuw wachtwoord'})[mode]}</h2><form class="auth-form">${mode==='signup'?field('first_name','Voornaam','text','','required maxlength="80"')+field('last_name','Achternaam','text','','required maxlength="80"'):''}${mode!=='recovery'?field('email','E-mailadres','email','','required autocomplete="email"'):''}${mode!=='reset'?field('password','Wachtwoord','password','',`required minlength="8" autocomplete="${mode==='login'?'current-password':'new-password'}"`):''}<button class="auth-primary">${({login:'Inloggen',signup:'Account aanmaken',reset:'Verstuur herstelmail',recovery:'Wachtwoord opslaan'})[mode]}</button></form>${mode!=='recovery'?`<div class="auth-links">${[['login','Inloggen'],['signup','Registreren'],['reset','Wachtwoord vergeten?']].filter(x=>x[0]!==mode).map(x=>`<button class="auth-secondary" data-mode="${x[0]}">${x[1]}</button>`).join('')}</div>`:''}${msg}`;out.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{authMode=b.dataset.mode;renderAccount();});}out.querySelector('form').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('button'),status=out.querySelector('.auth-message'),v=Object.fromEntries(new FormData(form));button.disabled=true;status.textContent='Even wachten…';try{let r;if(profile){const file=v.avatar_file;delete v.avatar_file;if(file?.size){const blob=await avatarBlob(file);const path=session.user.id+'/avatar.jpg';const upload=await sb.storage.from('avatars').upload(path,blob,{upsert:true,contentType:'image/jpeg'});if(upload.error)throw upload.error;v.avatar_url=sb.storage.from('avatars').getPublicUrl(path).data.publicUrl+'?v='+Date.now();}r=await sb.from('profiles').update(v).eq('id',session.user.id);if(r.error)throw r.error;status.textContent='Profiel opgeslagen.';renderAccount();}else if(recovery){r=await sb.auth.updateUser({password:v.password});if(r.error)throw r.error;recovery=false;renderAccount();}else if(authMode==='signup'){r=await sb.auth.signUp({email:v.email,password:v.password,options:{emailRedirectTo:returnUrl(),data:{first_name:v.first_name,last_name:v.last_name,display_name:v.first_name+' '+v.last_name,preferred_sport:'darts'}}});if(r.error)throw r.error;
+async function renderAccount(){const section=main.querySelector('.content');const backLabel=new URLSearchParams(location.search).get('return')==='pool'?'‹ Terug naar Pool':'‹ Home';section.innerHTML=`<button class="back" data-go="home">${backLabel}</button><h1>Mijn profiel</h1><div id="account" class="notice">Account laden…</div>`;const out=section.querySelector('#account');if(!sb){out.textContent='Supabase kon niet laden. Controleer je internetverbinding en vernieuw.';return;}try{const {data:{session},error}=await sb.auth.getSession();if(error)throw error;if(!out.isConnected)return;const field=(name,label,type='text',value='',extra='')=>`<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${extra}></label>`;const msg='<p class="auth-message" role="status"></p>';let profile=null;if(session&&!recovery){const r=await sb.from('profiles').select('*').eq('id',session.user.id).single();if(r.error)throw r.error;profile=r.data;if(!out.isConnected)return;out.innerHTML=`<h2>${esc(profile.display_name||profile.first_name||'Mijn account')}</h2><p>${esc(session.user.email||'')} · ${profile.role==='admin'?'Beheerder':'Speler'}</p><form class="auth-form">${field('first_name','Voornaam','text',profile.first_name,'required maxlength="80"')}${field('last_name','Achternaam','text',profile.last_name,'required maxlength="80"')}${field('display_name','Weergavenaam','text',profile.display_name,'required maxlength="100"')}<div class="avatar-preview">${profile.avatar_url?`<img src="${esc(profile.avatar_url)}" alt="Profielfoto">`:icon('user')}</div><label>Profielfoto kiezen<input name="avatar_file" type="file" accept="image/*"></label><button class="auth-primary">Opslaan</button></form><section id="push-settings" class="notice push-settings-card"><h2>Pushmeldingen op dit toestel</h2><p>Schakel hier meldingen in voor wedstrijdvoorstellen en andere belangrijke updates.</p><p>Instellingen laden…</p></section><section id="scoreboard-pin-settings" class="notice">Persoonlijke scorebord-PIN laden…</section>${profile.role==='admin'?'':profile.ado_player_id?`<button class="item" data-go="player/${esc(profile.ado_player_id)}/26-27">Mijn ADO-profiel ›</button>`:'<div id="ado-link"></div>'}${profile.role==='admin'?'':'<section id="club-membership" class="notice">Clubprofiel controleren…</section><section class="player-statistics"><h2>Mijn dartsstatistieken</h2><div id="darts-stats" class="notice">Statistieken laden…</div></section>'}${profile.id===SUPPORT_ADMIN_PROFILE_ID?'':'<section class="notice admin-contact-card" style="display:grid;gap:10px;margin-top:14px"><div><h2>Vragen en/of opmerkingen?</h2><p>Heb je een vraag, opmerking of hulp nodig? Stuur rechtstreeks een privébericht naar Nicolas Mintjens.</p></div><button type="button" class="auth-primary" id="contact-administrator">Contacteer administrator</button></section>'}${profile.role==='admin'?'<a class="admin-link" href="admin.html">⚙ Beheerderspaneel ›</a>':''}<button id="reopen-onboarding" class="auth-secondary">Uitleg opnieuw bekijken</button><button id="logout" class="auth-secondary">Uitloggen</button>${msg}`;if(window.renderDartsPushSettings)window.renderDartsPushSettings(out.querySelector('#push-settings'));setupAccountPin(out);if(profile.role!=='admin'){setupClubMembership(out);if(!profile.ado_player_id)setupAdoLink(out,profile,session);loadDartsStats(out);}out.querySelector('#reopen-onboarding').onclick=()=>maybeShowOnboarding(true);out.querySelector('#logout').onclick=async()=>{const {error}=await sb.auth.signOut();if(error)out.querySelector('.auth-message').textContent=error.message;else location.replace(new URL('../', window.location.href).href);};const contactButton=out.querySelector('#contact-administrator');if(contactButton)contactButton.onclick=()=>{const target=new URL(location.href);target.searchParams.set('contactAdmin',SUPPORT_ADMIN_PROFILE_ID);target.hash='messages';location.assign(target.href);};}else{const mode=recovery?'recovery':authMode;out.innerHTML=`<h2>${({login:'Inloggen',signup:'Registreren',reset:'Wachtwoord vergeten',recovery:'Nieuw wachtwoord'})[mode]}</h2><form class="auth-form">${mode==='signup'?field('first_name','Voornaam','text','','required maxlength="80"')+field('last_name','Achternaam','text','','required maxlength="80"'):''}${mode!=='recovery'?field('email','E-mailadres','email','','required autocomplete="email"'):''}${mode!=='reset'?field('password','Wachtwoord','password','',`required minlength="8" autocomplete="${mode==='login'?'current-password':'new-password'}"`):''}<button class="auth-primary">${({login:'Inloggen',signup:'Account aanmaken',reset:'Verstuur herstelmail',recovery:'Wachtwoord opslaan'})[mode]}</button></form>${mode!=='recovery'?`<div class="auth-links">${[['login','Inloggen'],['signup','Registreren'],['reset','Wachtwoord vergeten?']].filter(x=>x[0]!==mode).map(x=>`<button class="auth-secondary" data-mode="${x[0]}">${x[1]}</button>`).join('')}</div>`:''}${msg}`;out.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{authMode=b.dataset.mode;renderAccount();});}out.querySelector('form').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('button'),status=out.querySelector('.auth-message'),v=Object.fromEntries(new FormData(form));button.disabled=true;status.textContent='Even wachten…';try{let r;if(profile){const file=v.avatar_file;delete v.avatar_file;if(file?.size){const blob=await avatarBlob(file);const path=session.user.id+'/avatar.jpg';const upload=await sb.storage.from('avatars').upload(path,blob,{upsert:true,contentType:'image/jpeg'});if(upload.error)throw upload.error;v.avatar_url=sb.storage.from('avatars').getPublicUrl(path).data.publicUrl+'?v='+Date.now();}r=await sb.from('profiles').update(v).eq('id',session.user.id);if(r.error)throw r.error;status.textContent='Profiel opgeslagen.';renderAccount();}else if(recovery){r=await sb.auth.updateUser({password:v.password});if(r.error)throw r.error;recovery=false;renderAccount();}else if(authMode==='signup'){r=await sb.auth.signUp({email:v.email,password:v.password,options:{emailRedirectTo:returnUrl(),data:{first_name:v.first_name,last_name:v.last_name,display_name:v.first_name+' '+v.last_name,preferred_sport:'darts'}}});if(r.error)throw r.error;
               // Synchroniseer het nieuwe account met MailBlue. Dit staat los van de Supabase-registratie.
               const sync=await sb.functions.invoke('mailblue_sync',{body:{email:v.email.trim().toLowerCase(),firstName:v.first_name,lastName:v.last_name,sport:'darts'}});
               if(sync.error){
@@ -11,17 +12,59 @@ async function renderAccount(){const section=main.querySelector('.content');cons
                 status.textContent='Je account is aangemaakt. De bevestigingsmail komt eraan, maar de synchronisatie met MailBlue is niet gelukt. Meld dit aan de beheerder.';
               }else{
                 status.textContent='Account aangemaakt! Controleer je mailbox om je account te bevestigen.';
-              }}else if(authMode==='reset'){r=await sb.auth.resetPasswordForEmail(v.email,{redirectTo:returnUrl()});if(r.error)throw r.error;status.textContent='Als het adres geregistreerd is, ontvang je een herstelmail.';}else{r=await sb.auth.signInWithPassword({email:v.email,password:v.password});if(r.error)throw r.error;let next='';try{next=sessionStorage.getItem('darts-auth-return')||'';sessionStorage.removeItem('darts-auth-return');}catch{}if(next&&['ladder','league','challenge','profiel'].includes(next)){location.hash=next;return;}renderAccount();setTimeout(()=>maybeShowOnboarding(),0);}}catch(err){status.textContent=err.message;}finally{button.disabled=false;}};}catch(err){if(out.isConnected)out.textContent=err.message;}}
+              }}else if(authMode==='reset'){r=await sb.auth.resetPasswordForEmail(v.email,{redirectTo:returnUrl()});if(r.error)throw r.error;status.textContent='Als het adres geregistreerd is, ontvang je een herstelmail.';}else{r=await sb.auth.signInWithPassword({email:v.email,password:v.password});if(r.error)throw r.error;let next='';try{next=sessionStorage.getItem('darts-auth-return')||'';sessionStorage.removeItem('darts-auth-return');}catch{}if(next&&['ladder','league','challenge','profiel','messages'].includes(next)){location.hash=next;return;}renderAccount();setTimeout(()=>maybeShowOnboarding(),0);}}catch(err){status.textContent=err.message;}finally{button.disabled=false;}};}catch(err){if(out.isConnected)out.textContent=err.message;}}
 
 async function loadDartsStats(out){
  const box=out.querySelector('#darts-stats');if(!box||!sb)return;
  try{
-  const me=await sb.rpc('app_get_my_player');if(me.error)throw me.error;const player=me.data?.player;
-  if(!player){box.textContent='Voor League en privéberichten is geen clubprofiel nodig. Voor Dartsladder-, Challenge- en oudere clubstatistieken moet je wel een clubprofiel koppelen.';return;}
-  const tabs=[['total','Totaal wedstrijden'],['league','League'],['ladder','Ladder'],['challenge','Challenge'],['training','Trainingsoefeningen']];
-  box.className='stats-panel';box.innerHTML=`<div class="stats-tabs">${tabs.map(([k,label],i)=>`<button data-stat-filter="${k}" class="${i===0?'selected':''}">${label}</button>`).join('')}</div><div class="stats-results">Laden…</div>`;
+  // The League identity is linked directly to the signed-in app profile;
+  // it does not depend on an optional legacy club_players profile.
+  const identity=await sb.rpc('app_get_my_competition_players');
+  if(identity.error)throw identity.error;
+  const leaguePlayer=identity.data?.league_player||null;
+  const clubPlayer=identity.data?.club_player||null;
+  const tabs=clubPlayer
+   ?[['total','Totaal wedstrijden'],['league','League-historiek'],['ladder','Ladder'],['challenge','Challenge'],['training','Trainingsoefeningen']]
+   :[['league','League-historiek'],['training','Trainingsoefeningen']];
+  box.className='stats-panel';
+  box.innerHTML=`<div class="stats-tabs">${tabs.map(([k,label],i)=>`<button data-stat-filter="${k}" class="${i===0?'selected':''}">${label}</button>`).join('')}</div><div class="stats-results">Laden…</div>`;
   const results=box.querySelector('.stats-results');
-  async function show(kind){box.querySelectorAll('[data-stat-filter]').forEach(b=>b.classList.toggle('selected',b.dataset.statFilter===kind));results.textContent='Statistieken laden…';
+
+  async function showLeagueHistory(){
+   const r=await sb.rpc('app_get_my_league_match_history');
+   if(r.error)throw r.error;
+   const data=r.data||{};
+   const matches=Array.isArray(data.matches)?data.matches:[];
+   const summary=`<div class="player-stat-grid league-history-summary">
+    <div><b>${esc(data.matches_played??matches.length)}</b><small>Gespeeld</small></div>
+    <div><b>${esc(data.matches_won??matches.filter(m=>m.won).length)}</b><small>Gewonnen</small></div>
+    <div><b>${esc(data.matches_lost??matches.filter(m=>!m.won).length)}</b><small>Verloren</small></div>
+   </div>`;
+   if(!matches.length){
+    results.innerHTML=`${summary}<p class="notice">Je hebt nog geen definitieve League-wedstrijden gespeeld. Na bevestiging verschijnt iedere uitslag hier automatisch.</p>`;
+    return;
+   }
+   const fmtDate=value=>{
+    if(!value)return 'Datum onbekend';
+    const date=new Date(value);
+    return Number.isNaN(date.getTime())?'Datum onbekend':date.toLocaleDateString('nl-BE',{day:'numeric',month:'short',year:'numeric'});
+   };
+   results.innerHTML=`${summary}<div class="league-history-list">${matches.map(m=>{
+    const won=m.won===true;
+    const score=`${Number(m.my_legs)||0} - ${Number(m.opponent_legs)||0}`;
+    const details=[m.season_name,m.division_name,m.round_number?`Ronde ${m.round_number}`:null].filter(Boolean).map(esc).join(' · ');
+    return `<article class="league-history-card">
+      <div class="league-history-card-top"><div><b>${esc(m.opponent_name||'Tegenstander')}</b><small>${details||'Bal Enzo League'}</small></div><span class="league-history-outcome ${won?'won':'lost'}">${won?'Gewonnen':'Verloren'}</span></div>
+      <div class="league-history-score"><strong>${esc(score)}</strong><span>${esc(fmtDate(m.played_at))}${m.forfeit?' · Forfait':''}</span></div>
+      <div class="league-history-format">${esc(m.starting_score||501)} · Best of ${esc(m.best_of||9)}</div>
+    </article>`;
+   }).join('')}</div>`;
+  }
+
+  async function show(kind){
+   box.querySelectorAll('[data-stat-filter]').forEach(b=>b.classList.toggle('selected',b.dataset.statFilter===kind));
+   results.textContent='Statistieken laden…';
+   if(kind==='league'){await showLeagueHistory();return;}
    if(kind==='training'){
     const r=await sb.rpc('app_get_my_training_statistics');if(r.error)throw r.error;const rows=r.data?.exercises||[];
     if(!rows.length){results.innerHTML='<p class="notice">Er zijn nog geen trainingsoefeningen geregistreerd.</p>';return;}
@@ -29,15 +72,17 @@ async function loadDartsStats(out){
     results.innerHTML=rows.map(x=>`<button class="exercise-stat exercise-stat-button" data-training-detail="${esc(x.exercise_type)}"><h3>${esc(names[x.exercise_type]||x.exercise_type)} ›</h3><div class="stat-grid"><div><b>${esc(x.sessions)}</b><small>Trainingen</small></div><div><b>${esc(x.rounds)}</b><small>Beurten</small></div><div><b>${esc(x.hits)}/${esc(x.darts_attempted)}</b><small>Treffers / pogingen</small></div><div><b>${esc(x.hit_percentage)}%</b><small>Trefferpercentage</small></div>${x.exercise_type==='checkouts'?`<div><b>${esc(x.successful_checkouts)}</b><small>Checkouts gelukt</small></div>`:''}</div><small>Bekijk details ›</small></button>`).join('');
     results.querySelectorAll('[data-training-detail]').forEach(b=>b.onclick=async()=>{const type=b.dataset.trainingDetail;results.textContent='Oefeningsdetails laden…';try{const d=await sb.rpc('app_get_my_training_exercise_detail',{p_exercise_type:type});if(d.error)throw d.error;const x=d.data||{},labels={scoring:'Scoring',doubles:'Dubbels',checkouts:'Checkouts',bullseye:'Bullseye'};const targets=x.targets||[],sessions=x.sessions||[];results.innerHTML=`<button class="auth-secondary" id="back-training">‹ Terug naar oefeningen</button><h3>${esc(labels[type]||type)} – details</h3><h4>Per doel</h4>${targets.length?`<div class="ado-scroll"><table class="detail-table"><thead><tr><th>Doel</th><th>Beurten</th><th>Treffers</th><th>%</th></tr></thead><tbody>${targets.map(t=>`<tr><td>${esc(t.target)}</td><td>${esc(t.rounds)}</td><td>${esc(t.hits)}/${esc(t.darts_attempted)}</td><td>${esc(t.hit_percentage)}%</td></tr>`).join('')}</tbody></table></div>`:'<p class="notice">Nog geen resultaten.</p>'}<h4>Recente trainingen</h4>${sessions.length?sessions.map(q=>`<article class="challenge-item"><div><b>${new Date(q.completed_at).toLocaleString('nl-BE')}</b><small>${esc(q.rounds)} beurten · ${esc(q.hits)}/${esc(q.darts_attempted)} treffers · ${esc(q.hit_percentage)}%</small></div></article>`).join(''):'<p class="notice">Nog geen trainingen.</p>'}`;results.querySelector('#back-training').onclick=()=>show('training');}catch(e){results.textContent='Details konden niet geladen worden: '+e.message;}});return;
    }
-   const competition=kind==='total'?null:kind;const r=await sb.rpc('get_player_darts_statistics',{p_player_id:player.player_id,p_competition:competition,p_season_id:null,p_starting_score:null});if(r.error)throw r.error;const s=r.data?.statistics||{};const val=(v,suffix='')=>v===null||v===undefined?'–':String(v)+suffix;
+   if(!clubPlayer?.player_id){results.innerHTML='<p class="notice">Koppel je optionele clubprofiel om deze oudere clubstatistieken te bekijken. Je League-wedstrijdhistoriek blijft hierboven beschikbaar.</p>';return;}
+   const competition=kind==='total'?null:kind;
+   const r=await sb.rpc('get_player_darts_statistics',{p_player_id:clubPlayer.player_id,p_competition:competition,p_season_id:null,p_starting_score:null});if(r.error)throw r.error;const s=r.data?.statistics||{};const val=(v,suffix='')=>v===null||v===undefined?'–':String(v)+suffix;
    const cards=[['Wedstrijden',val(s.matches_played)],['Gewonnen',val(s.matches_won)],['Verloren',val(s.matches_lost)],['Winpercentage',val(s.win_percentage,'%')],['3-dartgemiddelde',val(s.average_3_darts)],['Eerste 9 darts',val(s.average_first9)],['Hoogste gemiddelde',val(s.highest_match_average)],['100+',val(s.scores_100)],['140+',val(s.scores_140)],['180',val(s.scores_180)],['Hoogste checkout',val(s.highest_checkout)],['Beste leg',s.best_leg?val(s.best_leg)+' darts':'–'],['Checkoutpercentage',val(s.checkout_percentage,'%')]];
    results.innerHTML=`<div class="player-stat-grid">${cards.map(([label,value])=>`<div><b>${esc(value)}</b><small>${esc(label)}</small></div>`).join('')}</div>`;
   }
+
   box.querySelectorAll('[data-stat-filter]').forEach(b=>b.onclick=()=>show(b.dataset.statFilter).catch(e=>{results.textContent='Statistieken konden niet geladen worden: '+e.message;}));
-  await show('total');
+  await show(clubPlayer?'total':'league');
  }catch(e){if(box.isConnected){box.className='notice';box.textContent='Statistieken konden niet geladen worden: '+e.message;}}
 }
-
 async function avatarBlob(file){const img=new Image(),url=URL.createObjectURL(file);try{img.src=url;await img.decode();const scale=Math.min(1,800/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Foto kon niet worden verwerkt.')),'image/jpeg',.82));}finally{URL.revokeObjectURL(url);}}
 async function setupClubMembership(out){
  const box=out.querySelector('#club-membership');if(!box)return;
@@ -125,8 +170,14 @@ async function renderChallengeHub(){
 
 async function renderLeagueOverview(section){
  let leagueIntroCount=0;
- try{const {data:{user}}=await sb.auth.getUser();if(user){const countRes=await sb.rpc('app_register_league_intro_view');if(!countRes.error)leagueIntroCount=Number(countRes.data?.count??countRes.data??0);}}
- catch(e){console.warn('League-uitlegweergaven konden niet worden bijgehouden:',e.message);}
+ try{
+  const {data:{user}}=await sb.auth.getUser();
+  if(user){
+   const countRes=await sb.rpc('app_register_league_intro_view');
+   if(!countRes.error)leagueIntroCount=Number(countRes.data?.count??countRes.data??0);
+  }
+ }catch(e){console.warn('League-uitlegweergaven konden niet worden bijgehouden:',e.message);}
+
  const showLeagueIntro=leagueIntroCount<=5;
  const intro=`<section class="league-intro" ${showLeagueIntro?'':'hidden'}>
   <h2>Bal Enzo League</h2>
@@ -137,43 +188,200 @@ async function renderLeagueOverview(section){
   <p><strong>Belangrijk:</strong> schrijf je je in voor de Bal Enzo League, dan engageer je je om alle wedstrijden van die ronde te spelen. Zo blijft de competitie eerlijk en kan elke ronde vlot verlopen.</p>
   <button class="auth-primary" id="league-show-roster">Uitleg sluiten</button>
  </section>`;
- section.innerHTML=`<button class="back" data-go="competities">‹ Competities</button><h1>Bal Enzo League</h1>${intro}<div id="league-roster" class="notice">Inschrijvingen laden…</div>`;
- const introBox=section.querySelector('.league-intro'), roster=section.querySelector('#league-roster');
- if(!showLeagueIntro){introBox.hidden=true;}
- const reopen=document.createElement('button');reopen.type='button';reopen.className='auth-secondary league-reopen-intro';reopen.id='league-reopen-intro';reopen.textContent='Uitleg opnieuw bekijken';introBox.before(reopen);reopen.hidden=showLeagueIntro;reopen.onclick=()=>{introBox.hidden=false;introBox.scrollIntoView({behavior:'smooth',block:'start'});};
- section.querySelector('#league-show-roster').onclick=async(event)=>{
+
+ section.innerHTML=`<button class="back" data-go="competities">‹ Competities</button><h1>Bal Enzo League</h1>${intro}<div id="league-roster" class="notice">League laden…</div>`;
+ const introBox=section.querySelector('.league-intro');
+ const roster=section.querySelector('#league-roster');
+ if(!showLeagueIntro)introBox.hidden=true;
+ const reopen=document.createElement('button');
+ reopen.type='button';
+ reopen.className='auth-secondary league-reopen-intro';
+ reopen.id='league-reopen-intro';
+ reopen.textContent='Uitleg opnieuw bekijken';
+ introBox.before(reopen);
+ reopen.hidden=showLeagueIntro;
+ reopen.onclick=()=>{introBox.hidden=false;introBox.scrollIntoView({behavior:'smooth',block:'start'});};
+
+ const showButton=section.querySelector('#league-show-roster');
+ showButton.onclick=async event=>{
   if(event.isTrusted){introBox.hidden=true;reopen.hidden=false;}
+  roster.className='notice';
+  roster.textContent='Leaguegegevens laden…';
   try{
-   const r=await sb.rpc('app_get_league_signup_overview');if(r.error)throw r.error;
+   const r=await sb.rpc('app_get_league_signup_overview');
+   if(r.error)throw r.error;
    const seasons=r.data?.seasons||[];
-   if(!seasons.length){roster.innerHTML='<p>Er is momenteel geen League-seizoen waarvoor inschrijvingen of deelnemers beschikbaar zijn.</p>';return;}
-   roster.className='league-roster';
-   roster.innerHTML=seasons.map(season=>{
-    const people=season.players||[];const status=season.status==='draft'?'Inschrijvingen open':season.status==='active'?'Lopende ronde':'';
-    const pinHtml=season.enrolled?`<div class="league-pin-panel"><b>Tablet-PIN</b><p>${r.data?.has_pin?'Je persoonlijke tablet-PIN is ingesteld. Je kunt die hier wijzigen.':'Stel hier je persoonlijke PIN van vier cijfers in. Je hebt die nodig om League-wedstrijden op de tablet te bevestigen.'}</p><form data-league-pin="${esc(season.id)}"><label>Nieuwe PIN<input name="pin" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" maxlength="4" pattern="[0-9]{4}" required placeholder="4 cijfers"></label><label>PIN herhalen<input name="pin2" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" maxlength="4" pattern="[0-9]{4}" required placeholder="Herhaal PIN"></label><button class="auth-secondary">PIN opslaan</button><p class="auth-message" role="status"></p></form></div>`:'';
-    return `<section class="league-season-card"><h2>${esc(season.name||'Bal Enzo League')}</h2><p class="league-season-status">${esc(status)}${season.start_date?' · Start '+new Date(season.start_date+'T12:00:00').toLocaleDateString('nl-BE'):''}</p><div class="league-roster-count"><b>${people.length}</b> ${people.length===1?'speler ingeschreven':'spelers ingeschreven'}</div>
-    ${people.length?`<ol class="league-player-list">${people.map(p=>`<li>${esc(p.player_name)}</li>`).join('')}</ol>`:'<p class="notice">Er zijn nog geen spelers ingeschreven.</p>'}
-    ${season.enrolled?'<p class="league-joined">Je bent ingeschreven voor deze League.</p>':season.can_join?`<button class="auth-primary" data-league-join="${esc(season.id)}">Inschrijven voor de Bal Enzo League</button>`:season.status==='active'?'<p class="notice">De ronde is gestart. Rechtstreeks inschrijven is niet meer mogelijk. Je kunt je aanmelden voor de wachtlijst voor de volgende ronde via de beheerder.</p>':!season.linked?'<p class="notice">Log in met je app-account om je in te schrijven.</p>':'<p class="notice">Inschrijven is momenteel niet mogelijk.</p>'}
-    ${pinHtml}</section>`;
-   }).join('');
+   if(!seasons.length){
+    roster.innerHTML='<p>Er is momenteel geen League-seizoen beschikbaar.</p>';
+    return;
+   }
+
+   const activeSeasons=seasons.filter(s=>s.status==='active');
+   const draftSeasons=seasons.filter(s=>s.status==='draft');
+   roster.className='league-overview-list';
+   roster.innerHTML=[
+    ...activeSeasons.map(s=>renderActiveLeagueShell(s,r.data)),
+    ...draftSeasons.map(s=>renderDraftLeagueCard(s,r.data))
+   ].join('');
+
    roster.querySelectorAll('[data-league-join]').forEach(button=>button.onclick=async()=>{
-    button.disabled=true;button.textContent='Inschrijving verwerken…';
-    try{const joined=await sb.rpc('app_set_my_season_signup',{p_season_id:button.dataset.leagueJoin,p_join:true});if(joined.error)throw joined.error;await loadRosterAgain();}
-    catch(e){const p=document.createElement('p');p.className='auth-message';p.textContent=e.message;button.after(p);button.disabled=false;button.textContent='Inschrijven voor de Bal Enzo League';}
+    button.disabled=true;
+    button.textContent='Inschrijving verwerken…';
+    try{
+     const joined=await sb.rpc('app_set_my_season_signup',{p_season_id:button.dataset.leagueJoin,p_join:true});
+     if(joined.error)throw joined.error;
+     await loadRosterAgain();
+    }catch(e){
+     const p=document.createElement('p');
+     p.className='auth-message';
+     p.textContent=e.message;
+     button.after(p);
+     button.disabled=false;
+     button.textContent='Inschrijven voor de Bal Enzo League';
+    }
    });
-   roster.querySelectorAll('[data-league-pin]').forEach(form=>form.onsubmit=async e=>{
-    e.preventDefault();const pin=form.elements.pin.value,pin2=form.elements.pin2.value,msg=form.querySelector('.auth-message'),button=form.querySelector('button');
-    if(!/^\d{4}$/.test(pin)){msg.textContent='Gebruik exact vier cijfers.';return;}if(pin!==pin2){msg.textContent='De pincodes komen niet overeen.';return;}
-    button.disabled=true;msg.textContent='PIN opslaan…';
-    try{const saved=await sb.rpc('app_set_my_league_pin',{p_pin:pin});if(saved.error)throw saved.error;form.reset();msg.textContent='Je League-tablet-PIN is opgeslagen.';}
-    catch(err){msg.textContent=err.message||String(err);}
-    finally{button.disabled=false;}
-   });
-  }catch(e){roster.className='notice';roster.textContent='De League-inschrijvingen konden niet geladen worden: '+e.message;}
+
+   roster.querySelectorAll('[data-league-pin]').forEach(form=>bindLeaguePinForm(form));
+   for(const season of activeSeasons){
+    const card=roster.querySelector(`[data-active-season="${season.id}"]`);
+    if(card)await loadActiveLeagueSeason(card,season);
+   }
+  }catch(e){
+   roster.className='notice';
+   roster.textContent='De League-gegevens konden niet geladen worden: '+e.message;
+  }
  };
- await section.querySelector('#league-show-roster').click();
- async function loadRosterAgain(){section.querySelector('#league-show-roster').click();}
+ await showButton.click();
+ async function loadRosterAgain(){showButton.click();}
 }
+
+function renderDraftLeagueCard(season,data){
+ const people=season.players||[];
+ const status=season.status==='draft'?'Inschrijvingen open':'';
+ const pinHtml=season.enrolled?leaguePinFormMarkup(season.id,data?.has_pin):'';
+ return `<section class="league-season-card">
+  <h2>${esc(season.name||'Bal Enzo League')}</h2>
+  <p class="league-season-status">${esc(status)}${season.start_date?' · Start '+new Date(season.start_date+'T12:00:00').toLocaleDateString('nl-BE'):''}</p>
+  <div class="league-roster-count"><b>${people.length}</b> ${people.length===1?'speler ingeschreven':'spelers ingeschreven'}</div>
+  ${people.length?`<ol class="league-player-list">${people.map(p=>`<li>${esc(p.player_name)}</li>`).join('')}</ol>`:'<p class="notice">Er zijn nog geen spelers ingeschreven.</p>'}
+  ${season.enrolled?'<p class="league-joined">Je bent ingeschreven voor deze League.</p>':season.can_join?`<button class="auth-primary" data-league-join="${esc(season.id)}">Inschrijven voor de Bal Enzo League</button>`:!season.linked?'<p class="notice">Log in met je app-account om je in te schrijven.</p>':'<p class="notice">Inschrijven is momenteel niet mogelijk.</p>'}
+  ${pinHtml}
+ </section>`;
+}
+
+function leaguePinFormMarkup(seasonId,hasPin){
+ return `<details class="league-pin-details">
+  <summary>Persoonlijke scorebord-PIN ${hasPin?'wijzigen':'instellen'}</summary>
+  <div class="league-pin-panel"><p>${hasPin?'Je persoonlijke tablet-PIN is ingesteld. Je kunt die hier wijzigen.':'Stel hier je persoonlijke PIN van vier cijfers in. Je hebt die nodig om League-wedstrijden op de tablet te bevestigen.'}</p>
+   <form data-league-pin="${esc(seasonId)}">
+    <label>Nieuwe PIN<input name="pin" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" maxlength="4" pattern="[0-9]{4}" required placeholder="4 cijfers"></label>
+    <label>PIN herhalen<input name="pin2" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" maxlength="4" pattern="[0-9]{4}" required placeholder="Herhaal PIN"></label>
+    <button class="auth-secondary">PIN opslaan</button><p class="auth-message" role="status"></p>
+   </form>
+  </div>
+ </details>`;
+}
+
+function bindLeaguePinForm(form){
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const pin=form.elements.pin.value;
+  const pin2=form.elements.pin2.value;
+  const msg=form.querySelector('.auth-message');
+  const button=form.querySelector('button');
+  if(!/^\d{4}$/.test(pin)){msg.textContent='Gebruik exact vier cijfers.';return;}
+  if(pin!==pin2){msg.textContent='De pincodes komen niet overeen.';return;}
+  button.disabled=true;
+  msg.textContent='PIN opslaan…';
+  try{
+   const saved=await sb.rpc('app_set_my_league_pin',{p_pin:pin});
+   if(saved.error)throw saved.error;
+   form.reset();
+   msg.textContent='Je League-tablet-PIN is opgeslagen.';
+  }catch(err){msg.textContent=err.message||String(err);}
+  finally{button.disabled=false;}
+ };
+}
+
+function renderActiveLeagueShell(season,data){
+ const peopleCount=(season.players||[]).length;
+ const pinHtml=season.enrolled?leaguePinFormMarkup(season.id,data?.has_pin):'';
+ return `<section class="league-active-card" data-active-season="${esc(season.id)}">
+  <header class="league-active-heading"><div><h2>${esc(season.name||'Bal Enzo League')}</h2><p>${peopleCount} deelnemers${season.start_date?' · Gestart '+new Date(season.start_date+'T12:00:00').toLocaleDateString('nl-BE'):''}</p></div><span class="league-active-badge">Actief</span></header>
+  <div class="league-active-view-tabs" role="tablist" aria-label="League-weergave"><button type="button" class="selected" data-league-view="standings">Stand</button><button type="button" data-league-view="schedule">Speelschema</button></div>
+  <nav class="league-division-tabs" aria-label="Kies je reeks" data-division-tabs></nav>
+  <div class="league-active-content" data-league-content aria-live="polite">Stand en speelschema laden…</div>
+  ${season.enrolled?pinHtml:'<p class="league-active-note">De inschrijvingen voor deze ronde zijn gesloten.</p>'}
+ </section>`;
+}
+
+async function loadActiveLeagueSeason(card,season){
+ const output=card.querySelector('[data-league-content]');
+ const divisionTabs=card.querySelector('[data-division-tabs]');
+ const viewButtons=[...card.querySelectorAll('[data-league-view]')];
+ let selectedView='standings';
+ let selectedDivisionId='';
+ try{
+  const [divisionResult,matchResult]=await Promise.all([
+   sb.rpc('app_get_league_divisions',{p_season_id:season.id}),
+   sb.rpc('app_get_competition_matches',{p_season_id:season.id,p_limit:100,p_offset:0})
+  ]);
+  if(divisionResult.error)throw divisionResult.error;
+  if(matchResult.error)throw matchResult.error;
+  const divisions=divisionResult.data?.divisions||[];
+  const matches=matchResult.data?.matches||[];
+  if(!divisions.length){output.innerHTML='<p class="notice">De reeksen voor deze League zijn nog niet aangemaakt.</p>';return;}
+  selectedDivisionId=divisions[0].id;
+
+  function renderDivisionTabs(){
+   divisionTabs.innerHTML=divisions.length>1
+    ?divisions.map(d=>`<button type="button" data-division="${esc(d.id)}" class="${d.id===selectedDivisionId?'selected':''}">${esc(d.name)}</button>`).join('')
+    :`<span class="league-single-division">${esc(divisions[0].name)}</span>`;
+   divisionTabs.querySelectorAll('[data-division]').forEach(button=>button.onclick=()=>{
+    selectedDivisionId=button.dataset.division;
+    renderDivisionTabs();
+    renderContent();
+   });
+  }
+
+  function renderStandings(division){
+   const rows=division.standings||[];
+   if(!rows.length)return '<p class="notice">Er zijn nog geen uitslagen verwerkt.</p>';
+   return `<div class="league-active-table-wrap"><table class="league-active-table"><thead><tr><th>#</th><th>Speler</th><th>G</th><th>W</th><th>V</th><th>Legs</th><th>Pt</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${esc(row.position)}</td><td>${esc(row.player_name||row.display_name||'')}</td><td>${esc(row.matches_played)}</td><td>${esc(row.matches_won)}</td><td>${esc(row.matches_lost)}</td><td>${esc(row.legs_won)}-${esc(row.legs_lost)}</td><td><b>${esc(row.points)}</b></td></tr>`).join('')}</tbody></table></div>`;
+  }
+
+  function renderSchedule(division){
+   const rows=matches.filter(m=>m.division_id===division.id);
+   if(!rows.length)return '<p class="notice">Er zijn nog geen wedstrijden in het speelschema.</p>';
+   const roundNumbers=[...new Set(rows.map(m=>Number(m.round_number)||0))].sort((a,b)=>a-b);
+   const labels={scheduled:'Nog te spelen',postponed:'Uitgesteld',awaiting_start_confirmation:'Start bevestigen',in_progress:'Bezig',paused:'Gepauzeerd',awaiting_result_confirmation:'Uitslag bevestigen',completed:'Gespeeld',forfeit:'Forfait',cancelled:'Geannuleerd'};
+   return roundNumbers.map(round=>{
+    const fixtures=rows.filter(m=>(Number(m.round_number)||0)===round);
+    return `<section class="league-fixture-round"><h3>${round?'Ronde '+round:'Wedstrijden'}</h3>${fixtures.map(m=>{
+     const hasResult=['completed','forfeit'].includes(m.status);
+     const score=hasResult?`${Number(m.player1_legs||0)}-${Number(m.player2_legs||0)}`:'–';
+     const dateValue=m.scheduled_at||m.deadline_at;
+     const date=dateValue?new Date(dateValue).toLocaleDateString('nl-BE',{day:'numeric',month:'short'}):'';
+     return `<article class="league-fixture-row"><div><b>${esc(m.player1_name||'Speler 1')} – ${esc(m.player2_name||'Speler 2')}</b><small>${esc(labels[m.status]||m.status)}${date?' · '+esc(date):''}</small></div><strong>${score}</strong></article>`;
+    }).join('')}</section>`;
+   }).join('');
+  }
+
+  function renderContent(){
+   const division=divisions.find(d=>d.id===selectedDivisionId)||divisions[0];
+   output.innerHTML=selectedView==='standings'?renderStandings(division):renderSchedule(division);
+  }
+
+  viewButtons.forEach(button=>button.onclick=()=>{
+   selectedView=button.dataset.leagueView;
+   viewButtons.forEach(tab=>tab.classList.toggle('selected',tab===button));
+   renderContent();
+  });
+  renderDivisionTabs();
+  renderContent();
+ }catch(error){output.className='notice';output.textContent='De League-stand en het speelschema konden niet geladen worden: '+error.message;}
+}
+
 
 async function renderInternalCompetition(kind){
  const section=main.querySelector('.content');if(!section||!sb)return;

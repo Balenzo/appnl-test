@@ -1,19 +1,19 @@
-const APP_VERSION = '7.10.53-pool-push-release-notes-message-zoom';
+const APP_VERSION = '7.10.57-league-history';
 const SCOPE_SEGMENT = new URL(self.registration.scope).pathname.split('/').filter(Boolean)[0] || 'root';
 const CACHE_PREFIX = `balenzo-darts-${SCOPE_SEGMENT}-`;
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
 const PRECACHE = [
   './',
   './index.html',
-  './style.css?v=7.10.51',
-  './app.js?v=7.10.52',
-  './auth.js?v=7.10.32',
+  './style.css?v=7.10.57',
+  './app.js?v=7.10.56',
+  './auth.js?v=7.10.57',
   './push-config.js?v=7.10.29',
   './notifications.js?v=7.10.30',
   './manifest.json',
   './tablet.html',
-  './tablet.css?v=7.10.35',
-  './tablet.js?v=7.10.29',
+  './tablet.css?v=7.10.55',
+  './tablet.js?v=7.10.55',
   './tablet-manifest.json',
   './hero.jpg',
   './logo.png',

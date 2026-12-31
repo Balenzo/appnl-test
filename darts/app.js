@@ -363,6 +363,8 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 
 render();
 
+const PRIVATE_MESSAGE_ADMIN_PROFILE_ID = 'b1ab4737-e248-4c7f-9f7d-382d001853f1';
+
 async function renderMessages(){
  const section=main.querySelector('.content');if(!section||!sb)return;
  const admin=await isLoggedInAdmin();
@@ -544,6 +546,24 @@ async function renderMessages(){
    const form=thread.querySelector('form');form.onsubmit=async e=>{e.preventDefault();const body=new FormData(form).get('body').trim(),msg=form.querySelector('.auth-message'),btn=form.querySelector('button.auth-primary');if(!body)return;btn.disabled=true;const ins=await sb.from('player_messages').insert({conversation_id:id,sender_id:user.id,body});if(ins.error){msg.textContent=ins.error.message;btn.disabled=false;}else{form.querySelector('textarea')?.blur();if(document.activeElement&&typeof document.activeElement.blur==='function')document.activeElement.blur();await openThread(id);}};
   }
   await paint();
+  const contactAdminId=new URLSearchParams(location.search).get('contactAdmin');
+  if(contactAdminId===PRIVATE_MESSAGE_ADMIN_PROFILE_ID){
+   const cleanUrl=new URL(location.href);
+   cleanUrl.searchParams.delete('contactAdmin');
+   history.replaceState(null,'',cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);
+   try{
+    if(!players.some(player=>player.player_id===PRIVATE_MESSAGE_ADMIN_PROFILE_ID)){
+     throw new Error('De administrator is momenteel niet beschikbaar in de spelerslijst.');
+    }
+    const conversationResult=await sb.rpc('app_start_player_conversation',{p_other_player_id:PRIVATE_MESSAGE_ADMIN_PROFILE_ID});
+    if(conversationResult.error)throw conversationResult.error;
+    await paint();
+    await openThread(conversationResult.data);
+   }catch(contactError){
+    const thread=box.querySelector('#message-thread');
+    if(thread){thread.innerHTML='<p class="notice"></p>';thread.querySelector('.notice').textContent='Het privébericht aan de administrator kon niet worden geopend: '+(contactError.message||String(contactError));}
+   }
+  }
  }catch(e){box.className='notice';box.textContent='Privéberichten konden niet geladen worden: '+e.message;}
 }
 

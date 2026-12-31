@@ -36,6 +36,21 @@
 @media(max-width:520px){.challenge-item{align-items:flex-start;flex-direction:column}.challenge-actions{width:100%}.challenge-actions button{flex:1}.challenge-form-grid{grid-template-columns:1fr 1fr}}
 .season-picker{display:grid;gap:7px;margin:10px 0 16px;color:#ddd}.season-picker select{min-height:44px;background:#202326;color:#fff;border:1px solid #a95813;border-radius:8px;padding:8px}.my-ranking-row{background:#33200f!important;outline:1px solid #f58212}.league-division{margin:18px 0}.league-division h2,.competition-fixtures h2{color:#ffb347}.competition-fixtures{margin-top:24px}.competition-data .detail-table{min-width:520px}
 .exercise-stat-button{width:100%;text-align:left;color:#fff;cursor:pointer}.exercise-stat-button h3{margin:0 0 10px}.exercise-stat-button>small{display:block;color:#ffb347;margin-top:8px;font-weight:700}
+.league-history-summary{margin:4px 0 14px}
+.league-history-list{display:grid;gap:10px}
+.league-history-card{background:#151719;border:1px solid #75400f;border-radius:12px;padding:13px 14px}
+.league-history-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.league-history-card-top>div{min-width:0}
+.league-history-card-top b{display:block;color:#fff;font-size:15px}
+.league-history-card-top small{display:block;color:#aaa;font-size:11px;margin-top:4px}
+.league-history-outcome{flex:0 0 auto;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800}
+.league-history-outcome.won{background:#173d2b;color:#8ce0aa}
+.league-history-outcome.lost{background:#482323;color:#ffaaaa}
+.league-history-score{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.league-history-score strong{font-size:25px;color:#ffb347;font-variant-numeric:tabular-nums}
+.league-history-score span,.league-history-format{color:#aaa;font-size:11px}
+.league-history-format{margin-top:5px}
+
 
 
 /* Clubpagina: kaarten in dezelfde stijl als de Pool-app */
@@ -352,3 +367,43 @@ html{touch-action:manipulation}
   .message-compose-dialog input,.message-compose-dialog select,.message-compose-dialog textarea,
   .messages-dialog input,.messages-dialog select,.messages-dialog textarea{font-size:16px !important;}
 }
+
+
+/* V7.10.55 – actieve League-weergave met reeksen, klassement en speelschema. */
+.league-overview-list{display:grid;gap:14px;min-width:0}
+.league-active-card{margin:14px 0;padding:16px;background:#121d29;border:1px solid #8b511f;border-radius:16px;color:#d7e0ea;min-width:0}
+.league-active-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.league-active-heading h2{margin:0 0 5px;color:#ffb347;font-size:20px}
+.league-active-heading p{margin:0;color:#aebdcb;font-size:12px}
+.league-active-badge{flex:0 0 auto;padding:5px 9px;border:1px solid #287b4b;border-radius:20px;color:#83d6a1;font-size:11px;font-weight:800}
+.league-active-view-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+.league-active-view-tabs button{min-height:43px;border:1px solid #34485a;border-radius:9px;background:#172536;color:#e8edf4;font-weight:800}
+.league-active-view-tabs button.selected{background:#ff9b20;border-color:#ffc06d;color:#17100a}
+.league-division-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 9px;margin:0 0 10px;scrollbar-width:thin}
+.league-division-tabs button{flex:0 0 auto;min-height:38px;padding:8px 13px;border:1px solid #34485a;border-radius:9px;background:#172536;color:#e8edf4;font-size:12px;font-weight:700;white-space:nowrap}
+.league-division-tabs button.selected{background:#ff9b20;border-color:#ffc06d;color:#17100a}
+.league-single-division{display:inline-block;padding:6px 10px;border:1px solid #80501f;border-radius:8px;background:#172536;color:#ffbf70;font-size:12px;font-weight:800}
+.league-active-content{min-width:0}
+.league-active-table-wrap{width:100%;overflow-x:auto;border:1px solid #34485a;border-radius:9px;scrollbar-width:thin}
+.league-active-table{width:100%;min-width:490px;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.league-active-table th,.league-active-table td{padding:9px 7px;border-bottom:1px solid #2c3c4c;text-align:left;white-space:nowrap}
+.league-active-table th{background:#0b1723;color:#ffbf70;font-size:10px;text-transform:uppercase}
+.league-active-table tbody tr:last-child td{border-bottom:0}
+.league-active-table td b{color:#ffb347}
+.league-fixture-round{margin:13px 0 0}
+.league-fixture-round h3{margin:0 0 7px;padding:7px 9px;background:#172536;border-radius:7px;color:#ffbf70;font-size:12px}
+.league-fixture-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 8px;border-bottom:1px solid #2c3c4c;background:#0d1926}
+.league-fixture-row>div{min-width:0}
+.league-fixture-row b,.league-fixture-row small{display:block;overflow-wrap:anywhere}
+.league-fixture-row b{color:#f4f7fb;font-size:12px}
+.league-fixture-row small{margin-top:4px;color:#aebdcb;font-size:10px}
+.league-fixture-row>strong{flex:0 0 auto;color:#ffb347;font-size:17px;font-variant-numeric:tabular-nums}
+.league-pin-details{margin-top:13px;padding:10px 11px;background:#0b1723;border:1px solid #34485a;border-radius:9px}
+.league-pin-details summary{cursor:pointer;color:#ffbf70;font-size:12px;font-weight:800}
+.league-pin-panel{padding-top:8px}
+.league-pin-panel p{line-height:1.45}
+.league-pin-panel form{display:grid;gap:8px}
+.league-pin-panel label{display:grid;gap:5px;color:#d9e2ec;font-size:12px}
+.league-pin-panel input{width:100%;min-height:42px;padding:9px;background:#101f30;color:#fff;border:1px solid #354354;border-radius:8px;font:inherit}
+.league-active-note{margin:12px 0 0;color:#aebdcb;font-size:11px}
+@media(max-width:520px){.league-active-card{padding:13px}.league-active-heading h2{font-size:18px}.league-active-table{font-size:11px}.league-active-table th,.league-active-table td{padding:8px 6px}}

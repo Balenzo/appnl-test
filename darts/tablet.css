@@ -1005,3 +1005,11 @@ body{background:var(--be-black);color:var(--be-white)}
   transform:none!important;
   transform-origin:center;
 }
+
+
+/* V7.10.55 – League-zoekfilter en keuze van de eerste werper. */
+.dialog .match-search-field{margin:8px 0 12px}
+.dialog .match-search-field label{margin:0 0 5px;color:#ffbd75;font-size:12px;font-weight:800}
+.dialog .match-search-field input{min-height:44px;border-radius:8px}
+.dialog .match-search-field input:focus,.dialog #starting-side:focus,.dialog #free-starting-player:focus{outline:2px solid #ffb347;outline-offset:1px}
+.dialog #starting-side,.dialog #free-starting-player{min-height:46px;background:#24272a;border:1px solid #a95813;color:#fff;border-radius:8px;padding:9px 10px}
